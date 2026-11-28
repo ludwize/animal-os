@@ -1,0 +1,52 @@
+shot 01-animals
+tapped Lola
+shot 10-lola
+shot 11-lola-scroll
+shot 12-lola-scroll
+shot 13-lola-scroll
+shot 14-lola-scroll
+shot 15-lola-scroll
+NOT FOUND: Besnilo
+shot 20-health-edit
+shot 21-health-edit-scroll
+NOT FOUND: Apoquel — 1/2 tablete
+shot 22-treatment-edit
+shot 23-treatment-edit-scroll
+NOT FOUND: Dodaj životinju
+shot 30-animal-new
+NOT FOUND: @edit:0
+shot 31-animal-new-filled
+NOT FOUND: Sačuvaj
+shot 32-rex-detail
+NOT FOUND: Dodaj
+shot 33-reminder-new
+NOT FOUND: @edit:0
+NOT FOUND: Sačuvaj
+shot 34-rex-with-reminder
+NOT FOUND: Podsetnici
+shot 40-reminders
+shot 41-reminders-scroll
+NOT FOUND: Kupiti hranu
+shot 42-reminder-edit
+NOT FOUND: Urađeno
+shot 43-reminders-after-done
+NOT FOUND: Slučajevi
+shot 50-cases
+NOT FOUND: Povreda noge
+shot 51-case-detail
+shot 52-case-detail-scroll
+NOT FOUND: Zatvoreni
+shot 53-cases-closed
+NOT FOUND: Novi slučaj
+shot 54-case-new
+shot 55-case-new-scroll
+NOT FOUND: Podešavanja
+shot 60-settings
+shot 61-settings-scroll
+NOT FOUND: Svetla
+NOT FOUND: Životinje
+shot 62-animals-light
+NOT FOUND: Lola
+shot 63-lola-light
+NOT FOUND: Podešavanja
+NOT FOUND: Tamna
