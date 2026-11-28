@@ -141,7 +141,7 @@ fun SettingsScreen(pad: PaddingValues) {
             InfoRow("Unosi u kartonu", "${db.health.size}")
             InfoRow("Terapije", "${db.treatments.size}")
             InfoRow("Slučajevi", "${db.cases.size}")
-            val bytes = (Store.photosDir.listFiles().orEmpty() + Store.filesDir.listFiles().orEmpty()).sumOf { it.length() }
+            val bytes = (Store.photosDir.listFiles().orEmpty().toList() + Store.filesDir.listFiles().orEmpty().toList()).sumOf { it.length() }
             InfoRow("Slike i prilozi", "%.1f MB".format(bytes / 1_000_000.0))
             Text("Podaci su samo na ovom telefonu i u rezervnoj kopiji koju ti izabereš.", fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
