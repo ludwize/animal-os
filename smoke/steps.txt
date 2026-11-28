@@ -1,17 +1,21 @@
 shot 01-animals
 tapped Lola
 shot 10-lola
+NOT FOUND: Besnilo
+NOT FOUND: Besnilo
+tapped Besnilo
+shot 20-health-edit
+shot 21-health-edit-scroll
+NOT FOUND: Apoquel — 1/2 tablete
+NOT FOUND: Apoquel — 1/2 tablete
+tapped Apoquel — 1/2 tablete
+shot 22-treatment-edit
+shot 23-treatment-edit-scroll
 shot 11-lola-scroll
 shot 12-lola-scroll
 shot 13-lola-scroll
 shot 14-lola-scroll
 shot 15-lola-scroll
-NOT FOUND: Besnilo
-shot 20-health-edit
-shot 21-health-edit-scroll
-NOT FOUND: Apoquel — 1/2 tablete
-shot 22-treatment-edit
-shot 23-treatment-edit-scroll
 NOT FOUND: Dodaj životinju
 shot 30-animal-new
 NOT FOUND: @edit:0
