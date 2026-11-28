@@ -1,0 +1,8 @@
+-keep class com.ludwize.animalcare.remind.** { *; }
+-keepattributes *Annotation*, InnerClasses
+-keepclassmembers class com.ludwize.animalcare.data.** { *** Companion; *; }
+-keep,includedescriptorclasses class com.ludwize.animalcare.data.**$$serializer { *; }
+-dontwarn okhttp3.internal.platform.**
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**
