@@ -33,6 +33,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.sp
 import com.ludwize.animalcare.data.Prefs
 import com.ludwize.animalcare.data.Store
 import com.ludwize.animalcare.ui.theme.AppTheme
@@ -116,7 +117,7 @@ private fun Root(nav: Navigator) {
                             if (t == Tab.REMINDERS && overdue > 0) BadgedBox(badge = { Badge { Text("$overdue") } }) { Icon(icon, t.label) }
                             else Icon(icon, t.label)
                         },
-                        label = { Text(t.label) },
+                        label = { Text(t.label, maxLines = 1, softWrap = false, fontSize = 11.sp) },
                     )
                 }
             }

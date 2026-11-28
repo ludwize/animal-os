@@ -18,7 +18,7 @@ shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1" >> "$OUT/step
 tap_text() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
-  python3 - "$1" "$OUT/ui.xml" <<'PY' > "$OUT/tap.txt"
+  python3 - "$1" "$OUT/ui.xml" ${2:+exact} <<'PY' > "$OUT/tap.txt"
 import re, sys, xml.etree.ElementTree as ET
 want, path = sys.argv[1], sys.argv[2]
 try:
@@ -36,7 +36,7 @@ if want.startswith('@edit:'):
     if i < len(edits): hit = edits[i]
 else:
     hit = next((n for n in nodes if n.get('text') == want or n.get('content-desc') == want), None)
-    if hit is None:
+    if hit is None and len(sys.argv) < 4:
         hit = next((n for n in nodes if want in (n.get('text') or '') or want in (n.get('content-desc') or '')), None)
 if hit is not None:
     print(*center(hit))
@@ -54,6 +54,14 @@ SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)
 W=${SIZE%x*}; H=${SIZE#*x}
 scroll() { adb shell input swipe $((W / 2)) $((H * 3 / 4)) $((W / 2)) $((H / 4)) 400; sleep 2; }
 back() { adb shell input keyevent KEYCODE_BACK; sleep 2; }
+# scroll down until an exact text is visible, then tap it
+tap_find() {
+  for k in 1 2 3 4 5 6; do
+    tap_text "$1" exact
+    if ! tail -1 "$OUT/steps.txt" | grep -q "NOT FOUND"; then return; fi
+    scroll
+  done
+}
 
 shot 01-animals
 
@@ -61,15 +69,15 @@ shot 01-animals
 tap_text "Lola"
 sleep 2
 shot 10-lola
-for i in 1 2 3 4 5; do scroll; shot 1${i}-lola-scroll; done
-tap_text "Besnilo"
+tap_find "Besnilo"
 shot 20-health-edit
 scroll; shot 21-health-edit-scroll
 back
-tap_text "Apoquel — 1/2 tablete"
+tap_find "Apoquel — 1/2 tablete"
 shot 22-treatment-edit
 scroll; shot 23-treatment-edit-scroll
 back
+for i in 1 2 3 4 5; do scroll; shot 1${i}-lola-scroll; done
 back
 
 # --- new animal through the form
