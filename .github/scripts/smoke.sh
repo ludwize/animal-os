@@ -1,0 +1,154 @@
+#!/usr/bin/env bash
+# Installs the APK on the emulator, seeds demo data, walks every screen, records screenshots, notifications and crashes.
+set -u
+OUT=smoke
+mkdir -p "$OUT"
+APK=$(ls out/*.apk | head -1)
+PKG=com.ludwize.animalcare
+
+adb install -r "$APK" > "$OUT/install.txt" 2>&1
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
+adb logcat -c
+adb shell am start -W -n $PKG/.ui.MainActivity --ez demo true > "$OUT/start.txt" 2>&1
+sleep 8
+
+shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1" >> "$OUT/steps.txt"; }
+
+# tap_text <text> : exact text/content-desc match, then "contains" match; "@edit:N" taps the N-th text field
+tap_text() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
+  python3 - "$1" "$OUT/ui.xml" <<'PY' > "$OUT/tap.txt"
+import re, sys, xml.etree.ElementTree as ET
+want, path = sys.argv[1], sys.argv[2]
+try:
+    root = ET.parse(path).getroot()
+except Exception:
+    sys.exit(0)
+nodes = list(root.iter('node'))
+def center(n):
+    x1, y1, x2, y2 = map(int, re.findall(r'\d+', n.get('bounds')))
+    return (x1 + x2) // 2, (y1 + y2) // 2
+hit = None
+if want.startswith('@edit:'):
+    edits = [n for n in nodes if n.get('class') == 'android.widget.EditText']
+    i = int(want[6:])
+    if i < len(edits): hit = edits[i]
+else:
+    hit = next((n for n in nodes if n.get('text') == want or n.get('content-desc') == want), None)
+    if hit is None:
+        hit = next((n for n in nodes if want in (n.get('text') or '') or want in (n.get('content-desc') or '')), None)
+if hit is not None:
+    print(*center(hit))
+PY
+  if [ -s "$OUT/tap.txt" ]; then
+    adb shell input tap $(cat "$OUT/tap.txt")
+    echo "tapped $1" >> "$OUT/steps.txt"
+  else
+    echo "NOT FOUND: $1" >> "$OUT/steps.txt"
+  fi
+  sleep 2
+}
+
+SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)
+W=${SIZE%x*}; H=${SIZE#*x}
+scroll() { adb shell input swipe $((W / 2)) $((H * 3 / 4)) $((W / 2)) $((H / 4)) 400; sleep 2; }
+back() { adb shell input keyevent KEYCODE_BACK; sleep 2; }
+
+shot 01-animals
+
+# --- animal detail
+tap_text "Lola"
+sleep 2
+shot 10-lola
+for i in 1 2 3 4 5; do scroll; shot 1${i}-lola-scroll; done
+tap_text "Besnilo"
+shot 20-health-edit
+scroll; shot 21-health-edit-scroll
+back
+tap_text "Apoquel — 1/2 tablete"
+shot 22-treatment-edit
+scroll; shot 23-treatment-edit-scroll
+back
+back
+
+# --- new animal through the form
+tap_text "Dodaj životinju"
+shot 30-animal-new
+tap_text "@edit:0"
+adb shell input text "Rex"
+sleep 1
+shot 31-animal-new-filled
+tap_text "Sačuvaj"
+sleep 2
+shot 32-rex-detail
+tap_text "Dodaj"          # first "Dodaj" on the detail page = new reminder
+shot 33-reminder-new
+tap_text "@edit:0"
+adb shell input text "Test"
+tap_text "Sačuvaj"
+sleep 2
+shot 34-rex-with-reminder
+back
+
+# --- reminders
+tap_text "Podsetnici"
+sleep 2
+shot 40-reminders
+scroll; shot 41-reminders-scroll
+tap_text "Kupiti hranu"
+shot 42-reminder-edit
+tap_text "Urađeno"
+sleep 2
+shot 43-reminders-after-done
+
+# --- cases
+tap_text "Slučajevi"
+sleep 2
+shot 50-cases
+tap_text "Povreda noge"
+shot 51-case-detail
+scroll; shot 52-case-detail-scroll
+back
+tap_text "Zatvoreni"
+shot 53-cases-closed
+tap_text "Novi slučaj"
+shot 54-case-new
+scroll; shot 55-case-new-scroll
+back
+
+# --- settings
+tap_text "Podešavanja"
+sleep 3
+shot 60-settings
+scroll; shot 61-settings-scroll
+tap_text "Svetla"
+sleep 2
+tap_text "Životinje"
+sleep 2
+shot 62-animals-light
+tap_text "Lola"
+sleep 2
+shot 63-lola-light
+back
+tap_text "Podešavanja"
+tap_text "Tamna"
+
+# --- notifications: the demo has an overdue reminder; run the WorkManager safety net once
+adb shell cmd jobscheduler run -f $PKG 0 >/dev/null 2>&1 || true
+for j in 1 2 3 4 5 6; do adb shell cmd jobscheduler run -f $PKG $j >/dev/null 2>&1 || true; done
+sleep 6
+adb shell dumpsys notification --noredact > "$OUT/notifications-full.txt" 2>&1
+grep -n -A 12 "pkg=$PKG" "$OUT/notifications-full.txt" | head -120 > "$OUT/notifications.txt" || true
+rm -f "$OUT/notifications-full.txt"
+adb exec-out run-as $PKG cat files/data.json > "$OUT/data.json" 2>/dev/null || true
+
+PID=$(adb shell pidof $PKG | tr -d '\r')
+echo "pid=$PID" > "$OUT/status.txt"
+adb logcat -d > "$OUT/logcat.txt"
+grep -n -A 40 "FATAL EXCEPTION" "$OUT/logcat.txt" > "$OUT/crash.txt" || true
+grep -n -E "AnimalOS|AndroidRuntime|com.ludwize" "$OUT/logcat.txt" | tail -400 > "$OUT/app-log.txt" || true
+if [ -s "$OUT/crash.txt" ]; then echo "CRASH" >> "$OUT/status.txt"; fi
+rm -f "$OUT/logcat.txt" "$OUT/ui.xml" "$OUT/tap.txt"
+cat "$OUT/status.txt" "$OUT/steps.txt"
+exit 0

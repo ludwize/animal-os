@@ -1,0 +1,145 @@
+package com.ludwize.animalcare.ui
+
+import android.Manifest
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.Pets
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import com.ludwize.animalcare.data.Prefs
+import com.ludwize.animalcare.data.Store
+import com.ludwize.animalcare.ui.theme.AppTheme
+
+class MainActivity : ComponentActivity() {
+    private val nav = Navigator()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        if (intent?.getBooleanExtra(EXTRA_DEMO, false) == true) Demo.seedIfEmpty()
+        handleIntent(intent)
+        setContent {
+            val theme by Prefs.theme.collectAsState()
+            AppTheme(theme) {
+                CompositionLocalProvider(LocalNav provides nav) { Root(nav) }
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleIntent(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // reminders may have been completed from a notification while we were in background
+        com.ludwize.animalcare.remind.Scheduler.reschedule(this)
+    }
+
+    private fun handleIntent(i: Intent?) {
+        when (i?.getStringExtra(EXTRA_TAB)) {
+            "reminders" -> nav.tab(Tab.REMINDERS)
+            "cases" -> nav.tab(Tab.CASES)
+        }
+    }
+
+    companion object {
+        const val EXTRA_TAB = "tab"
+        const val EXTRA_DEMO = "demo"
+    }
+}
+
+@Composable
+private fun Root(nav: Navigator) {
+    val notifPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    LaunchedEffect(Unit) {
+        if (Build.VERSION.SDK_INT >= 33 && !Prefs.onboarded) {
+            Prefs.onboarded = true
+            notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        com.ludwize.animalcare.update.UpdateState.check()
+    }
+    BackHandler(enabled = nav.stack.isNotEmpty() || nav.tab.value != Tab.ANIMALS) {
+        if (!nav.back()) nav.tab(Tab.ANIMALS)
+    }
+    val db by Store.db.collectAsState()
+    val overdue = remember(db) {
+        val now = System.currentTimeMillis()
+        db.reminders.count { !it.done && it.at <= now }
+    }
+    val entry = nav.stack.lastOrNull()
+    val top = entry?.route
+
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        bottomBar = {
+            if (top == null) NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+                Tab.entries.forEach { t ->
+                    NavigationBarItem(
+                        selected = nav.tab.value == t,
+                        onClick = { nav.tab(t) },
+                        icon = {
+                            val icon = when (t) {
+                                Tab.ANIMALS -> Icons.Filled.Pets
+                                Tab.REMINDERS -> Icons.Filled.Alarm
+                                Tab.CASES -> Icons.Filled.FolderOpen
+                                Tab.SETTINGS -> Icons.Filled.Settings
+                            }
+                            if (t == Tab.REMINDERS && overdue > 0) BadgedBox(badge = { Badge { Text("$overdue") } }) { Icon(icon, t.label) }
+                            else Icon(icon, t.label)
+                        },
+                        label = { Text(t.label) },
+                    )
+                }
+            }
+        },
+    ) { pad ->
+        val p = if (top == null) pad else PaddingValues()
+        Box(Modifier.fillMaxSize()) { CompositionLocalProvider(LocalEntry provides entry) {
+            when (top) {
+                null -> when (nav.tab.value) {
+                    Tab.ANIMALS -> AnimalsScreen(p)
+                    Tab.REMINDERS -> RemindersScreen(p)
+                    Tab.CASES -> CasesScreen(p)
+                    Tab.SETTINGS -> SettingsScreen(p)
+                }
+                is Route.AnimalDetail -> AnimalDetailScreen(top.id, p)
+                is Route.AnimalEdit -> AnimalEditScreen(top.id, p)
+                is Route.HealthEdit -> HealthEditScreen(top.animalId, top.id, p)
+                is Route.TreatmentEdit -> TreatmentEditScreen(top.animalId, top.id, p)
+                is Route.ReminderEdit -> ReminderEditScreen(top.animalId, top.id, p)
+                is Route.CaseDetail -> CaseDetailScreen(top.id, p)
+                is Route.CaseEdit -> CaseEditScreen(top.animalId, top.id, p)
+                is Route.Photo -> PhotoScreen(top.file)
+            }
+        } }
+    }
+}
