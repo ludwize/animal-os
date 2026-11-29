@@ -16,8 +16,15 @@ shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1" >> "$OUT/step
 
 # tap_text <text> : exact text/content-desc match, then "contains" match; "@edit:N" taps the N-th text field
 tap_text() {
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-  adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
+  rm -f "$OUT/ui.xml"
+  for try in 1 2 3; do
+    adb shell rm -f /sdcard/ui.xml
+    DUMP=$(adb shell uiautomator dump /sdcard/ui.xml 2>&1 | tr -d '\r')
+    adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
+    if [ -s "$OUT/ui.xml" ]; then break; fi
+    echo "dump failed ($1, try $try): $DUMP" >> "$OUT/dump-errors.txt"
+    sleep 3
+  done
   python3 - "$1" "$OUT/ui.xml" ${2:+exact} <<'PY' > "$OUT/tap.txt"
 import re, sys, xml.etree.ElementTree as ET
 want, path = sys.argv[1], sys.argv[2]
@@ -46,6 +53,8 @@ PY
     echo "tapped $1" >> "$OUT/steps.txt"
   else
     echo "NOT FOUND: $1" >> "$OUT/steps.txt"
+    N=$(grep -c "NOT FOUND" "$OUT/steps.txt")
+    [ -s "$OUT/ui.xml" ] && cp "$OUT/ui.xml" "$OUT/notfound-$N.xml"
   fi
   sleep 2
 }
