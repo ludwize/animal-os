@@ -29,11 +29,11 @@ tapped Sačuvaj
 shot 34-rex-with-reminder
 tapped Podsetnici
 shot 40-reminders
-shot 41-reminders-scroll
-NOT FOUND: Kupiti hranu
+tapped Kupiti hranu (Lola)
 shot 42-reminder-edit
-NOT FOUND: Urađeno
+tapped Urađeno
 shot 43-reminders-after-done
+shot 41-reminders-scroll
 tapped Slučajevi
 shot 50-cases
 tapped Povreda noge
@@ -46,8 +46,8 @@ shot 54-case-new
 shot 55-case-new-scroll
 tapped Podešavanja
 shot 60-settings
-shot 61-settings-scroll
-NOT FOUND: Svetla
+tapped Svetla
+shot 61-settings-scroll-light
 tapped Životinje
 shot 62-animals-light
 NOT FOUND: Lola
