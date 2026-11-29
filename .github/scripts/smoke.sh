@@ -57,7 +57,7 @@ PY
     case "$1" in
       "Dodaj životinju"|"Novi podsetnik"|"Novi slučaj")
         # the FAB is drawn but uiautomator does not report it: tap its usual spot
-        adb shell input tap $((W * 72 / 100)) $((H * 75 / 100))
+        adb shell input tap $((W * 68 / 100)) $((H * 81 / 100))
         echo "tapped $1 (FAB position)" >> "$OUT/steps.txt"; sleep 2; return ;;
     esac
     echo "NOT FOUND: $1" >> "$OUT/steps.txt"
