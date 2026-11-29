@@ -18,39 +18,39 @@ shot 14-lola-scroll
 shot 15-lola-scroll
 tapped Dodaj životinju (FAB position)
 shot 30-animal-new
-NOT FOUND: @edit:0
+tapped @edit:0
 shot 31-animal-new-filled
-NOT FOUND: Sačuvaj
+tapped Sačuvaj
 shot 32-rex-detail
-NOT FOUND: Dodaj
+tapped Dodaj
 shot 33-reminder-new
-NOT FOUND: @edit:0
-NOT FOUND: Sačuvaj
+tapped @edit:0
+tapped Sačuvaj
 shot 34-rex-with-reminder
-NOT FOUND: Podsetnici
+tapped Podsetnici
 shot 40-reminders
 shot 41-reminders-scroll
 NOT FOUND: Kupiti hranu
 shot 42-reminder-edit
 NOT FOUND: Urađeno
 shot 43-reminders-after-done
-NOT FOUND: Slučajevi
+tapped Slučajevi
 shot 50-cases
-NOT FOUND: Povreda noge
+tapped Povreda noge
 shot 51-case-detail
 shot 52-case-detail-scroll
-NOT FOUND: Zatvoreni
+tapped Zatvoreni
 shot 53-cases-closed
 tapped Novi slučaj (FAB position)
 shot 54-case-new
 shot 55-case-new-scroll
-NOT FOUND: Podešavanja
+tapped Podešavanja
 shot 60-settings
 shot 61-settings-scroll
 NOT FOUND: Svetla
-NOT FOUND: Životinje
+tapped Životinje
 shot 62-animals-light
 NOT FOUND: Lola
 shot 63-lola-light
-NOT FOUND: Podešavanja
-NOT FOUND: Tamna
+tapped Podešavanja
+tapped Tamna
