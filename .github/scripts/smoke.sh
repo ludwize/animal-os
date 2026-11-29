@@ -12,6 +12,8 @@ adb logcat -c
 adb shell am start -W -n $PKG/.ui.MainActivity --ez demo true > "$OUT/start.txt" 2>&1
 sleep 8
 
+SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)
+W=${SIZE%x*}; H=${SIZE#*x}
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1" >> "$OUT/steps.txt"; }
 
 # tap_text <text> : exact text/content-desc match, then "contains" match; "@edit:N" taps the N-th text field
@@ -52,6 +54,12 @@ PY
     adb shell input tap $(cat "$OUT/tap.txt")
     echo "tapped $1" >> "$OUT/steps.txt"
   else
+    case "$1" in
+      "Dodaj životinju"|"Novi podsetnik"|"Novi slučaj")
+        # the FAB is drawn but uiautomator does not report it: tap its usual spot
+        adb shell input tap $((W * 72 / 100)) $((H * 75 / 100))
+        echo "tapped $1 (FAB position)" >> "$OUT/steps.txt"; sleep 2; return ;;
+    esac
     echo "NOT FOUND: $1" >> "$OUT/steps.txt"
     N=$(grep -c "NOT FOUND" "$OUT/steps.txt")
     [ -s "$OUT/ui.xml" ] && cp "$OUT/ui.xml" "$OUT/notfound-$N.xml"
@@ -59,8 +67,6 @@ PY
   sleep 2
 }
 
-SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)
-W=${SIZE%x*}; H=${SIZE#*x}
 scroll() { adb shell input swipe $((W / 2)) $((H * 3 / 4)) $((W / 2)) $((H / 4)) 400; sleep 2; }
 back() { adb shell input keyevent KEYCODE_BACK; sleep 2; }
 # scroll down until an exact text is visible, then tap it
