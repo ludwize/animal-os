@@ -1,26 +1,32 @@
 # Animal OS — stanje rada (handoff)
 
-Radni naziv: **Animal OS** (konačno ime još nije izabrano; displayName se lako menja).
+Radni naziv: **Animal OS** (konačno ime još nije izabrano; menja se u `res/values/strings.xml` → app_name).
 applicationId: `com.ludwize.animalcare` — NIKAD ne menjati (updater + lokalni podaci).
+
+## Status: v1 završen (build 6+), smoke test na emulatoru prolazi bez crash-a
 
 ## Odluke
 - MVP za Gorana i njegovu kuju (lični karton), kasnije azil / centar za divlje životinje.
-- Podaci: lokalno (data.json + photos/ + files/), backup kao zip na Google Drive preko SAF (bez OAuth), auto-backup WorkManager 12h.
-- Model je spreman za kasniji cloud sync (Supabase): `updatedAt` na svim entitetima + `tombstones`.
-- Faza 2: web stranica sinhronizovana sa app (pregled/unos sa računara + deljenje kartona sa veterinarom, read-only link).
-- v1 funkcije: profil + slike, zdravstveni karton (vakcine, pregledi, nalazi sa PDF/slikama, težina, sledeći termin → podsetnik), terapije (vremena, ponavljanje → podsetnici), podsetnici sa notifikacijama (Urađeno / Za 30 min), slučajevi (prijem → događaji → ishod).
-- UI srpski latinica, tamna tema, amber akcenat.
-- Signing: ključ alias `animalos`, `signing/release.jks.enc`, secret `KP_SIGNING_PASS` je postavljen u repou.
+- Podaci: lokalno (data.json + photos/ + files/), backup kao zip preko SAF (Google Drive u sistemskom izboru fajla, bez OAuth), auto-backup WorkManager 12h ako ima izmena.
+- Model spreman za cloud sync (Supabase): `updatedAt` na svim entitetima + `tombstones`.
+- Faza 2: web stranica sinhronizovana sa app (pregled/unos sa računara + read-only link za veterinara).
+- UI srpski latinica, tamna tema (svetla/sistem u podešavanjima), amber akcenat.
+- Signing: ključ alias `animalos`, `signing/release.jks.enc`, secret `KP_SIGNING_PASS` postavljen.
 
-## Urađeno (kod)
-- build.gradle (AGP 8.7.3, Kotlin 2.1.0, serialization), proguard
-- data/: Models, Store (StateFlow + JSON, reminder logika), Prefs, MediaFiles (uvoz/umanjenje slika, prilozi), Backup (+ BackupWorker)
-- remind/Scheduler (AlarmManager + WorkManager safety net, receiveri)
-- update/ (Updater, Http), App.kt
-- ui/: Theme, Nav, Common komponente
+## Šta postoji
+- Tabovi: Životinje, Podsetnici (badge za zakasnele), Slučajevi, Podešavanja.
+- Životinje: lista (aktivne/arhiva, pretraga >5), kartica "Danas" sa podsetnicima, profil sa slikama (galerija/kamera, naslovna, zoom, brisanje),
+  podsetnici životinje, zdravstveni karton (tipovi, prilozi PDF/slike, cena, sledeći termin → podsetnik, +1/3/6/12 mes.), grafikon težine,
+  terapije (više vremena dnevno, ponavljanje, kraj, pauza, istorija datih doza), slučajevi, "Podeli karton" (tekst za veterinara).
+- Podsetnici: grupe Kasni/Danas/Sutra/7 dana/Kasnije/Urađeno, notifikacije sa Urađeno / Za 30 min, AlarmManager exact (USE_EXACT_ALARM) + WorkManager 15 min.
+- Slučajevi: prijem → tok (događaji) → ishod, opcija arhiviranja životinje pri zatvaranju, statistika ishoda.
+- Podešavanja: tema, backup/restore, status obaveštenja, self-update sa GitHub Releases.
+- Forme čuvaju nacrt dok se otvara drugi ekran (Navigator.Entry bag / rememberKept).
 
-## Ostalo
-- ui/MainActivity + ekrani: Animals, AnimalDetail, AnimalEdit, HealthEdit, TreatmentEdit, Reminders, ReminderEdit, Cases, CaseDetail, CaseEdit, Photo, Settings (backup/restore/update/tema)
-- AndroidManifest, res (ikonica, ic_notification, file_paths, themes, strings)
-- .github/workflows/build.yml + smoke.sh (paket com.ludwize.animalcare)
-- push → CI → emulator screenshotovi → APK
+## CI
+- push na main → build.yml: APK u ci-logs/apk + GitHub release `build-N` → smoke job (API 34 emulator, `--ez demo true` puni demo podatke samo na praznoj instalaciji).
+- smoke.sh: FAB dugmad uiautomator ne vidi → tapka se po poziciji (68% / 81% ekrana).
+
+## Ideje za dalje
+- Web sync (Supabase) + read-only link za veterinara.
+- Widget "Danas", PDF izvoz kartona, više korisnika (azil).

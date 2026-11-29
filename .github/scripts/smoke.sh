@@ -118,12 +118,12 @@ back
 tap_text "Podsetnici"
 sleep 2
 shot 40-reminders
-scroll; shot 41-reminders-scroll
-tap_text "Kupiti hranu"
+tap_text "Kupiti hranu (Lola)"
 shot 42-reminder-edit
 tap_text "Urađeno"
 sleep 2
 shot 43-reminders-after-done
+scroll; shot 41-reminders-scroll
 
 # --- cases
 tap_text "Slučajevi"
@@ -144,8 +144,9 @@ back
 tap_text "Podešavanja"
 sleep 3
 shot 60-settings
-scroll; shot 61-settings-scroll
 tap_text "Svetla"
+sleep 2
+scroll; shot 61-settings-scroll-light
 sleep 2
 tap_text "Životinje"
 sleep 2
