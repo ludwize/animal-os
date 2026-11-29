@@ -16,7 +16,7 @@ shot 12-lola-scroll
 shot 13-lola-scroll
 shot 14-lola-scroll
 shot 15-lola-scroll
-NOT FOUND: Dodaj životinju
+tapped Dodaj životinju (FAB position)
 shot 30-animal-new
 NOT FOUND: @edit:0
 shot 31-animal-new-filled
@@ -41,7 +41,7 @@ shot 51-case-detail
 shot 52-case-detail-scroll
 NOT FOUND: Zatvoreni
 shot 53-cases-closed
-NOT FOUND: Novi slučaj
+tapped Novi slučaj (FAB position)
 shot 54-case-new
 shot 55-case-new-scroll
 NOT FOUND: Podešavanja
