@@ -23,8 +23,14 @@ applicationId: `com.ludwize.animalcare` — NIKAD ne menjati (updater + lokalni 
 - Podešavanja: tema, backup/restore, status obaveštenja, self-update sa GitHub Releases.
 - Forme čuvaju nacrt dok se otvara drugi ekran (Navigator.Entry bag / rememberKept).
 
+## Varijante (flavors)
+- `github`: APK za ručnu instalaciju, sa self-update iz GitHub Releases (INTERNET + REQUEST_INSTALL_PACKAGES samo ovde, `app/src/github`).
+- `play`: za Google Play (AAB), bez self-update i bez mreže; `SelfUpdate` je prazan stub u `app/src/play`. Isti applicationId za sada; Play ID se bira pre prvog upload-a.
+
 ## CI
-- push na main → build.yml: APK u ci-logs/apk + GitHub release `build-N` → smoke job (API 34 emulator, `--ez demo true` puni demo podatke samo na praznoj instalaciji).
+- push na main → build.yml: github APK u ci-logs/apk + GitHub release `build-N` (samo APK, bez AAB) → smoke job za obe varijante (API 34 emulator, `--ez demo true` puni demo podatke samo na praznoj instalaciji).
+- Play AAB je artifact `aab-play` u Actions run-u (za ručni upload u Play Console). Build pada ako play APK ima INTERNET ili REQUEST_INSTALL_PACKAGES.
+- PR na main: isti build i smoke, ali bez release-a i bez pisanja u ci-logs.
 - smoke.sh: FAB dugmad uiautomator ne vidi → tapka se po poziciji (68% / 81% ekrana).
 
 ## Ideje za dalje

@@ -33,11 +33,8 @@ import com.ludwize.animalcare.data.Store
 import com.ludwize.animalcare.data.ThemeMode
 import com.ludwize.animalcare.remind.Scheduler
 import com.ludwize.animalcare.ui.theme.K
-import com.ludwize.animalcare.update.Release
-import com.ludwize.animalcare.update.UpdateState
-import com.ludwize.animalcare.update.Updater
+import com.ludwize.animalcare.update.SelfUpdate
 import kotlinx.coroutines.launch
-import java.io.File
 
 @Composable
 fun SettingsScreen(pad: PaddingValues) {
@@ -131,8 +128,10 @@ fun SettingsScreen(pad: PaddingValues) {
             Text("Aktivnih podsetnika: $open", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
         }
 
-        SectionTitle("Ažuriranje")
-        UpdateCard()
+        if (SelfUpdate.ENABLED) {
+            SectionTitle("Ažuriranje")
+            SelfUpdate.SettingsCard()
+        }
 
         SectionTitle("O aplikaciji")
         Card {
@@ -174,58 +173,5 @@ private fun StatusLine(ok: Boolean, text: String) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 3.dp)) {
         Icon(if (ok) Icons.Filled.CheckCircle else Icons.Filled.Warning, null, Modifier.size(18.dp), tint = if (ok) K.Green else K.Accent)
         Text(text, Modifier.padding(start = 8.dp), fontSize = 14.sp)
-    }
-}
-
-@Composable
-private fun UpdateCard() {
-    val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val available by UpdateState.available.collectAsState()
-    var checking by remember { mutableStateOf(false) }
-    var latest by remember { mutableStateOf<Release?>(null) }
-    var progress by remember { mutableStateOf<Float?>(null) }
-    var apk by remember { mutableStateOf<File?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
-    var checkedOnce by remember { mutableStateOf(false) }
-
-    Card {
-        val r = available
-        when {
-            r != null -> {
-                Text("Dostupna nova verzija: build ${r.build}", fontWeight = FontWeight.SemiBold)
-                if (r.sizeBytes > 0) Text("%.1f MB".format(r.sizeBytes / 1_000_000.0), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(8.dp))
-                val p = progress
-                if (p != null) LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth())
-                else Button(onClick = {
-                    val ready = apk
-                    if (ready != null) Updater.install(ctx, ready)
-                    else {
-                        error = null; progress = 0f
-                        scope.launch {
-                            runCatching { Updater.download(ctx, r) { progress = it } }
-                                .onSuccess { apk = it; progress = null; Updater.install(ctx, it) }
-                                .onFailure { error = it.message; progress = null }
-                        }
-                    }
-                }) { Icon(Icons.Filled.SystemUpdate, null); Spacer(Modifier.width(8.dp)); Text(if (apk != null) "Instaliraj" else "Preuzmi i instaliraj") }
-            }
-            else -> {
-                Text(
-                    when {
-                        checking -> "Proveravam…"
-                        checkedOnce && latest == null -> "Provera nije uspela (nema interneta?)"
-                        else -> "Imaš najnoviju verziju (build ${BuildConfig.BUILD_NUMBER})"
-                    },
-                    fontSize = 14.sp,
-                )
-                SmallButton("Proveri sada", Icons.Filled.Refresh, Modifier.padding(top = 6.dp)) {
-                    checking = true
-                    scope.launch { latest = UpdateState.check(force = true); checking = false; checkedOnce = true }
-                }
-            }
-        }
-        error?.let { Text("Greška: $it", color = K.Red, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp)) }
     }
 }

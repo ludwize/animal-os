@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths-ignore: ['HANDOFF.md']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -39,36 +41,60 @@ jobs:
             echo "::warning::KP_SIGNING_PASS secret missing; APK is signed with a throwaway debug key (updates over an old install will fail)"
           fi
 
-      - name: Build release APK
+      - name: Build github APK, play APK and play AAB
         run: |
           chmod +x gradlew
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace assembleRelease 2>&1 | tee build.log
+          ./gradlew --no-daemon --stacktrace assembleGithubRelease assemblePlayRelease bundlePlayRelease 2>&1 | tee build.log
 
       - name: Publish build log on failure
-        if: failure()
+        if: failure() && github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/publish-log.sh build build.log
 
-      - name: Rename APK
+      - name: Collect outputs
         run: |
-          mkdir -p out
-          cp app/build/outputs/apk/release/app-release.apk "out/AnimalOS-1.0.${{ github.run_number }}.apk"
-          ls -la out
+          mkdir -p out out-play
+          cp app/build/outputs/apk/github/release/app-github-release.apk "out/AnimalOS-1.0.${{ github.run_number }}.apk"
+          cp app/build/outputs/apk/play/release/app-play-release.apk "out-play/AnimalOS-play-1.0.${{ github.run_number }}.apk"
+          cp app/build/outputs/bundle/playRelease/app-play-release.aab "out-play/AnimalOS-play-1.0.${{ github.run_number }}.aab"
+          ls -la out out-play
+          echo "Play permissions:"
+          AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
+          "$AAPT2" dump permissions app/build/outputs/apk/play/release/app-play-release.apk | tee out-play/permissions.txt
+          if grep -qE 'REQUEST_INSTALL_PACKAGES|android.permission.INTERNET' out-play/permissions.txt; then
+            echo "::error::play build must not have INTERNET or REQUEST_INSTALL_PACKAGES"; exit 1
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
-          name: apk
+          name: apk-github
           path: out/*.apk
           retention-days: 14
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-play
+          path: out-play/*.apk
+          retention-days: 14
+
+      # The AAB is only for a manual upload to Play Console. It is never attached to a GitHub
+      # release, so the in-app updater (github flavor) keeps picking up only the github APK.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aab-play
+          path: out-play/*.aab
+          retention-days: 14
+
       - name: Publish APK to ci-logs branch
+        if: github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/publish-log.sh apk out
 
       - name: GitHub release
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
@@ -80,12 +106,16 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        flavor: [github, play]
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/download-artifact@v4
         with:
-          name: apk
+          name: apk-${{ matrix.flavor }}
           path: out
 
       - name: Enable KVM
@@ -105,7 +135,14 @@ jobs:
           script: bash .github/scripts/smoke.sh
 
       - name: Publish smoke results
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash .github/scripts/publish-log.sh smoke smoke
+        run: bash .github/scripts/publish-log.sh ${{ matrix.flavor == 'github' && 'smoke' || 'smoke-play' }} smoke
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-${{ matrix.flavor }}
+          path: smoke
+          retention-days: 14
