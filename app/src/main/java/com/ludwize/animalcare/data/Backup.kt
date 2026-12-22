@@ -23,7 +23,7 @@ import java.util.zip.ZipOutputStream
  * permission and overwrite it on every backup. No Google sign-in / OAuth needed.
  */
 object Backup {
-    const val FILE_NAME = "AnimalOS-backup.zip"
+    const val FILE_NAME = "Sharo-backup.zip"
     private const val WORK = "auto-backup"
 
     fun takePermission(ctx: Context, uri: Uri) {

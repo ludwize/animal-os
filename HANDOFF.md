@@ -1,7 +1,8 @@
 # Animal OS — stanje rada (handoff)
 
-Radni naziv: **Animal OS** (konačno ime još nije izabrano; menja se u `res/values/strings.xml` → app_name).
-applicationId: `com.ludwize.animalcare` — NIKAD ne menjati (updater + lokalni podaci).
+Ime: **Sharo** (izabrano 22. dec 2026; ranije radni naziv Animal OS). `res/values/strings.xml` → app_name, ne prevodi se.
+applicationId: `github` = `com.ludwize.animalcare` (NIKAD ne menjati: updater + lokalni podaci), `play` = `net.kravos.sharo` (ne menja se posle prvog Play upload-a).
+Namespace / Kotlin paket ostaje `com.ludwize.animalcare`.
 
 ## Status: v1 završen (build 6+), smoke test na emulatoru prolazi bez crash-a
 
@@ -25,7 +26,7 @@ applicationId: `com.ludwize.animalcare` — NIKAD ne menjati (updater + lokalni 
 
 ## Varijante (flavors)
 - `github`: APK za ručnu instalaciju, sa self-update iz GitHub Releases (INTERNET + REQUEST_INSTALL_PACKAGES samo ovde, `app/src/github`).
-- `play`: za Google Play (AAB), bez self-update i bez mreže; `SelfUpdate` je prazan stub u `app/src/play`. Isti applicationId za sada; Play ID se bira pre prvog upload-a.
+- `play`: za Google Play (AAB), bez self-update i bez mreže; `SelfUpdate` je prazan stub u `app/src/play`. applicationId `net.kravos.sharo`.
 
 ## CI
 - push na main → build.yml: github APK u ci-logs/apk + GitHub release `build-N` (samo APK, bez AAB) → smoke job za obe varijante (API 34 emulator, `--ez demo true` puni demo podatke samo na praznoj instalaciji).

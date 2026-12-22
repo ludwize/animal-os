@@ -56,11 +56,13 @@ jobs:
       - name: Collect outputs
         run: |
           mkdir -p out out-play
-          cp app/build/outputs/apk/github/release/app-github-release.apk "out/AnimalOS-1.0.${{ github.run_number }}.apk"
-          cp app/build/outputs/apk/play/release/app-play-release.apk "out-play/AnimalOS-play-1.0.${{ github.run_number }}.apk"
-          cp app/build/outputs/bundle/playRelease/app-play-release.aab "out-play/AnimalOS-play-1.0.${{ github.run_number }}.aab"
+          cp app/build/outputs/apk/github/release/app-github-release.apk "out/Sharo-1.0.${{ github.run_number }}.apk"
+          cp app/build/outputs/apk/play/release/app-play-release.apk "out-play/Sharo-play-1.0.${{ github.run_number }}.apk"
+          cp app/build/outputs/bundle/playRelease/app-play-release.aab "out-play/Sharo-play-1.0.${{ github.run_number }}.aab"
           ls -la out out-play
           echo "Play permissions:"
+          AAPT2_DIR=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          "${AAPT2_DIR}aapt2" dump packagename app/build/outputs/apk/play/release/app-play-release.apk | grep -qx net.kravos.sharo || { echo "::error::play package ID must be net.kravos.sharo"; exit 1; }
           AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
           "$AAPT2" dump permissions app/build/outputs/apk/play/release/app-play-release.apk | tee out-play/permissions.txt
           if grep -qE 'REQUEST_INSTALL_PACKAGES|android.permission.INTERNET' out-play/permissions.txt; then
@@ -98,7 +100,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: Animal OS 1.0.${{ github.run_number }}
+          name: Sharo 1.0.${{ github.run_number }}
           body: "Automatic build of ${{ github.sha }}"
           files: out/*.apk
 
@@ -109,7 +111,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        flavor: [github, play]
+        include:
+          - flavor: github
+            pkg: com.ludwize.animalcare
+          - flavor: play
+            pkg: net.kravos.sharo
     steps:
       - uses: actions/checkout@v4
 
@@ -132,7 +138,7 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none
-          script: bash .github/scripts/smoke.sh
+          script: PKG=${{ matrix.pkg }} bash .github/scripts/smoke.sh
 
       - name: Publish smoke results
         if: always() && github.event_name != 'pull_request'
