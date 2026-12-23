@@ -4,12 +4,13 @@ set -u
 OUT=smoke
 mkdir -p "$OUT"
 APK=$(ls out/*.apk | head -1)
-PKG=com.ludwize.animalcare
+# Package ID differs per flavor (github: com.ludwize.animalcare, play: net.kravos.sharo).
+PKG=${PKG:-com.ludwize.animalcare}
 
 adb install -r "$APK" > "$OUT/install.txt" 2>&1
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 adb logcat -c
-adb shell am start -W -n $PKG/.ui.MainActivity --ez demo true > "$OUT/start.txt" 2>&1
+adb shell am start -W -n $PKG/com.ludwize.animalcare.ui.MainActivity --ez demo true > "$OUT/start.txt" 2>&1
 sleep 8
 
 SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)
@@ -171,7 +172,7 @@ PID=$(adb shell pidof $PKG | tr -d '\r')
 echo "pid=$PID" > "$OUT/status.txt"
 adb logcat -d > "$OUT/logcat.txt"
 grep -n -A 40 "FATAL EXCEPTION" "$OUT/logcat.txt" > "$OUT/crash.txt" || true
-grep -n -E "AnimalOS|AndroidRuntime|com.ludwize" "$OUT/logcat.txt" | tail -400 > "$OUT/app-log.txt" || true
+grep -n -E "AnimalOS|AndroidRuntime|com.ludwize|net.kravos.sharo" "$OUT/logcat.txt" | tail -400 > "$OUT/app-log.txt" || true
 if [ -s "$OUT/crash.txt" ]; then echo "CRASH" >> "$OUT/status.txt"; fi
 rm -f "$OUT/logcat.txt" "$OUT/ui.xml" "$OUT/tap.txt"
 cat "$OUT/status.txt" "$OUT/steps.txt"

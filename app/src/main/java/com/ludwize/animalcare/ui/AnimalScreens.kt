@@ -47,7 +47,7 @@ fun AnimalsScreen(pad: PaddingValues) {
     var query by remember { mutableStateOf("") }
     var archived by remember { mutableStateOf(false) }
     Box(Modifier.fillMaxSize()) {
-        Screen("Animal OS", pad) {
+        Screen("Sharo", pad) {
             SelfUpdate.Banner { nav.tab(Tab.SETTINGS) }
             if (db.animals.isEmpty()) {
                 Empty("Još nema životinja", "Dodaj prvu: profil sa slikama, zdravstveni karton, terapije i podsetnici.")

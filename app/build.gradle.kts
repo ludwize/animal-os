@@ -26,7 +26,7 @@ android {
 
     // "github": sideloaded APK with self-update from GitHub Releases.
     // "play": Google Play build (AAB), no self-update, no INTERNET / REQUEST_INSTALL_PACKAGES.
-    // Both keep the same applicationId for now; the Play ID is decided before the first upload.
+    // "github" keeps com.ludwize.animalcare so the sideloaded install updates in place and keeps its data.
     flavorDimensions += "dist"
     productFlavors {
         create("github") {
@@ -35,6 +35,8 @@ android {
         }
         create("play") {
             dimension = "dist"
+            // Final Play package ID (Dec 22 2026). Can never change after the first Play upload.
+            applicationId = "net.kravos.sharo"
         }
     }
 
