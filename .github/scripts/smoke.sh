@@ -87,6 +87,16 @@ shot 01-animals
 tap_text "Lola"
 sleep 2
 shot 10-lola
+# vet PDF: build it and open the share sheet
+tap_text "Podeli karton"
+shot 18-share-dialog
+tap_text "PDF dokument"
+sleep 5
+shot 19-pdf-share
+# release builds can't be read with run-as, so the app logs the file it made
+adb logcat -d | grep -E "pdf ok|pdf failed" -A3 > "$OUT/pdf.txt" 2>&1 || true
+back
+sleep 1
 tap_find "Besnilo"
 shot 20-health-edit
 scroll; shot 21-health-edit-scroll
@@ -224,4 +234,5 @@ grep -n -E "AnimalOS|AndroidRuntime|com.ludwize|net.kravos.sharo" "$OUT/logcat.t
 if [ -s "$OUT/crash.txt" ]; then echo "CRASH" >> "$OUT/status.txt"; fi
 rm -f "$OUT/logcat.txt" "$OUT/ui.xml" "$OUT/tap.txt"
 cat "$OUT/status.txt" "$OUT/steps.txt"
+echo "--- vet pdf:"; cat "$OUT/pdf.txt" 2>/dev/null
 exit 0

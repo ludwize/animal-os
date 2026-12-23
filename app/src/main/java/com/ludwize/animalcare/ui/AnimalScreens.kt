@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -144,6 +145,7 @@ fun AnimalDetailScreen(id: String, pad: PaddingValues) {
     val a = db.animals.firstOrNull { it.id == id }
     if (a == null) { LaunchedEffect(Unit) { nav.back() }; return }
     var confirmDelete by remember { mutableStateOf(false) }
+    var showShare by remember { mutableStateOf(false) }
     var showAllHealth by remember { mutableStateOf(false) }
     var importing by remember { mutableStateOf(false) }
     val pick = rememberMediaPick { uris ->
@@ -156,7 +158,7 @@ fun AnimalDetailScreen(id: String, pad: PaddingValues) {
     }
 
     Screen(a.name, pad, onBack = { nav.back() }, actions = {
-        IconButton({ shareRecord(ctx, db, a) }) { Icon(Icons.Filled.Share, tr("Podeli karton", "Share record")) }
+        IconButton({ showShare = true }) { Icon(Icons.Filled.Share, tr("Podeli karton", "Share record")) }
         IconButton({ nav.go(Route.AnimalEdit(a.id)) }) { Icon(Icons.Filled.Edit, tr("Izmeni", "Edit")) }
         IconButton({ confirmDelete = true }) { Icon(Icons.Filled.Delete, tr("Obriši", "Delete")) }
     }) {
@@ -287,6 +289,25 @@ fun AnimalDetailScreen(id: String, pad: PaddingValues) {
             InfoRow(tr("Napomena", "Notes"), a.notes)
         }
     }
+    if (showShare) androidx.compose.material3.AlertDialog(
+        onDismissRequest = { showShare = false },
+        title = { Text(tr("Podeli karton", "Share record")) },
+        text = {
+            Column {
+                Text(tr("Za veterinara: PDF sa slikom, terapijama i kartonom, ili kratak tekst za poruku.",
+                    "For the vet: a PDF with photo, treatments and health record, or a short text for a message."), fontSize = 14.sp)
+                Spacer(Modifier.height(12.dp))
+                SmallButton(tr("PDF dokument", "PDF document"), Icons.Filled.PictureAsPdf, Modifier.fillMaxWidth()) {
+                    showShare = false
+                    scope.launch(Dispatchers.IO) { RecordPdf.share(ctx, db, a) }
+                }
+                Spacer(Modifier.height(6.dp))
+                SmallButton(tr("Tekst", "Text"), Icons.AutoMirrored.Filled.Notes, Modifier.fillMaxWidth()) { showShare = false; shareRecord(ctx, db, a) }
+            }
+        },
+        confirmButton = {},
+        dismissButton = { TextButton({ showShare = false }) { Text(tr("Otkaži", "Cancel")) } },
+    )
     if (confirmDelete) Confirm(
         tr("Obrisati ${a.name}?", "Delete ${a.name}?"), tr("Briše se profil, slike, karton, terapije, podsetnici i slučajevi. Ovo se ne može vratiti (osim iz rezervne kopije).", "This deletes the profile, photos, health record, treatments, reminders and cases. It can't be undone (except from a backup)."),
         onConfirm = { Store.deleteAnimal(a.id); nav.back() }, onDismiss = { confirmDelete = false },
