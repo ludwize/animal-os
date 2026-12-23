@@ -234,4 +234,5 @@ grep -n -E "AnimalOS|AndroidRuntime|com.ludwize|net.kravos.sharo" "$OUT/logcat.t
 if [ -s "$OUT/crash.txt" ]; then echo "CRASH" >> "$OUT/status.txt"; fi
 rm -f "$OUT/logcat.txt" "$OUT/ui.xml" "$OUT/tap.txt"
 cat "$OUT/status.txt" "$OUT/steps.txt"
+echo "--- vet pdf:"; cat "$OUT/pdf.txt" 2>/dev/null; grep -E "pdf failed" -A5 "$OUT/app-log.txt" 2>/dev/null || true
 exit 0
