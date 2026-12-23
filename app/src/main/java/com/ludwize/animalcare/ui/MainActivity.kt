@@ -32,6 +32,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.sp
 import com.ludwize.animalcare.data.Prefs
@@ -80,14 +82,14 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun Root(nav: Navigator) {
-    val notifPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
-    LaunchedEffect(Unit) {
-        if (Build.VERSION.SDK_INT >= 33 && !Prefs.onboarded) {
-            Prefs.onboarded = true
-            notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
-        com.ludwize.animalcare.update.SelfUpdate.checkOnStart()
+    // Existing installs that already have animals skip the intro (they set things up before it existed).
+    var intro by remember { mutableStateOf(!Prefs.introDone && Store.db.value.animals.isEmpty()) }
+    if (!intro && !Prefs.introDone) Prefs.introDone = true
+    if (intro) {
+        IntroScreen { Prefs.introDone = true; Prefs.onboarded = true; intro = false }
+        return
     }
+    LaunchedEffect(Unit) { com.ludwize.animalcare.update.SelfUpdate.checkOnStart() }
     BackHandler(enabled = nav.stack.isNotEmpty() || nav.tab.value != Tab.ANIMALS) {
         if (!nav.back()) nav.tab(Tab.ANIMALS)
     }

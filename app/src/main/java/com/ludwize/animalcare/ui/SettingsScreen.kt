@@ -190,7 +190,7 @@ fun SettingsScreen(pad: PaddingValues) {
 }
 
 @Composable
-private fun StatusLine(ok: Boolean, text: String) {
+fun StatusLine(ok: Boolean, text: String) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 3.dp)) {
         Icon(if (ok) Icons.Filled.CheckCircle else Icons.Filled.Warning, null, Modifier.size(18.dp), tint = if (ok) K.Green else K.Accent)
         Text(text, Modifier.padding(start = 8.dp), fontSize = 14.sp)
