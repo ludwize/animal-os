@@ -50,7 +50,20 @@ tapped Svetla
 shot 61-settings-scroll-light
 tapped Životinje
 shot 62-animals-light
-NOT FOUND: Lola
+tapped Lola
 shot 63-lola-light
 tapped Podešavanja
 tapped Tamna
+tapped English
+shot 70-settings-en
+tapped Animals
+shot 71-animals-en
+tapped Lola
+shot 72-lola-en
+shot 73-lola-en-scroll
+tapped Reminders
+shot 74-reminders-en
+tapped Cases
+shot 75-cases-en
+tapped Settings
+shot 76-settings-en-scroll
