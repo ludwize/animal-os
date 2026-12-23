@@ -86,7 +86,7 @@ private fun Root(nav: Navigator) {
             Prefs.onboarded = true
             notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
-        com.ludwize.animalcare.update.UpdateState.check()
+        com.ludwize.animalcare.update.SelfUpdate.checkOnStart()
     }
     BackHandler(enabled = nav.stack.isNotEmpty() || nav.tab.value != Tab.ANIMALS) {
         if (!nav.back()) nav.tab(Tab.ANIMALS)

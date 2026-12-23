@@ -36,7 +36,7 @@ import com.ludwize.animalcare.data.Sex
 import com.ludwize.animalcare.data.Species
 import com.ludwize.animalcare.data.Store
 import com.ludwize.animalcare.ui.theme.K
-import com.ludwize.animalcare.update.UpdateState
+import com.ludwize.animalcare.update.SelfUpdate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -44,19 +44,11 @@ import kotlinx.coroutines.launch
 fun AnimalsScreen(pad: PaddingValues) {
     val nav = LocalNav.current
     val db by Store.db.collectAsState()
-    val update by UpdateState.available.collectAsState()
     var query by remember { mutableStateOf("") }
     var archived by remember { mutableStateOf(false) }
     Box(Modifier.fillMaxSize()) {
         Screen("Animal OS", pad) {
-            update?.let { r ->
-                Card(onClick = { nav.tab(Tab.SETTINGS) }) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Filled.SystemUpdate, null, tint = MaterialTheme.colorScheme.primary)
-                        Text("Nova verzija (build ${r.build}) — dodirni za instalaciju", Modifier.padding(start = 10.dp), fontSize = 14.sp)
-                    }
-                }
-            }
+            SelfUpdate.Banner { nav.tab(Tab.SETTINGS) }
             if (db.animals.isEmpty()) {
                 Empty("Još nema životinja", "Dodaj prvu: profil sa slikama, zdravstveni karton, terapije i podsetnici.")
                 return@Screen
