@@ -1,16 +1,16 @@
-3:    NotificationRecord(0x01e2e295: pkg=com.ludwize.animalcare user=UserHandle{0} id=-799181361 tag=null importance=4 key=0|com.ludwize.animalcare|-799181361|null|10192: Notification(channel=podsetnici shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0x00000000 category=reminder actions=2 vis=PRIVATE))
+3:    NotificationRecord(0x07d60435: pkg=com.ludwize.animalcare user=UserHandle{0} id=-518671474 tag=null importance=4 key=0|com.ludwize.animalcare|-518671474|null|10192: Notification(channel=podsetnici shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0x00000000 category=reminder actions=2 vis=PRIVATE))
 4-      uid=10192 userId=0
 5-      opPkg=com.ludwize.animalcare
 6:      icon=Icon(typ=RESOURCE pkg=com.ludwize.animalcare id=0x7f050009)
 7-      flags=0x10
 8-      originalFlags=0x10
 9-      pri=1
-10-      key=0|com.ludwize.animalcare|-799181361|null|10192
+10-      key=0|com.ludwize.animalcare|-518671474|null|10192
 11-      seen=true
-12-      groupKey=0|com.ludwize.animalcare|-799181361|null|10192
+12-      groupKey=0|com.ludwize.animalcare|-518671474|null|10192
 13-      notification=
 14-            fullscreenIntent=null
-15-            contentIntent=PendingIntent{2e20faa: PendingIntentRecord{eb75484 com.ludwize.animalcare startActivity (allowlist: 527d933:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+15-            contentIntent=PendingIntent{16620ca: PendingIntentRecord{6dada29 com.ludwize.animalcare startActivity (allowlist: f01eee3:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
 16-            deleteIntent=null
 17-            number=0
 18-            groupAlertBehavior=0

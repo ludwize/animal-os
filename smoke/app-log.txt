@@ -1,257 +1,304 @@
-137:12-23 11:16:21.622   520   890 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.ludwize.animalcare/.ui.MainActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-153:12-23 11:16:21.650   829   862 V WindowManagerShell: Transition requested: android.os.BinderProxy@3981a7b TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ludwize.animalcare/.ui.MainActivity } baseActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} topActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} origActivity=null realActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} numActivities=1 lastActiveTime=38257 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@5f6f098} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{502f0f1 com.ludwize.animalcare.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-160:12-23 11:16:21.660   520   549 I ActivityManager: Start proc 3135:com.ludwize.animalcare/u0a192 for next-top-activity {com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}
-276:12-23 11:16:21.729   520  2157 D CoreBackPreview: Window{9aa2d u0 Splash Screen com.ludwize.animalcare}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bf9a50c, mPriority=0, mIsAnimationCallback=false}
-293:12-23 11:16:21.771   520   537 V WindowManager: Sent Transition #6 createdAt=12-23 11:16:21.597 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ludwize.animalcare/.ui.MainActivity } baseActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} topActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} origActivity=null realActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} numActivities=1 lastActiveTime=38257 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{a04996c Task{834a511 #8 type=standard A=10192:com.ludwize.animalcare}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{3c6b35 com.ludwize.animalcare.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-295:12-23 11:16:21.771   520   537 V WindowManager:     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{a04996c Task{834a511 #8 type=standard A=10192:com.ludwize.animalcare}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x5acd072 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{261fbca Task{a1cc172 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xc63227c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-433:12-23 11:16:21.884  3135  3135 D nativeloader: Configuring clns-6 for other apk /data/app/~~_iYqy6JQpD3zm4R0jBzuJw==/com.ludwize.animalcare-yscmzIz5zNbR-3Js5_HBgw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~_iYqy6JQpD3zm4R0jBzuJw==/com.ludwize.animalcare-yscmzIz5zNbR-3Js5_HBgw==/lib/x86_64:/data/app/~~_iYqy6JQpD3zm4R0jBzuJw==/com.ludwize.animalcare-yscmzIz5zNbR-3Js5_HBgw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.ludwize.animalcare
-440:12-23 11:16:21.893  3135  3135 V GraphicsEnvironment: ANGLE GameManagerService for com.ludwize.animalcare: false
-441:12-23 11:16:21.893  3135  3135 V GraphicsEnvironment: com.ludwize.animalcare is not listed in per-application setting
-583:12-23 11:16:22.043  1047  1047 D CarrierSvcBindHelper: onPackageAdded: com.ludwize.animalcare
-585:12-23 11:16:22.045  1047  1364 D ImsResolver: maybeAddedImsService, packageName: com.ludwize.animalcare
-628:12-23 11:16:22.143   520  3171 E JobScheduler.JobStatus: App com.ludwize.animalcare became active but still in NEVER bucket
-735:12-23 11:16:22.318   520  3185 D CoreBackPreview: Window{ffb1d8a u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@159d3e2, mPriority=0, mIsAnimationCallback=false}
-741:12-23 11:16:22.338  1047  1047 D CarrierSvcBindHelper: onPackageModified: com.ludwize.animalcare
-743:12-23 11:16:22.340  1047  1364 D ImsResolver: maybeAddedImsService, packageName: com.ludwize.animalcare
-1284:12-23 11:16:23.181   831   831 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.ludwize.animalcare, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
-1385:12-23 11:16:23.323   520  1697 W InputManager-JNI: Input channel object '9aa2d Splash Screen com.ludwize.animalcare (client)' was disposed without first being removed with the input manager!
-1393:12-23 11:16:23.335  3135  3135 D WM-WorkerWrapper: Starting work for com.ludwize.animalcare.remind.ReminderWorker
-1412:12-23 11:16:23.383   520  1416 I ImeTracker: com.ludwize.animalcare:ffba740: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-1413:12-23 11:16:23.384   520  1416 I ImeTracker: com.ludwize.animalcare:ffba740: onCancelled at PHASE_SERVER_SHOULD_HIDE
-1414:12-23 11:16:23.385  3135  3236 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=534f35b4-1954-49bd-bfbc-db741518ed7e, tags={ com.ludwize.animalcare.remind.ReminderWorker } ]
-1418:12-23 11:16:23.390  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=0 fieldName=null extras=null}, false)
-1440:12-23 11:16:23.409   520  1175 W JobScheduler: Job didn't exist in JobStore: 265e2d6 {androidx.work.systemjobscheduler} #u0a192/0 @androidx.work.systemjobscheduler@com.ludwize.animalcare/androidx.work.impl.background.systemjob.SystemJobService
-1441:12-23 11:16:23.409   520  3185 E JobScheduler.JobStatus: App com.ludwize.animalcare became active but still in NEVER bucket
-1459:12-23 11:16:23.419   520   537 I ActivityTaskManager: Displayed com.ludwize.animalcare/.ui.MainActivity for user 0: +1s719ms
-1461:12-23 11:16:23.421   520  3008 E JobScheduler.JobStatus: App com.ludwize.animalcare became active but still in NEVER bucket
-1937:12-23 11:16:24.130  1624  1624 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.ludwize.animalcare], userId:[0], reason:[package is added.].
-1938:12-23 11:16:24.131  1624  1624 I AiAiEcho: AppFetcherImpl onPackageChanged com.ludwize.animalcare.
-1953:12-23 11:16:24.146  1624  3461 I AiAiEcho: AppIndexer Package:[com.ludwize.animalcare] UserProfile:[0] Enabled:[true].
-1954:12-23 11:16:24.147  1624  3461 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.ludwize.animalcare], userId:[0], reason:[package is updated.].
-2464:12-23 11:16:24.478  1624  1624 I AiAiEcho: AppFetcherImpl onPackageChanged com.ludwize.animalcare.
-2465:12-23 11:16:24.478  1624  3461 I AiAiEcho: AppIndexer Package:[com.ludwize.animalcare] UserProfile:[0] Enabled:[true].
-2466:12-23 11:16:24.478  1624  3461 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.ludwize.animalcare], userId:[0], reason:[package is updated.].
-2935:12-23 11:16:25.327  1047  1047 D CarrierSvcBindHelper: onPackageModified: com.ludwize.animalcare
-2963:12-23 11:16:25.379  1047  1364 D ImsResolver: maybeAddedImsService, packageName: com.ludwize.animalcare
-3331:12-23 11:16:25.582  3135  3135 D WM-RescheduleReceiver: Received intent Intent { act=android.intent.action.BOOT_COMPLETED flg=0x89000010 cmp=com.ludwize.animalcare/androidx.work.impl.background.systemalarm.RescheduleReceiver (has extras) }
-4379:12-23 11:16:27.566  3135  3767 D ProfileInstaller: Installing profile for com.ludwize.animalcare
-6619:12-23 11:16:31.410  1415  4092 I FontLog : Package com.ludwize.animalcare has no metadata [CONTEXT service_id=132 ]
-6725:12-23 11:16:31.635  1463  3280 I BlockstoreStorage: Clearing Blockstore Data for package com.ludwize.animalcare [CONTEXT service_id=258 ]
-6814:12-23 11:16:32.071  4119  4119 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-6816:12-23 11:16:32.083  4119  4119 I AndroidRuntime: Using default boot image
-6817:12-23 11:16:32.083  4119  4119 I AndroidRuntime: Leaving lock profiling enabled
-6887:12-23 11:16:32.311  4119  4119 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-7447:12-23 11:16:33.478  4119  4119 D AndroidRuntime: Shutting down VM
-8994:12-23 11:16:38.709  4294  4294 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-8995:12-23 11:16:38.713  4294  4294 I AndroidRuntime: Using default boot image
-8996:12-23 11:16:38.713  4294  4294 I AndroidRuntime: Leaving lock profiling enabled
-9009:12-23 11:16:38.831  4294  4294 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-9058:12-23 11:16:39.881  4294  4294 D AndroidRuntime: Shutting down VM
-12653:12-23 11:16:45.614  4594  4594 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12654:12-23 11:16:45.638  4594  4594 I AndroidRuntime: Using default boot image
-12655:12-23 11:16:45.638  4594  4594 I AndroidRuntime: Leaving lock profiling enabled
-12720:12-23 11:16:45.846  4594  4594 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-13383:12-23 11:16:46.994  4594  4594 D AndroidRuntime: Shutting down VM
-21468:12-23 11:16:52.659  5002  5002 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-21469:12-23 11:16:52.677  5002  5002 I AndroidRuntime: Using default boot image
-21470:12-23 11:16:52.677  5002  5002 I AndroidRuntime: Leaving lock profiling enabled
-21561:12-23 11:16:52.865  5002  5002 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-23363:12-23 11:16:53.923  5002  5002 D AndroidRuntime: Shutting down VM
-26512:12-23 11:17:01.702  5510  5510 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-26513:12-23 11:17:01.707  5510  5510 I AndroidRuntime: Using default boot image
-26514:12-23 11:17:01.707  5510  5510 I AndroidRuntime: Leaving lock profiling enabled
-26533:12-23 11:17:01.880  5510  5510 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-26707:12-23 11:17:02.948  5510  5510 D AndroidRuntime: Shutting down VM
-33660:12-23 11:17:08.472  5677  5677 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-33662:12-23 11:17:08.478  5677  5677 I AndroidRuntime: Using default boot image
-33663:12-23 11:17:08.478  5677  5677 I AndroidRuntime: Leaving lock profiling enabled
-33722:12-23 11:17:08.587  5677  5677 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-34207:12-23 11:17:09.640  5677  5677 D AndroidRuntime: Shutting down VM
-38165:12-23 11:17:15.155  5753  5753 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-38166:12-23 11:17:15.159  5753  5753 I AndroidRuntime: Using default boot image
-38167:12-23 11:17:15.159  5753  5753 I AndroidRuntime: Leaving lock profiling enabled
-38208:12-23 11:17:15.260  5753  5753 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-38670:12-23 11:17:16.323  5753  5753 D AndroidRuntime: Shutting down VM
-42928:12-23 11:17:38.849  5863  5863 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-42929:12-23 11:17:38.852  5863  5863 I AndroidRuntime: Using default boot image
-42930:12-23 11:17:38.852  5863  5863 I AndroidRuntime: Leaving lock profiling enabled
-42943:12-23 11:17:38.931  5863  5863 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-43001:12-23 11:17:39.963  5863  5863 D AndroidRuntime: Shutting down VM
-43103:12-23 11:17:43.035  5893  5893 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-43104:12-23 11:17:43.039  5893  5893 I AndroidRuntime: Using default boot image
-43105:12-23 11:17:43.039  5893  5893 I AndroidRuntime: Leaving lock profiling enabled
-43316:12-23 11:17:43.166  5893  5893 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-43772:12-23 11:17:44.263  5893  5893 D AndroidRuntime: Shutting down VM
-43949:12-23 11:17:45.254  3135  3135 I ImeTracker: com.ludwize.animalcare:8379fa13: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
-43952:12-23 11:17:45.255  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, false)
-43969:12-23 11:17:45.298  3135  3135 I ImeTracker: com.ludwize.animalcare:e0ff4ecf: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
-43979:12-23 11:17:45.317  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, true)
-43983:12-23 11:17:45.320  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}]}, false)
-43997:12-23 11:17:45.406  1519  1519 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
-44051:12-23 11:17:45.458   520  2213 D CoreBackPreview: Window{ffb1d8a u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4e4224f, mPriority=0, mIsAnimationCallback=false}
-44052:12-23 11:17:45.459   520  3185 I ImeTracker: com.ludwize.animalcare:8379fa13: onFailed at PHASE_WM_SHOW_IME_RUNNER
-44186:12-23 11:17:46.142  3135  3135 I ImeTracker: com.ludwize.animalcare:e0ff4ecf: onShown
-44237:12-23 11:17:46.211  3135  3135 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 12105, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.ludwize.animalcare>
-44361:12-23 11:17:48.598  6006  6006 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-44362:12-23 11:17:48.602  6006  6006 I AndroidRuntime: Using default boot image
-44363:12-23 11:17:48.602  6006  6006 I AndroidRuntime: Leaving lock profiling enabled
-44376:12-23 11:17:48.683  6006  6006 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-44458:12-23 11:17:49.716  6006  6006 D AndroidRuntime: Shutting down VM
-44532:12-23 11:17:50.608  3135  3135 I ImeTracker: com.ludwize.animalcare:86227009: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
-44533:12-23 11:17:50.609  3135  3135 I ImeTracker: com.ludwize.animalcare:390929f7: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
-44540:12-23 11:17:50.615  3135  3135 I ImeTracker: com.ludwize.animalcare:390929f7: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
-44544:12-23 11:17:50.617  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=0 fieldName=null extras=null}, true)
-44546:12-23 11:17:50.617   520   592 D CoreBackPreview: Window{ffb1d8a u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@eb943cb, mPriority=0, mIsAnimationCallback=false}
-44549:12-23 11:17:50.630  3135  3135 I ImeTracker: com.ludwize.animalcare:50da0491: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
-44550:12-23 11:17:50.630   520   592 I ImeTracker: com.ludwize.animalcare:50da0491: onCancelled at PHASE_SERVER_SHOULD_HIDE
-44551:12-23 11:17:50.630  3135  3135 I ImeTracker: com.ludwize.animalcare:86227009: onHidden
-44553:12-23 11:17:50.691  3135  3135 W FrameTracker: Missed SF frame:UNKNOWN: 80, 12388, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.ludwize.animalcare>
-44567:12-23 11:17:54.792  6037  6037 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-44568:12-23 11:17:54.796  6037  6037 I AndroidRuntime: Using default boot image
-44569:12-23 11:17:54.796  6037  6037 I AndroidRuntime: Leaving lock profiling enabled
-44582:12-23 11:17:54.876  6037  6037 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-44631:12-23 11:17:55.903  6037  6037 D AndroidRuntime: Shutting down VM
-44792:12-23 11:17:59.037  6079  6079 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-44793:12-23 11:17:59.041  6079  6079 I AndroidRuntime: Using default boot image
-44794:12-23 11:17:59.041  6079  6079 I AndroidRuntime: Leaving lock profiling enabled
-44807:12-23 11:17:59.122  6079  6079 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-44890:12-23 11:18:00.154  6079  6079 D AndroidRuntime: Shutting down VM
-44948:12-23 11:18:01.027  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, true)
-44952:12-23 11:18:01.028  3135  3135 I ImeTracker: com.ludwize.animalcare:3b50dfd0: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
-44955:12-23 11:18:01.030  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}]}, false)
-44956:12-23 11:18:01.032  3135  3135 I ImeTracker: com.ludwize.animalcare:4d27b5af: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
-44963:12-23 11:18:01.046  1519  1519 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
-45018:12-23 11:18:01.075   520   533 D CoreBackPreview: Window{ffb1d8a u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b10efed, mPriority=0, mIsAnimationCallback=false}
-45019:12-23 11:18:01.075   520   533 I ImeTracker: com.ludwize.animalcare:3b50dfd0: onFailed at PHASE_WM_SHOW_IME_RUNNER
-45040:12-23 11:18:01.112  3135  3135 I ImeTracker: com.ludwize.animalcare:4d27b5af: onShown
-45106:12-23 11:18:01.174  3135  3135 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 12629, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.ludwize.animalcare>
-45121:12-23 11:18:03.180  6112  6112 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-45122:12-23 11:18:03.183  6112  6112 I AndroidRuntime: Using default boot image
-45123:12-23 11:18:03.183  6112  6112 I AndroidRuntime: Leaving lock profiling enabled
-45136:12-23 11:18:03.262  6112  6112 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-45197:12-23 11:18:04.296  6112  6112 D AndroidRuntime: Shutting down VM
-45271:12-23 11:18:05.191  3135  3135 I ImeTracker: com.ludwize.animalcare:66462efa: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
-45272:12-23 11:18:05.191  3135  3135 I ImeTracker: com.ludwize.animalcare:2ce04ae1: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
-45282:12-23 11:18:05.198  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=0 fieldName=null extras=null}, true)
-45286:12-23 11:18:05.201  3135  3135 I ImeTracker: com.ludwize.animalcare:2ce04ae1: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
-45288:12-23 11:18:05.201   520  2708 D CoreBackPreview: Window{ffb1d8a u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@55232eb, mPriority=0, mIsAnimationCallback=false}
-45289:12-23 11:18:05.210  3135  3135 I ImeTracker: com.ludwize.animalcare:53f031f: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
-45290:12-23 11:18:05.210   520  2708 I ImeTracker: com.ludwize.animalcare:53f031f: onCancelled at PHASE_SERVER_SHOULD_HIDE
-45291:12-23 11:18:05.210  3135  3135 I ImeTracker: com.ludwize.animalcare:66462efa: onHidden
-45293:12-23 11:18:05.274  3135  3135 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 12897, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.ludwize.animalcare>
-45309:12-23 11:18:11.395  6150  6150 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-45310:12-23 11:18:11.398  6150  6150 I AndroidRuntime: Using default boot image
-45311:12-23 11:18:11.398  6150  6150 I AndroidRuntime: Leaving lock profiling enabled
-45325:12-23 11:18:11.478  6150  6150 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-45388:12-23 11:18:12.505  6150  6150 D AndroidRuntime: Shutting down VM
-45600:12-23 11:18:14.045   520   537 V WindowManager:     info={id=7 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{261fbca Task{a1cc172 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xc63227c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{a04996c Task{834a511 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x5acd072 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{cc1f790 token=android.os.Binder@a4f8253})/@0x91c51cf sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-45668:12-23 11:18:17.592  6187  6187 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-45669:12-23 11:18:17.595  6187  6187 I AndroidRuntime: Using default boot image
-45670:12-23 11:18:17.595  6187  6187 I AndroidRuntime: Leaving lock profiling enabled
-45683:12-23 11:18:17.673  6187  6187 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-45744:12-23 11:18:18.701  6187  6187 D AndroidRuntime: Shutting down VM
-45825:12-23 11:18:21.772  6218  6218 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-45826:12-23 11:18:21.776  6218  6218 I AndroidRuntime: Using default boot image
-45827:12-23 11:18:21.776  6218  6218 I AndroidRuntime: Leaving lock profiling enabled
-45840:12-23 11:18:21.855  6218  6218 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-45894:12-23 11:18:22.893  6218  6218 D AndroidRuntime: Shutting down VM
-46182:12-23 11:18:30.517  6257  6257 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-46183:12-23 11:18:30.521  6257  6257 I AndroidRuntime: Using default boot image
-46184:12-23 11:18:30.521  6257  6257 I AndroidRuntime: Leaving lock profiling enabled
-46197:12-23 11:18:30.599  6257  6257 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-46245:12-23 11:18:31.621  6257  6257 D AndroidRuntime: Shutting down VM
-46358:12-23 11:18:32.536   520   537 V WindowManager:     info={id=8 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{261fbca Task{a1cc172 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xc63227c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{a04996c Task{834a511 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x5acd072 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{cc1f790 token=android.os.Binder@a4f8253})/@0x91c51cf sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-46418:12-23 11:18:36.687  6291  6291 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-46419:12-23 11:18:36.690  6291  6291 I AndroidRuntime: Using default boot image
-46420:12-23 11:18:36.690  6291  6291 I AndroidRuntime: Leaving lock profiling enabled
-46433:12-23 11:18:36.768  6291  6291 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-46491:12-23 11:18:37.788  6291  6291 D AndroidRuntime: Shutting down VM
-47051:12-23 11:18:45.446  6379  6379 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-47052:12-23 11:18:45.449  6379  6379 I AndroidRuntime: Using default boot image
-47053:12-23 11:18:45.449  6379  6379 I AndroidRuntime: Leaving lock profiling enabled
-47066:12-23 11:18:45.525  6379  6379 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-47112:12-23 11:18:46.544  6379  6379 D AndroidRuntime: Shutting down VM
-47202:12-23 11:18:49.610  6407  6407 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-47203:12-23 11:18:49.614  6407  6407 I AndroidRuntime: Using default boot image
-47204:12-23 11:18:49.614  6407  6407 I AndroidRuntime: Leaving lock profiling enabled
-47217:12-23 11:18:49.690  6407  6407 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-47275:12-23 11:18:50.711  6407  6407 D AndroidRuntime: Shutting down VM
-47371:12-23 11:18:58.328  6448  6448 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-47372:12-23 11:18:58.331  6448  6448 I AndroidRuntime: Using default boot image
-47373:12-23 11:18:58.331  6448  6448 I AndroidRuntime: Leaving lock profiling enabled
-47386:12-23 11:18:58.408  6448  6448 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-47436:12-23 11:18:59.430  6448  6448 D AndroidRuntime: Shutting down VM
-47545:12-23 11:19:00.355   520   537 V WindowManager:     info={id=9 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{261fbca Task{a1cc172 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xc63227c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{a04996c Task{834a511 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x5acd072 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{cc1f790 token=android.os.Binder@a4f8253})/@0x91c51cf sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-47597:12-23 11:19:05.508  6482  6482 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-47598:12-23 11:19:05.512  6482  6482 I AndroidRuntime: Using default boot image
-47599:12-23 11:19:05.512  6482  6482 I AndroidRuntime: Leaving lock profiling enabled
-47612:12-23 11:19:05.589  6482  6482 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-47669:12-23 11:19:06.616  6482  6482 D AndroidRuntime: Shutting down VM
-47757:12-23 11:19:16.114  6525  6525 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-47758:12-23 11:19:16.117  6525  6525 I AndroidRuntime: Using default boot image
-47759:12-23 11:19:16.117  6525  6525 I AndroidRuntime: Leaving lock profiling enabled
-47772:12-23 11:19:16.195  6525  6525 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-47820:12-23 11:19:17.213  6525  6525 D AndroidRuntime: Shutting down VM
-47930:12-23 11:19:18.136   520   537 V WindowManager:     info={id=10 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{261fbca Task{a1cc172 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xc63227c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{a04996c Task{834a511 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x5acd072 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{cc1f790 token=android.os.Binder@a4f8253})/@0x91c51cf sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-47972:12-23 11:19:22.284  6558  6558 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-47973:12-23 11:19:22.288  6558  6558 I AndroidRuntime: Using default boot image
-47974:12-23 11:19:22.288  6558  6558 I AndroidRuntime: Leaving lock profiling enabled
-47987:12-23 11:19:22.365  6558  6558 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-48076:12-23 11:19:23.399  6558  6558 D AndroidRuntime: Shutting down VM
-48132:12-23 11:19:30.494  6592  6592 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-48133:12-23 11:19:30.498  6592  6592 I AndroidRuntime: Using default boot image
-48134:12-23 11:19:30.498  6592  6592 I AndroidRuntime: Leaving lock profiling enabled
-48148:12-23 11:19:30.582  6592  6592 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-48194:12-23 11:19:31.608  6592  6592 D AndroidRuntime: Shutting down VM
-48305:12-23 11:19:32.538   520   537 V WindowManager:     info={id=11 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{261fbca Task{a1cc172 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xc63227c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{a04996c Task{834a511 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x5acd072 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{cc1f790 token=android.os.Binder@a4f8253})/@0x91c51cf sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-48341:12-23 11:19:34.578  6621  6621 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-48342:12-23 11:19:34.581  6621  6621 I AndroidRuntime: Using default boot image
-48343:12-23 11:19:34.581  6621  6621 I AndroidRuntime: Leaving lock profiling enabled
-48356:12-23 11:19:34.660  6621  6621 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-48403:12-23 11:19:35.694  6621  6621 D AndroidRuntime: Shutting down VM
-48487:12-23 11:19:38.651  6646  6646 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-48488:12-23 11:19:38.654  6646  6646 I AndroidRuntime: Using default boot image
-48489:12-23 11:19:38.654  6646  6646 I AndroidRuntime: Leaving lock profiling enabled
-48502:12-23 11:19:38.733  6646  6646 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-48561:12-23 11:19:39.776  6646  6646 D AndroidRuntime: Shutting down VM
-48640:12-23 11:19:40.642  3135  3135 I ActivityThread: Schedule relaunch activity: com.ludwize.animalcare.ui.MainActivity
-48642:12-23 11:19:40.649   520  2708 D CoreBackPreview: Window{ffb1d8a u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}: Setting back callback null
-48645:12-23 11:19:40.678   520  2708 I WindowManager: finishDrawing of relaunch: Window{ffb1d8a u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} 35ms
-48646:12-23 11:19:40.678  3135  3135 I ImeTracker: com.ludwize.animalcare:b2addb26: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
-48647:12-23 11:19:40.678   520  2708 I ImeTracker: com.ludwize.animalcare:b2addb26: onCancelled at PHASE_SERVER_SHOULD_HIDE
-48684:12-23 11:19:46.852  6680  6680 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-48685:12-23 11:19:46.856  6680  6680 I AndroidRuntime: Using default boot image
-48686:12-23 11:19:46.856  6680  6680 I AndroidRuntime: Leaving lock profiling enabled
-48699:12-23 11:19:46.933  6680  6680 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-48763:12-23 11:19:47.979  6680  6680 D AndroidRuntime: Shutting down VM
-48853:12-23 11:19:48.924   520   537 V WindowManager:     info={id=12 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{261fbca Task{a1cc172 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xc63227c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{a04996c Task{834a511 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x5acd072 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{cc1f790 token=android.os.Binder@a4f8253})/@0x91c51cf sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-48899:12-23 11:19:53.064  6715  6715 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-48900:12-23 11:19:53.068  6715  6715 I AndroidRuntime: Using default boot image
-48901:12-23 11:19:53.068  6715  6715 I AndroidRuntime: Leaving lock profiling enabled
-48914:12-23 11:19:53.146  6715  6715 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-48971:12-23 11:19:54.168  6715  6715 D AndroidRuntime: Shutting down VM
-49118:12-23 11:20:03.804  6760  6760 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-49119:12-23 11:20:03.808  6760  6760 I AndroidRuntime: Using default boot image
-49120:12-23 11:20:03.808  6760  6760 I AndroidRuntime: Leaving lock profiling enabled
-49133:12-23 11:20:03.884  6760  6760 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-49190:12-23 11:20:04.912  6760  6760 D AndroidRuntime: Shutting down VM
-49352:12-23 11:20:05.848   520   537 V WindowManager:     info={id=13 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{261fbca Task{a1cc172 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xc63227c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{a04996c Task{834a511 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x5acd072 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{cc1f790 token=android.os.Binder@a4f8253})/@0x91c51cf sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-49404:12-23 11:20:09.987  6794  6794 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-49405:12-23 11:20:09.990  6794  6794 I AndroidRuntime: Using default boot image
-49406:12-23 11:20:09.990  6794  6794 I AndroidRuntime: Leaving lock profiling enabled
-49419:12-23 11:20:10.068  6794  6794 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-49474:12-23 11:20:11.094  6794  6794 D AndroidRuntime: Shutting down VM
-49576:12-23 11:20:12.015   520   537 V WindowManager:     info={id=14 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{261fbca Task{a1cc172 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xc63227c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{a04996c Task{834a511 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x5acd072 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{cc1f790 token=android.os.Binder@a4f8253})/@0x91c51cf sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-49622:12-23 11:20:16.167  6829  6829 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-49623:12-23 11:20:16.171  6829  6829 I AndroidRuntime: Using default boot image
-49624:12-23 11:20:16.171  6829  6829 I AndroidRuntime: Leaving lock profiling enabled
-49637:12-23 11:20:16.249  6829  6829 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-49696:12-23 11:20:17.283  6829  6829 D AndroidRuntime: Shutting down VM
-49789:12-23 11:20:18.203   520   537 V WindowManager:     info={id=15 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{261fbca Task{a1cc172 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xc63227c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{a04996c Task{834a511 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x5acd072 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{cc1f790 token=android.os.Binder@a4f8253})/@0x91c51cf sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-49842:12-23 11:20:24.708   520  1946 D JobScheduler: executeRunCommand(): com.ludwize.animalcare/null/0 0 s=false f=true
-49843:12-23 11:20:24.722   520  1946 D JobScheduler: executeRunCommand(): com.ludwize.animalcare/null/0 1 s=false f=true
-49844:12-23 11:20:24.735   520  1946 D JobScheduler: executeRunCommand(): com.ludwize.animalcare/null/0 2 s=false f=true
-49845:12-23 11:20:24.748   520  1946 D JobScheduler: executeRunCommand(): com.ludwize.animalcare/null/0 3 s=false f=true
-49846:12-23 11:20:24.759   520  1946 D JobScheduler: executeRunCommand(): com.ludwize.animalcare/null/0 4 s=false f=true
-49847:12-23 11:20:24.771   520  1946 D JobScheduler: executeRunCommand(): com.ludwize.animalcare/null/0 5 s=false f=true
-49848:12-23 11:20:24.783   520  1946 D JobScheduler: executeRunCommand(): com.ludwize.animalcare/null/0 6 s=false f=true
+115:12-23 11:41:05.727   517  2395 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.ludwize.animalcare/.ui.MainActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+117:12-23 11:41:05.730   827   858 V WindowManagerShell: Transition requested: android.os.BinderProxy@7713433 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ludwize.animalcare/.ui.MainActivity } baseActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} topActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} origActivity=null realActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} numActivities=1 lastActiveTime=35886 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b8cf3f0} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{8f72d69 com.ludwize.animalcare.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+138:12-23 11:41:05.774   517   548 I ActivityManager: Start proc 2836:com.ludwize.animalcare/u0a192 for next-top-activity {com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}
+220:12-23 11:41:05.875  1041  1041 D CarrierSvcBindHelper: onPackageAdded: com.ludwize.animalcare
+223:12-23 11:41:05.877   517  2396 D CoreBackPreview: Window{b75fb3 u0 Splash Screen com.ludwize.animalcare}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e3e4eff, mPriority=0, mIsAnimationCallback=false}
+249:12-23 11:41:05.917  2836  2836 D nativeloader: Configuring clns-6 for other apk /data/app/~~1tLa98KNmhl6VWllYhM4pg==/com.ludwize.animalcare-8rEea4s_8GI2rG7g0KCeHw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~1tLa98KNmhl6VWllYhM4pg==/com.ludwize.animalcare-8rEea4s_8GI2rG7g0KCeHw==/lib/x86_64:/data/app/~~1tLa98KNmhl6VWllYhM4pg==/com.ludwize.animalcare-8rEea4s_8GI2rG7g0KCeHw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.ludwize.animalcare
+253:12-23 11:41:05.925  2836  2836 V GraphicsEnvironment: ANGLE GameManagerService for com.ludwize.animalcare: false
+254:12-23 11:41:05.925  2836  2836 V GraphicsEnvironment: com.ludwize.animalcare is not listed in per-application setting
+289:12-23 11:41:05.971   517   537 V WindowManager: Sent Transition #5 createdAt=12-23 11:41:05.718 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ludwize.animalcare/.ui.MainActivity } baseActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} topActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} origActivity=null realActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} numActivities=1 lastActiveTime=35886 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ae16f0a Task{fa3da47 #8 type=standard A=10192:com.ludwize.animalcare}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{d8d837b com.ludwize.animalcare.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+291:12-23 11:41:05.971   517   537 V WindowManager:     info={id=5 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ae16f0a Task{fa3da47 #8 type=standard A=10192:com.ludwize.animalcare}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0xb218aac sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{f72a598 Task{ab7ff39 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x9f6ad88 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+300:12-23 11:41:05.998  1041  1358 D ImsResolver: maybeAddedImsService, packageName: com.ludwize.animalcare
+521:12-23 11:41:06.339   517  1993 E JobScheduler.JobStatus: App com.ludwize.animalcare became active but still in NEVER bucket
+704:12-23 11:41:06.614   517  1876 D CoreBackPreview: Window{af11eda u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@addeac4, mPriority=0, mIsAnimationCallback=false}
+1278:12-23 11:41:07.727  2836  2836 D WM-WorkerWrapper: Starting work for com.ludwize.animalcare.remind.ReminderWorker
+1286:12-23 11:41:07.734   517   537 I ActivityTaskManager: Displayed com.ludwize.animalcare/.ui.MainActivity for user 0: +2s45ms
+1290:12-23 11:41:07.747   517   589 D CoreBackPreview: Window{b75fb3 u0 Splash Screen com.ludwize.animalcare EXITING}: Setting back callback null
+1291:12-23 11:41:07.747   517  1918 W InputManager-JNI: Input channel object 'b75fb3 Splash Screen com.ludwize.animalcare (client)' was disposed without first being removed with the input manager!
+1308:12-23 11:41:07.793  2836  2901 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=23dac551-6005-4214-a158-234fb39bf380, tags={ com.ludwize.animalcare.remind.ReminderWorker } ]
+1310:12-23 11:41:07.794   517  1993 I ImeTracker: com.ludwize.animalcare:a125b35b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+1311:12-23 11:41:07.794   517  1993 I ImeTracker: com.ludwize.animalcare:a125b35b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+1328:12-23 11:41:07.805  2836  2929 W AnimalOS: update check failed: Failed to connect to api.github.com/127.0.0.2:443
+1340:12-23 11:41:07.817  1509  1509 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=0 fieldName=null extras=null}, false)
+1431:12-23 11:41:07.952   517  2248 E JobScheduler.JobStatus: App com.ludwize.animalcare became active but still in NEVER bucket
+1727:12-23 11:41:08.154   830   830 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.ludwize.animalcare, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+1890:12-23 11:41:08.486  1041  1041 D CarrierSvcBindHelper: onPackageModified: com.ludwize.animalcare
+1964:12-23 11:41:08.721  1041  1358 D ImsResolver: maybeAddedImsService, packageName: com.ludwize.animalcare
+2190:12-23 11:41:09.296  1598  1598 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.ludwize.animalcare], userId:[0], reason:[package is added.].
+2191:12-23 11:41:09.298  1598  1598 I AiAiEcho: AppFetcherImpl onPackageChanged com.ludwize.animalcare.
+2192:12-23 11:41:09.303  1598  2565 I AiAiEcho: AppIndexer Package:[com.ludwize.animalcare] UserProfile:[0] Enabled:[true].
+2193:12-23 11:41:09.303  1598  2565 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.ludwize.animalcare], userId:[0], reason:[package is updated.].
+2809:12-23 11:41:10.256  1041  1041 D CarrierSvcBindHelper: onPackageModified: com.ludwize.animalcare
+2816:12-23 11:41:10.271  1041  1358 D ImsResolver: maybeAddedImsService, packageName: com.ludwize.animalcare
+2973:12-23 11:41:10.557   517  2396 W ProcessStats: Tracking association SourceState{1169a3b com.ludwize.animalcare/10192 BTop #1023} whose proc state 2 is better than process ProcessState{5cdbe80 com.google.android.gms.persistent/10131 pkg=com.google.android.gms} proc state 4 (6405 skipped)
+4152:12-23 11:41:11.641  2836  3441 D ProfileInstaller: Installing profile for com.ludwize.animalcare
+4461:12-23 11:41:12.254  2836  2836 D WM-RescheduleReceiver: Received intent Intent { act=android.intent.action.BOOT_COMPLETED flg=0x89000010 cmp=com.ludwize.animalcare/androidx.work.impl.background.systemalarm.RescheduleReceiver (has extras) }
+5565:12-23 11:41:14.293  1598  1598 I AiAiEcho: AppFetcherImpl onPackageChanged com.ludwize.animalcare.
+5566:12-23 11:41:14.294  1598  2622 I AiAiEcho: AppIndexer Package:[com.ludwize.animalcare] UserProfile:[0] Enabled:[true].
+5567:12-23 11:41:14.294  1598  2622 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.ludwize.animalcare], userId:[0], reason:[package is updated.].
+7209:12-23 11:41:16.403  3921  3921 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+7214:12-23 11:41:16.415  3921  3921 I AndroidRuntime: Using default boot image
+7215:12-23 11:41:16.415  3921  3921 I AndroidRuntime: Leaving lock profiling enabled
+7415:12-23 11:41:16.736  3921  3921 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+8068:12-23 11:41:18.017  3921  3921 D AndroidRuntime: Shutting down VM
+8357:12-23 11:41:18.868  1397  3642 I FontLog : Package com.ludwize.animalcare has no metadata [CONTEXT service_id=132 ]
+8505:12-23 11:41:19.164  1435  3676 I BlockstoreStorage: Clearing Blockstore Data for package com.ludwize.animalcare [CONTEXT service_id=258 ]
+14890:12-23 11:41:23.825  4437  4437 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+14891:12-23 11:41:23.840  4437  4437 I AndroidRuntime: Using default boot image
+14892:12-23 11:41:23.840  4437  4437 I AndroidRuntime: Leaving lock profiling enabled
+14914:12-23 11:41:24.058  4437  4437 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+15500:12-23 11:41:25.192  4437  4437 D AndroidRuntime: Shutting down VM
+17810:12-23 11:41:31.079  4674  4674 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+17811:12-23 11:41:31.085  4674  4674 I AndroidRuntime: Using default boot image
+17812:12-23 11:41:31.085  4674  4674 I AndroidRuntime: Leaving lock profiling enabled
+17826:12-23 11:41:31.219  4674  4674 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+17905:12-23 11:41:32.266  4674  4674 D AndroidRuntime: Shutting down VM
+20197:12-23 11:41:37.875  4852  4852 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+20198:12-23 11:41:37.878  4852  4852 I AndroidRuntime: Using default boot image
+20199:12-23 11:41:37.878  4852  4852 I AndroidRuntime: Leaving lock profiling enabled
+20385:12-23 11:41:38.224  4852  4852 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+21285:12-23 11:41:39.349  4852  4852 D AndroidRuntime: Shutting down VM
+27063:12-23 11:41:47.775  5211  5211 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+27065:12-23 11:41:47.788  5211  5211 I AndroidRuntime: Using default boot image
+27066:12-23 11:41:47.788  5211  5211 I AndroidRuntime: Leaving lock profiling enabled
+27331:12-23 11:41:47.963  5211  5211 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+28350:12-23 11:41:49.038  5211  5211 D AndroidRuntime: Shutting down VM
+30248:12-23 11:41:54.600  5591  5591 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+30250:12-23 11:41:54.632  5591  5591 I AndroidRuntime: Using default boot image
+30251:12-23 11:41:54.633  5591  5591 I AndroidRuntime: Leaving lock profiling enabled
+30264:12-23 11:41:54.840  5591  5591 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+30495:12-23 11:41:55.912  5591  5591 D AndroidRuntime: Shutting down VM
+32052:12-23 11:42:01.473  5685  5685 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+32060:12-23 11:42:01.479  5685  5685 I AndroidRuntime: Using default boot image
+32061:12-23 11:42:01.479  5685  5685 I AndroidRuntime: Leaving lock profiling enabled
+32113:12-23 11:42:01.612  5685  5685 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+32703:12-23 11:42:02.689  5685  5685 D AndroidRuntime: Shutting down VM
+45638:12-23 11:42:25.548  6014  6014 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+45639:12-23 11:42:25.552  6014  6014 I AndroidRuntime: Using default boot image
+45640:12-23 11:42:25.552  6014  6014 I AndroidRuntime: Leaving lock profiling enabled
+45653:12-23 11:42:25.645  6014  6014 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+45708:12-23 11:42:26.705  6014  6014 D AndroidRuntime: Shutting down VM
+46663:12-23 11:42:29.794  6043  6043 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+46664:12-23 11:42:29.798  6043  6043 I AndroidRuntime: Using default boot image
+46665:12-23 11:42:29.798  6043  6043 I AndroidRuntime: Leaving lock profiling enabled
+46683:12-23 11:42:29.898  6043  6043 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+46773:12-23 11:42:30.927  6043  6043 D AndroidRuntime: Shutting down VM
+46866:12-23 11:42:31.831  2836  2836 I ImeTracker: com.ludwize.animalcare:7178eb4c: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+46869:12-23 11:42:31.832  1509  1509 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, false)
+46887:12-23 11:42:31.842  2836  2836 I ImeTracker: com.ludwize.animalcare:734f5929: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+46897:12-23 11:42:31.852  1509  1509 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, true)
+46901:12-23 11:42:31.854  1509  1509 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}]}, false)
+46912:12-23 11:42:31.890  1509  1509 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
+46941:12-23 11:42:31.909   517   532 D CoreBackPreview: Window{af11eda u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@da473d7, mPriority=0, mIsAnimationCallback=false}
+46942:12-23 11:42:31.910   517   532 I ImeTracker: com.ludwize.animalcare:7178eb4c: onFailed at PHASE_WM_SHOW_IME_RUNNER
+47188:12-23 11:42:32.503  2836  2836 I ImeTracker: com.ludwize.animalcare:734f5929: onShown
+47198:12-23 11:42:32.570  2836  2836 W FrameTracker: Missed SF frame:UNKNOWN: 80, 10742, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.ludwize.animalcare>
+47263:12-23 11:42:35.081  6104  6104 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+47264:12-23 11:42:35.084  6104  6104 I AndroidRuntime: Using default boot image
+47265:12-23 11:42:35.084  6104  6104 I AndroidRuntime: Leaving lock profiling enabled
+47279:12-23 11:42:35.178  6104  6104 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+47327:12-23 11:42:36.208  6104  6104 D AndroidRuntime: Shutting down VM
+47412:12-23 11:42:37.103  2836  2836 I ImeTracker: com.ludwize.animalcare:1ff7d663: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+47413:12-23 11:42:37.103  2836  2836 I ImeTracker: com.ludwize.animalcare:7746887: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+47423:12-23 11:42:37.114  1509  1509 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=0 fieldName=null extras=null}, true)
+47427:12-23 11:42:37.115  2836  2836 I ImeTracker: com.ludwize.animalcare:7746887: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+47430:12-23 11:42:37.116   517  2248 D CoreBackPreview: Window{af11eda u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f476d81, mPriority=0, mIsAnimationCallback=false}
+47431:12-23 11:42:37.121  2836  2836 I ImeTracker: com.ludwize.animalcare:d55c7179: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+47432:12-23 11:42:37.122   517  2248 I ImeTracker: com.ludwize.animalcare:d55c7179: onCancelled at PHASE_SERVER_SHOULD_HIDE
+47433:12-23 11:42:37.122  2836  2836 I ImeTracker: com.ludwize.animalcare:1ff7d663: onHidden
+47435:12-23 11:42:37.186  2836  2836 W FrameTracker: Missed SF frame:UNKNOWN: 80, 11041, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.ludwize.animalcare>
+47450:12-23 11:42:41.308  6133  6133 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+47451:12-23 11:42:41.312  6133  6133 I AndroidRuntime: Using default boot image
+47452:12-23 11:42:41.312  6133  6133 I AndroidRuntime: Leaving lock profiling enabled
+47465:12-23 11:42:41.393  6133  6133 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+47518:12-23 11:42:42.418  6133  6133 D AndroidRuntime: Shutting down VM
+47666:12-23 11:42:45.486  6162  6162 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+47667:12-23 11:42:45.490  6162  6162 I AndroidRuntime: Using default boot image
+47668:12-23 11:42:45.490  6162  6162 I AndroidRuntime: Leaving lock profiling enabled
+47681:12-23 11:42:45.571  6162  6162 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+47728:12-23 11:42:46.593  6162  6162 D AndroidRuntime: Shutting down VM
+47816:12-23 11:42:47.491  1509  1509 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, true)
+47820:12-23 11:42:47.492  2836  2836 I ImeTracker: com.ludwize.animalcare:5f27dad6: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+47827:12-23 11:42:47.501  1509  1509 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}]}, false)
+47832:12-23 11:42:47.504  2836  2836 I ImeTracker: com.ludwize.animalcare:3ba10874: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+47835:12-23 11:42:47.510  1509  1509 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
+47890:12-23 11:42:47.550   517  1918 D CoreBackPreview: Window{af11eda u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a4a4b5c, mPriority=0, mIsAnimationCallback=false}
+47895:12-23 11:42:47.576  2836  2836 I ImeTracker: com.ludwize.animalcare:3ba10874: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+47914:12-23 11:42:47.594  2836  2836 I ImeTracker: com.ludwize.animalcare:5f27dad6: onShown
+47968:12-23 11:42:47.653  2836  2836 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 11253, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.ludwize.animalcare>
+48010:12-23 11:42:49.641  6200  6200 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+48011:12-23 11:42:49.645  6200  6200 I AndroidRuntime: Using default boot image
+48012:12-23 11:42:49.645  6200  6200 I AndroidRuntime: Leaving lock profiling enabled
+48025:12-23 11:42:49.726  6200  6200 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+48087:12-23 11:42:50.747  6200  6200 D AndroidRuntime: Shutting down VM
+48698:12-23 11:42:51.757  2836  2836 I ImeTracker: com.ludwize.animalcare:2127198e: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+48699:12-23 11:42:51.758  2836  2836 I ImeTracker: com.ludwize.animalcare:6f03909d: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+48708:12-23 11:42:51.764  1509  1509 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=0 fieldName=null extras=null}, true)
+48713:12-23 11:42:51.768  2836  2836 I ImeTracker: com.ludwize.animalcare:6f03909d: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+48714:12-23 11:42:51.769   517   589 D CoreBackPreview: Window{af11eda u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f852580, mPriority=0, mIsAnimationCallback=false}
+48716:12-23 11:42:51.775  2836  2836 I ImeTracker: com.ludwize.animalcare:9a062207: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+48717:12-23 11:42:51.775   517  2247 I ImeTracker: com.ludwize.animalcare:9a062207: onCancelled at PHASE_SERVER_SHOULD_HIDE
+48718:12-23 11:42:51.776  2836  2836 I ImeTracker: com.ludwize.animalcare:2127198e: onHidden
+48721:12-23 11:42:51.836  2836  2836 W FrameTracker: Missed SF frame:UNKNOWN: 80, 11528, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.ludwize.animalcare>
+48857:12-23 11:42:57.975  6304  6304 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+48858:12-23 11:42:57.979  6304  6304 I AndroidRuntime: Using default boot image
+48859:12-23 11:42:57.979  6304  6304 I AndroidRuntime: Leaving lock profiling enabled
+48872:12-23 11:42:58.069  6304  6304 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+49071:12-23 11:42:59.144  6304  6304 D AndroidRuntime: Shutting down VM
+49404:12-23 11:43:00.823   517   537 V WindowManager:     info={id=6 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f72a598 Task{ab7ff39 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x9f6ad88 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ae16f0a Task{fa3da47 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xb218aac sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{bb51181 token=android.os.Binder@631f968})/@0x34f094d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+49539:12-23 11:43:04.235  6366  6366 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+49540:12-23 11:43:04.238  6366  6366 I AndroidRuntime: Using default boot image
+49541:12-23 11:43:04.238  6366  6366 I AndroidRuntime: Leaving lock profiling enabled
+49554:12-23 11:43:04.326  6366  6366 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+49647:12-23 11:43:05.359  6366  6366 D AndroidRuntime: Shutting down VM
+49826:12-23 11:43:08.455  6416  6416 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+49827:12-23 11:43:08.459  6416  6416 I AndroidRuntime: Using default boot image
+49828:12-23 11:43:08.459  6416  6416 I AndroidRuntime: Leaving lock profiling enabled
+49841:12-23 11:43:08.569  6416  6416 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+49937:12-23 11:43:09.614  6416  6416 D AndroidRuntime: Shutting down VM
+50005:12-23 11:43:17.316  6457  6457 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+50006:12-23 11:43:17.320  6457  6457 I AndroidRuntime: Using default boot image
+50007:12-23 11:43:17.320  6457  6457 I AndroidRuntime: Leaving lock profiling enabled
+50020:12-23 11:43:17.408  6457  6457 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+50259:12-23 11:43:18.502  6457  6457 D AndroidRuntime: Shutting down VM
+50426:12-23 11:43:19.505   517   537 V WindowManager:     info={id=7 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f72a598 Task{ab7ff39 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x9f6ad88 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ae16f0a Task{fa3da47 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xb218aac sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{bb51181 token=android.os.Binder@631f968})/@0x34f094d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+50489:12-23 11:43:23.660  6511  6511 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+50490:12-23 11:43:23.664  6511  6511 I AndroidRuntime: Using default boot image
+50491:12-23 11:43:23.664  6511  6511 I AndroidRuntime: Leaving lock profiling enabled
+50505:12-23 11:43:23.751  6511  6511 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+50554:12-23 11:43:24.778  6511  6511 D AndroidRuntime: Shutting down VM
+50691:12-23 11:43:32.434  6560  6560 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+50692:12-23 11:43:32.437  6560  6560 I AndroidRuntime: Using default boot image
+50693:12-23 11:43:32.437  6560  6560 I AndroidRuntime: Leaving lock profiling enabled
+50706:12-23 11:43:32.526  6560  6560 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+50753:12-23 11:43:33.549  6560  6560 D AndroidRuntime: Shutting down VM
+50846:12-23 11:43:36.643  6588  6588 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+50850:12-23 11:43:36.648  6588  6588 I AndroidRuntime: Using default boot image
+50851:12-23 11:43:36.648  6588  6588 I AndroidRuntime: Leaving lock profiling enabled
+50923:12-23 11:43:36.763  6588  6588 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+50979:12-23 11:43:37.787  6588  6588 D AndroidRuntime: Shutting down VM
+51094:12-23 11:43:45.454  6641  6641 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+51095:12-23 11:43:45.459  6641  6641 I AndroidRuntime: Using default boot image
+51096:12-23 11:43:45.459  6641  6641 I AndroidRuntime: Leaving lock profiling enabled
+51110:12-23 11:43:45.549  6641  6641 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+51167:12-23 11:43:46.576  6641  6641 D AndroidRuntime: Shutting down VM
+51260:12-23 11:43:47.514   517   537 V WindowManager:     info={id=8 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f72a598 Task{ab7ff39 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x9f6ad88 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ae16f0a Task{fa3da47 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xb218aac sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{bb51181 token=android.os.Binder@631f968})/@0x34f094d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+51356:12-23 11:43:52.682  6689  6689 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+51357:12-23 11:43:52.686  6689  6689 I AndroidRuntime: Using default boot image
+51358:12-23 11:43:52.686  6689  6689 I AndroidRuntime: Leaving lock profiling enabled
+51373:12-23 11:43:52.780  6689  6689 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+51421:12-23 11:43:53.817  6689  6689 D AndroidRuntime: Shutting down VM
+51531:12-23 11:44:03.352  6726  6726 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+51532:12-23 11:44:03.356  6726  6726 I AndroidRuntime: Using default boot image
+51533:12-23 11:44:03.356  6726  6726 I AndroidRuntime: Leaving lock profiling enabled
+51546:12-23 11:44:03.439  6726  6726 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+51592:12-23 11:44:04.463  6726  6726 D AndroidRuntime: Shutting down VM
+51700:12-23 11:44:05.418   517   537 V WindowManager:     info={id=9 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f72a598 Task{ab7ff39 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x9f6ad88 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ae16f0a Task{fa3da47 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xb218aac sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{bb51181 token=android.os.Binder@631f968})/@0x34f094d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+51744:12-23 11:44:09.554  6760  6760 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+51745:12-23 11:44:09.558  6760  6760 I AndroidRuntime: Using default boot image
+51746:12-23 11:44:09.558  6760  6760 I AndroidRuntime: Leaving lock profiling enabled
+51759:12-23 11:44:09.642  6760  6760 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+51804:12-23 11:44:10.676  6760  6760 D AndroidRuntime: Shutting down VM
+51902:12-23 11:44:17.790  6802  6802 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+51903:12-23 11:44:17.794  6802  6802 I AndroidRuntime: Using default boot image
+51904:12-23 11:44:17.794  6802  6802 I AndroidRuntime: Leaving lock profiling enabled
+51917:12-23 11:44:17.880  6802  6802 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+51969:12-23 11:44:18.907  6802  6802 D AndroidRuntime: Shutting down VM
+52068:12-23 11:44:19.841   517   537 V WindowManager:     info={id=10 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f72a598 Task{ab7ff39 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x9f6ad88 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ae16f0a Task{fa3da47 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xb218aac sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{bb51181 token=android.os.Binder@631f968})/@0x34f094d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+52111:12-23 11:44:21.880  6832  6832 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+52112:12-23 11:44:21.884  6832  6832 I AndroidRuntime: Using default boot image
+52113:12-23 11:44:21.884  6832  6832 I AndroidRuntime: Leaving lock profiling enabled
+52126:12-23 11:44:21.965  6832  6832 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+52189:12-23 11:44:23.013  6832  6832 D AndroidRuntime: Shutting down VM
+52258:12-23 11:44:25.998  6857  6857 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+52259:12-23 11:44:26.002  6857  6857 I AndroidRuntime: Using default boot image
+52260:12-23 11:44:26.002  6857  6857 I AndroidRuntime: Leaving lock profiling enabled
+52273:12-23 11:44:26.081  6857  6857 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+52319:12-23 11:44:27.113  6857  6857 D AndroidRuntime: Shutting down VM
+52400:12-23 11:44:27.996  2836  2836 I ActivityThread: Schedule relaunch activity: com.ludwize.animalcare.ui.MainActivity
+52402:12-23 11:44:28.004   517  2704 D CoreBackPreview: Window{af11eda u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}: Setting back callback null
+52405:12-23 11:44:28.033   517  2704 I WindowManager: finishDrawing of relaunch: Window{af11eda u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} 36ms
+52406:12-23 11:44:28.033  2836  2836 I ImeTracker: com.ludwize.animalcare:c6d82163: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+52407:12-23 11:44:28.033   517  2247 I ImeTracker: com.ludwize.animalcare:c6d82163: onCancelled at PHASE_SERVER_SHOULD_HIDE
+52432:12-23 11:44:34.211  6889  6889 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+52433:12-23 11:44:34.214  6889  6889 I AndroidRuntime: Using default boot image
+52434:12-23 11:44:34.214  6889  6889 I AndroidRuntime: Leaving lock profiling enabled
+52447:12-23 11:44:34.302  6889  6889 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+52530:12-23 11:44:35.349  6889  6889 D AndroidRuntime: Shutting down VM
+52620:12-23 11:44:36.285   517   537 V WindowManager:     info={id=11 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f72a598 Task{ab7ff39 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x9f6ad88 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ae16f0a Task{fa3da47 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xb218aac sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{bb51181 token=android.os.Binder@631f968})/@0x34f094d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+52671:12-23 11:44:40.445  6926  6926 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+52672:12-23 11:44:40.448  6926  6926 I AndroidRuntime: Using default boot image
+52673:12-23 11:44:40.448  6926  6926 I AndroidRuntime: Leaving lock profiling enabled
+52687:12-23 11:44:40.542  6926  6926 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+52734:12-23 11:44:41.578  6926  6926 D AndroidRuntime: Shutting down VM
+52886:12-23 11:44:51.261  6974  6974 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+52887:12-23 11:44:51.264  6974  6974 I AndroidRuntime: Using default boot image
+52888:12-23 11:44:51.264  6974  6974 I AndroidRuntime: Leaving lock profiling enabled
+52901:12-23 11:44:51.348  6974  6974 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+52950:12-23 11:44:52.375  6974  6974 D AndroidRuntime: Shutting down VM
+53112:12-23 11:44:53.316   517   537 V WindowManager:     info={id=12 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f72a598 Task{ab7ff39 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x9f6ad88 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ae16f0a Task{fa3da47 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xb218aac sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{bb51181 token=android.os.Binder@631f968})/@0x34f094d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+53165:12-23 11:44:57.471  7009  7009 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+53166:12-23 11:44:57.474  7009  7009 I AndroidRuntime: Using default boot image
+53167:12-23 11:44:57.474  7009  7009 I AndroidRuntime: Leaving lock profiling enabled
+53182:12-23 11:44:57.565  7009  7009 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+53239:12-23 11:44:58.593  7009  7009 D AndroidRuntime: Shutting down VM
+53339:12-23 11:44:59.525   517   537 V WindowManager:     info={id=13 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f72a598 Task{ab7ff39 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x9f6ad88 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ae16f0a Task{fa3da47 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xb218aac sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{bb51181 token=android.os.Binder@631f968})/@0x34f094d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+53392:12-23 11:45:03.680  7042  7042 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+53393:12-23 11:45:03.684  7042  7042 I AndroidRuntime: Using default boot image
+53394:12-23 11:45:03.684  7042  7042 I AndroidRuntime: Leaving lock profiling enabled
+53407:12-23 11:45:03.775  7042  7042 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+53454:12-23 11:45:04.804  7042  7042 D AndroidRuntime: Shutting down VM
+53564:12-23 11:45:05.747   517   537 V WindowManager:     info={id=14 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f72a598 Task{ab7ff39 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x9f6ad88 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ae16f0a Task{fa3da47 #8 type=standard A=10192:com.ludwize.animalcare}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xb218aac sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{bb51181 token=android.os.Binder@631f968})/@0x34f094d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+53719:12-23 11:45:12.253   517   532 D JobScheduler: executeRunCommand(): com.ludwize.animalcare/null/0 0 s=false f=true
+53720:12-23 11:45:12.268   517   532 D JobScheduler: executeRunCommand(): com.ludwize.animalcare/null/0 1 s=false f=true
+53721:12-23 11:45:12.282   517   532 D JobScheduler: executeRunCommand(): com.ludwize.animalcare/null/0 2 s=false f=true
+53722:12-23 11:45:12.296   517   532 D JobScheduler: executeRunCommand(): com.ludwize.animalcare/null/0 3 s=false f=true
+53723:12-23 11:45:12.310   517   532 D JobScheduler: executeRunCommand(): com.ludwize.animalcare/null/0 4 s=false f=true
+53724:12-23 11:45:12.322   517   532 D JobScheduler: executeRunCommand(): com.ludwize.animalcare/null/0 5 s=false f=true
+53725:12-23 11:45:12.335   517   532 D JobScheduler: executeRunCommand(): com.ludwize.animalcare/null/0 6 s=false f=true
+53727:12-23 11:45:18.402   517   532 I ActivityManager: Force stopping com.ludwize.animalcare appid=10192 user=0: clear data
+53729:12-23 11:45:18.403   517   532 I ActivityManager: Killing 2836:com.ludwize.animalcare/u0a192 (adj 0): stop com.ludwize.animalcare due to clear data
+53730:12-23 11:45:18.404   517   532 W ActivityTaskManager: Force removing ActivityRecord{ccb53ba u0 com.ludwize.animalcare/.ui.MainActivity t8 f}}: app died, no saved state
+53731:12-23 11:45:18.405   827   858 V WindowManagerShell: Transition requested: android.os.BinderProxy@f164d97 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.ludwize.animalcare/.ui.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} numActivities=0 lastActiveTime=36068 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@1ed3b84} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+53734:12-23 11:45:18.412   517   547 I ActivityManager: Force stopping com.ludwize.animalcare appid=10192 user=-1: clearApplicationUserData
+53735:12-23 11:45:18.415   517   547 I WindowManager:   Force removing ActivityRecord{ccb53ba u0 com.ludwize.animalcare/.ui.MainActivity t8 f} isExiting}
+53737:12-23 11:45:18.423   517   547 W WindowManager: removeAppToken: Attempted to remove non-existing token: Token{f2fc274 ActivityRecord{ccb53ba u0 com.ludwize.animalcare/.ui.MainActivity t8 f} isExiting}}
+53756:12-23 11:45:18.449   517  1971 I ImeTracker: com.ludwize.animalcare:8dabf8bf: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+53761:12-23 11:45:18.452   517   541 W WindowManager: Failed to deliver inset control state change to w=Window{af11eda u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}
+53786:12-23 11:45:18.452   517  1971 I ImeTracker: com.ludwize.animalcare:8dabf8bf: onCancelled at PHASE_SERVER_SHOULD_HIDE
+53788:12-23 11:45:18.465   517  2400 I WindowManager: WIN DEATH: Window{af11eda u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}
+53789:12-23 11:45:18.465   517  2400 W InputManager-JNI: Input channel object 'af11eda com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity (client)' was disposed without first being removed with the input manager!
+53790:12-23 11:45:18.465   517  2705 V ActivityManager: Got obituary of 2836:com.ludwize.animalcare
+53801:12-23 11:45:18.546   517   537 V WindowManager: Sent Transition #15 createdAt=12-23 11:45:18.404 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.ludwize.animalcare/.ui.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} numActivities=0 lastActiveTime=36068 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ae16f0a Task{fa3da47 #8 type=standard A=10192:com.ludwize.animalcare}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+53819:12-23 11:45:18.549   517   537 V WindowManager:     info={id=15 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ae16f0a Task{fa3da47 #8 type=standard A=10192:com.ludwize.animalcare}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0xb218aac sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{f72a598 Task{ab7ff39 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x9f6ad88 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{bb51181 token=android.os.Binder@631f968})/@0x34f094d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+53827:12-23 11:45:18.561   517  1876 W WindowManager: Exception thrown during dispatchAppVisibility Window{af11eda u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity EXITING}
+53860:12-23 11:45:18.601  1041  1041 D CarrierSvcBindHelper: onHandleForceStop: [com.ludwize.animalcare]
+53926:12-23 11:45:18.700  1601  2386 D MediaProvider: Deleted 0 Android/media items belonging to com.ludwize.animalcare on /data/user/0/com.google.android.providers.media.module/databases/external.db
+53927:12-23 11:45:18.702  1601  2386 D MediaGrants: Removed 0 media_grants for 0 user for com.ludwize.animalcare. Reason: Package orphaned
+53965:12-23 11:45:18.713   830   830 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for com.ludwize.animalcare for u0
+53966:12-23 11:45:18.715  5349  5912 I Icing   : doRemovePackageData com.ludwize.animalcare
+53970:12-23 11:45:18.722   517  2704 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.ludwize.animalcare/.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+53972:12-23 11:45:18.723   827   858 V WindowManagerShell: Transition requested: android.os.BinderProxy@a5bdf4c TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ludwize.animalcare/.ui.MainActivity } baseActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} topActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} origActivity=null realActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} numActivities=1 lastActiveTime=288882 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@7ef6b95} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{df664aa com.ludwize.animalcare.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+53976:12-23 11:45:18.732   517   548 I ActivityManager: Start proc 7211:com.ludwize.animalcare/u0a192 for next-top-activity {com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}
+53983:12-23 11:45:18.741   517  1847 D CoreBackPreview: Window{3450ad5 u0 Splash Screen com.ludwize.animalcare}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5587f51, mPriority=0, mIsAnimationCallback=false}
+53985:12-23 11:45:18.750   517   537 V WindowManager: Sent Transition #16 createdAt=12-23 11:45:18.712 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ludwize.animalcare/.ui.MainActivity } baseActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} topActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} origActivity=null realActivity=ComponentInfo{com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity} numActivities=1 lastActiveTime=288882 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{480b542 Task{99ad9f4 #9 type=standard A=10192:com.ludwize.animalcare}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{5137953 com.ludwize.animalcare.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+53987:12-23 11:45:18.750   517   537 V WindowManager:     info={id=16 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{480b542 Task{99ad9f4 #9 type=standard A=10192:com.ludwize.animalcare}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x71f13b6 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{f72a598 Task{ab7ff39 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x9f6ad88 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+54018:12-23 11:45:18.820  7211  7211 D nativeloader: Configuring clns-6 for other apk /data/app/~~1tLa98KNmhl6VWllYhM4pg==/com.ludwize.animalcare-8rEea4s_8GI2rG7g0KCeHw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~1tLa98KNmhl6VWllYhM4pg==/com.ludwize.animalcare-8rEea4s_8GI2rG7g0KCeHw==/lib/x86_64:/data/app/~~1tLa98KNmhl6VWllYhM4pg==/com.ludwize.animalcare-8rEea4s_8GI2rG7g0KCeHw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.ludwize.animalcare
+54022:12-23 11:45:18.827  7211  7211 V GraphicsEnvironment: ANGLE GameManagerService for com.ludwize.animalcare: false
+54023:12-23 11:45:18.827  7211  7211 V GraphicsEnvironment: com.ludwize.animalcare is not listed in per-application setting
+54047:12-23 11:45:18.917   517  1847 D CoreBackPreview: Window{5b4f2f2 u0 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b43fa31, mPriority=0, mIsAnimationCallback=false}
+54052:12-23 11:45:19.187   517   537 I ActivityTaskManager: Displayed com.ludwize.animalcare/.ui.MainActivity for user 0: +475ms
+54053:12-23 11:45:19.192  7211  7211 D WM-WorkerWrapper: Starting work for com.ludwize.animalcare.remind.ReminderWorker
+54056:12-23 11:45:19.195  7211  7235 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=cbadb8f9-9b38-4a0c-9332-cf3fe4218199, tags={ com.ludwize.animalcare.remind.ReminderWorker } ]
+54069:12-23 11:45:19.214   517  2400 W InputManager-JNI: Input channel object '3450ad5 Splash Screen com.ludwize.animalcare (client)' was disposed without first being removed with the input manager!
+54071:12-23 11:45:19.216   517  1847 I ImeTracker: com.ludwize.animalcare:4a5153ff: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+54072:12-23 11:45:19.216   517  1847 I ImeTracker: com.ludwize.animalcare:4a5153ff: onCancelled at PHASE_SERVER_SHOULD_HIDE
+54075:12-23 11:45:19.218  1509  1509 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.ludwize.animalcare fieldId=0 fieldName=null extras=null}, false)
+54088:12-23 11:45:19.410   517   540 I ActivityTaskManager: Destroy timeout of remove-task, attempt to kill Task{fa3da47 #8 type=standard A=10192:com.ludwize.animalcare}
+54101:12-23 11:45:24.178  7211  7248 D ProfileInstaller: Installing profile for com.ludwize.animalcare
+54123:12-23 11:45:27.965  7265  7265 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+54124:12-23 11:45:27.969  7265  7265 I AndroidRuntime: Using default boot image
+54125:12-23 11:45:27.969  7265  7265 I AndroidRuntime: Leaving lock profiling enabled
+54138:12-23 11:45:28.051  7265  7265 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+54203:12-23 11:45:29.109  7265  7265 D AndroidRuntime: Shutting down VM
+54290:12-23 11:45:30.047  7211  7242 W AnimalOS: update check failed: Failed to connect to api.github.com/127.0.0.2:443
