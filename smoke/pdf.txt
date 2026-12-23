@@ -1,4 +1,4 @@
-12-23 13:58:45.200  2821  3163 I AnimalOS: pdf ok: Sharo-Lola.pdf, 72563 bytes
-12-23 13:58:45.209  1411  1491 I HeterodyneSyncScheduler: Scheduling Phenotype for a PhenotypeSyncImmediately(16, hub_android.device#com.google.android.gm) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
-12-23 13:58:45.217   523   595 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
-12-23 13:58:45.217   523   595 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
+12-23 14:39:22.020  3287  3331 I AnimalOS: pdf ok: Sharo-Lola.pdf, 72563 bytes
+12-23 14:39:22.021   834   895 D EGL_emulation: app_time_stats: avg=2265.19ms min=12.11ms max=4518.27ms count=2
+12-23 14:39:22.022  1639  2581 I AiAiAutofill: Connected AiAiAugmentedAutofillService.
+12-23 14:39:22.027   520  1704 I ImeTracker: com.ludwize.animalcare:53e047b0: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
