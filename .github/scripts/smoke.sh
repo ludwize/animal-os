@@ -9,6 +9,8 @@ PKG=${PKG:-com.ludwize.animalcare}
 
 adb install -r "$APK" > "$OUT/install.txt" 2>&1
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
+# play flavor asks the user for exact alarms; grant it here like the user would in Alarms & reminders
+adb shell appops set $PKG SCHEDULE_EXACT_ALARM allow >/dev/null 2>&1 || true
 adb logcat -c
 adb shell am start -W -n $PKG/com.ludwize.animalcare.ui.MainActivity --ez demo true > "$OUT/start.txt" 2>&1
 sleep 8

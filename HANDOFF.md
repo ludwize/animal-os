@@ -37,3 +37,10 @@ Namespace / Kotlin paket ostaje `com.ludwize.animalcare`.
 ## Ideje za dalje
 - Web sync (Supabase) + read-only link za veterinara.
 - Widget "Danas", PDF izvoz kartona, više korisnika (azil).
+
+## Play osnova (PR "Play base", Dec 23 2026)
+- targetSdk/compileSdk 36, AGP 8.10.1.
+- Tačni alarmi: SCHEDULE_EXACT_ALARM (korisnik dozvoljava u "Alarmi i podsetnici", dugme u Podešavanjima); USE_EXACT_ALARM samo u github flavoru (Play ga dozvoljava samo budilnicima/kalendarima). Bez dozvole: netačan alarm + WorkManager 15 min.
+- Demo podaci samo na emulatoru (Demo.isEmulator).
+- Play upload ključ: signing/upload.jks.enc + secret KP_UPLOAD_PASS (workflow make-upload-key, jednom). Bez njega play AAB se potpisuje sideload ključem uz upozorenje.
+- CI radi i za PR-ove naslonjene na drugi PR.
