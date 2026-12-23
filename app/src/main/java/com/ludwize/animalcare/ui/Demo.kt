@@ -18,6 +18,10 @@ import com.ludwize.animalcare.data.Treatment
 
 /** Sample data, only used by the emulator smoke test (launched with --ez demo true) on an empty install. */
 object Demo {
+    /** Demo data is only for the CI emulator: a real phone ignores the "demo" launch extra. */
+    fun isEmulator(): Boolean =
+        android.os.Build.HARDWARE in setOf("ranchu", "goldfish") || android.os.Build.PRODUCT.startsWith("sdk_gphone")
+
     fun seedIfEmpty() {
         if (Store.db.value.animals.isNotEmpty()) return
         val t = Dates.today()

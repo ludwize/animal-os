@@ -58,9 +58,24 @@ object Scheduler {
         if (next == null) return
         val at = maxOf(next.at, System.currentTimeMillis() + 1000)
         runCatching {
-            if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+            if (canExact(ctx)) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
             else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
         }.onFailure { Log.w(TAG, "alarm failed", it); am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi) }
+    }
+
+    /** True when reminders can fire at the exact minute (Android 12+ needs "Alarms & reminders" allowed). */
+    fun canExact(ctx: Context): Boolean =
+        Build.VERSION.SDK_INT < 31 || ctx.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
+
+    /** Opens the system "Alarms & reminders" page for this app (Android 12+). */
+    fun openExactAlarmSettings(ctx: Context) {
+        if (Build.VERSION.SDK_INT < 31) return
+        runCatching {
+            ctx.startActivity(
+                Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, android.net.Uri.parse("package:${ctx.packageName}"))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
     }
 
     /** Posts notifications for everything that is due and not yet notified. */

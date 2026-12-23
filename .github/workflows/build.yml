@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths-ignore: ['HANDOFF.md']
+  # every PR, also PRs stacked on another PR branch
   pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -41,6 +41,18 @@ jobs:
             echo "::warning::KP_SIGNING_PASS secret missing; APK is signed with a throwaway debug key (updates over an old install will fail)"
           fi
 
+      - name: Decrypt Play upload key
+        env:
+          KP_UPLOAD_PASS: ${{ secrets.KP_UPLOAD_PASS }}
+        run: |
+          if [ -n "$KP_UPLOAD_PASS" ] && [ -f signing/upload.jks.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in signing/upload.jks.enc -out "$RUNNER_TEMP/upload.jks" -pass env:KP_UPLOAD_PASS
+            echo "KP_UPLOAD_KEYSTORE_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+            echo "KP_UPLOAD_PASSWORD=$KP_UPLOAD_PASS" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No Play upload key yet (secret KP_UPLOAD_PASS + signing/upload.jks.enc); the play AAB is signed with the sideload key. Run the 'make-upload-key' workflow once before the first Play upload."
+          fi
+
       - name: Build github APK, play APK and play AAB
         run: |
           chmod +x gradlew
@@ -65,9 +77,10 @@ jobs:
           "${AAPT2_DIR}aapt2" dump packagename app/build/outputs/apk/play/release/app-play-release.apk | grep -qx net.kravos.sharo || { echo "::error::play package ID must be net.kravos.sharo"; exit 1; }
           AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
           "$AAPT2" dump permissions app/build/outputs/apk/play/release/app-play-release.apk | tee out-play/permissions.txt
-          if grep -qE 'REQUEST_INSTALL_PACKAGES|android.permission.INTERNET' out-play/permissions.txt; then
-            echo "::error::play build must not have INTERNET or REQUEST_INSTALL_PACKAGES"; exit 1
+          if grep -qE 'REQUEST_INSTALL_PACKAGES|android.permission.INTERNET|USE_EXACT_ALARM' out-play/permissions.txt; then
+            echo "::error::play build must not have INTERNET, REQUEST_INSTALL_PACKAGES or USE_EXACT_ALARM"; exit 1
           fi
+          "${AAPT2_DIR}aapt2" dump badging app/build/outputs/apk/play/release/app-play-release.apk | grep -o "targetSdkVersion:'[0-9]*'" | tee -a out-play/permissions.txt
 
       - uses: actions/upload-artifact@v4
         with:

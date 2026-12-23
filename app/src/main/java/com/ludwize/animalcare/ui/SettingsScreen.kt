@@ -1,8 +1,6 @@
 package com.ludwize.animalcare.ui
 
-import android.app.AlarmManager
 import android.net.Uri
-import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -52,9 +50,11 @@ fun SettingsScreen(pad: PaddingValues) {
     var message by remember { mutableStateOf<String?>(null) }
     var restoreUri by remember { mutableStateOf<Uri?>(null) }
     var canNotify by remember { mutableStateOf(Scheduler.canNotify(ctx)) }
+    var exact by remember { mutableStateOf(Scheduler.canExact(ctx)) }
     fun refresh() {
         backupName = Prefs.backupName; lastBackup = Prefs.lastBackupAt; backupError = Prefs.lastBackupError
         canNotify = Scheduler.canNotify(ctx)
+        exact = Scheduler.canExact(ctx)
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh() }
 
@@ -119,11 +119,10 @@ fun SettingsScreen(pad: PaddingValues) {
 
         SectionTitle("Obaveštenja")
         Card {
-            val am = ctx.getSystemService(AlarmManager::class.java)
-            val exact = Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()
             StatusLine(canNotify, if (canNotify) "Obaveštenja su uključena" else "Obaveštenja su isključena")
             StatusLine(exact, if (exact) "Tačna vremena podsetnika" else "Podsetnici mogu kasniti nekoliko minuta")
             if (!canNotify) SmallButton("Uključi obaveštenja", Icons.Filled.Notifications, Modifier.padding(top = 6.dp)) { openNotificationSettings(ctx) }
+            if (!exact) SmallButton("Dozvoli tačna vremena", Icons.Filled.Alarm, Modifier.padding(top = 6.dp)) { Scheduler.openExactAlarmSettings(ctx) }
             val open = db.reminders.count { !it.done }
             Text("Aktivnih podsetnika: $open", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
         }

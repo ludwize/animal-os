@@ -44,7 +44,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        if (intent?.getBooleanExtra(EXTRA_DEMO, false) == true) Demo.seedIfEmpty()
+        if (intent?.getBooleanExtra(EXTRA_DEMO, false) == true && Demo.isEmulator()) Demo.seedIfEmpty()
         handleIntent(intent)
         setContent {
             val theme by Prefs.theme.collectAsState()
