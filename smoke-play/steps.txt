@@ -1,0 +1,69 @@
+shot 01-animals
+tapped Lola
+shot 10-lola
+NOT FOUND: Besnilo
+NOT FOUND: Besnilo
+tapped Besnilo
+shot 20-health-edit
+shot 21-health-edit-scroll
+NOT FOUND: Apoquel — 1/2 tablete
+NOT FOUND: Apoquel — 1/2 tablete
+tapped Apoquel — 1/2 tablete
+shot 22-treatment-edit
+shot 23-treatment-edit-scroll
+shot 11-lola-scroll
+shot 12-lola-scroll
+shot 13-lola-scroll
+shot 14-lola-scroll
+shot 15-lola-scroll
+tapped Dodaj životinju (FAB position)
+shot 30-animal-new
+tapped @edit:0
+shot 31-animal-new-filled
+tapped Sačuvaj
+shot 32-rex-detail
+tapped Dodaj
+shot 33-reminder-new
+tapped @edit:0
+tapped Sačuvaj
+shot 34-rex-with-reminder
+tapped Podsetnici
+shot 40-reminders
+tapped Kupiti hranu (Lola)
+shot 42-reminder-edit
+tapped Urađeno
+shot 43-reminders-after-done
+shot 41-reminders-scroll
+tapped Slučajevi
+shot 50-cases
+tapped Povreda noge
+shot 51-case-detail
+shot 52-case-detail-scroll
+tapped Zatvoreni
+shot 53-cases-closed
+tapped Novi slučaj (FAB position)
+shot 54-case-new
+shot 55-case-new-scroll
+tapped Podešavanja
+shot 60-settings
+tapped Svetla
+shot 61-settings-scroll-light
+tapped Životinje
+shot 62-animals-light
+NOT FOUND: Lola
+shot 63-lola-light
+tapped Podešavanja
+tapped Tamna
+tapped English
+shot 70-settings-en
+tapped Animals
+shot 71-animals-en
+tapped Lola
+shot 72-lola-en
+shot 73-lola-en-scroll
+tapped Reminders
+shot 74-reminders-en
+tapped Cases
+shot 75-cases-en
+tapped Settings
+shot 76-settings-en-scroll
