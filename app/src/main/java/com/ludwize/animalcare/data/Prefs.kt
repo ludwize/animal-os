@@ -48,6 +48,10 @@ object Prefs {
     var currency: String?
         get() = sp.getString("currency", null)
         set(v) = sp.edit().putString("currency", v).apply()
+    /** first-run intro page was shown (or skipped) */
+    var introDone: Boolean
+        get() = sp.getBoolean("introDone", false)
+        set(v) = sp.edit().putBoolean("introDone", v).apply()
     var onboarded: Boolean
         get() = sp.getBoolean("onboarded", false)
         set(v) = sp.edit().putBoolean("onboarded", v).apply()

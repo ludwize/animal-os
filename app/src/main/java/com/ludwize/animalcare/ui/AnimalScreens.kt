@@ -1,5 +1,6 @@
 package com.ludwize.animalcare.ui
 
+import com.ludwize.animalcare.data.Prefs
 import com.ludwize.animalcare.data.tr
 import com.ludwize.animalcare.data.plural
 import com.ludwize.animalcare.data.Money
@@ -72,6 +73,17 @@ fun AnimalsScreen(pad: PaddingValues) {
                         }
                         Icon(Icons.Filled.ChevronRight, null)
                     }
+                }
+            }
+            if (Prefs.backupUri == null) Card(onClick = { nav.tab(Tab.SETTINGS) }) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.CloudOff, null, tint = K.Accent)
+                    Column(Modifier.padding(start = 12.dp).weight(1f)) {
+                        Text(tr("Nema rezervne kopije", "No backup yet"), fontWeight = FontWeight.SemiBold)
+                        Text(tr("Podaci su samo na ovom telefonu. Dodirni da izabereš mesto za kopiju.", "Your data is only on this phone. Tap to choose a backup place."),
+                            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Icon(Icons.Filled.ChevronRight, null)
                 }
             }
             if (db.animals.size > 5) Field(tr("Pretraga", "Search"), query, { query = it })

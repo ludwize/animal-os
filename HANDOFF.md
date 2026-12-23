@@ -49,3 +49,8 @@ Namespace / Kotlin paket ostaje `com.ludwize.animalcare`.
 - Tekst je u kodu kao tr("srpski", "English") (data/Lang.kt). Jezik: Podešavanja > Jezik (Kao sistem / Srpski / English); "Kao sistem" daje srpski za sr/hr/bs telefone, inače engleski. Android 13+ nudi i jezik po aplikaciji (locales_config).
 - Valuta za troškove: Podešavanja > Valuta (Automatski = din za srpski, inače valuta regiona telefona; ili din, €, $, £, CHF, KM). Iznos se ne preračunava, menja se samo oznaka.
 - Novi tekst uvek pisati kroz tr(...). Demo/smoke rade na srpskom; smoke na kraju prebaci na English i slika glavne ekrane.
+
+## Uvod pri prvom pokretanju (PR "Intro", Dec 23 2026)
+- ui/IntroScreen.kt: jedna strana sa koracima Obaveštenja, Tačna vremena, Baterija (sistemska lista optimizacije, bez posebne dozvole), Rezervna kopija; "Počni" ili "Preskoči". Prefs.introDone.
+- Postojeće instalacije sa životinjama preskaču uvod. Na listi životinja kartica "Nema rezervne kopije" dok se ne izabere mesto.
+- Smoke na kraju obriše podatke (pm clear), otvori uvod na engleskom i pritisne "Get started".

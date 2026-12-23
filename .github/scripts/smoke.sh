@@ -192,6 +192,17 @@ grep -n -A 12 "pkg=$PKG" "$OUT/notifications-full.txt" | head -120 > "$OUT/notif
 rm -f "$OUT/notifications-full.txt"
 adb exec-out run-as $PKG cat files/data.json > "$OUT/data.json" 2>/dev/null || true
 
+# --- first-run intro: fresh data, no demo (emulator is English)
+adb shell pm clear $PKG >/dev/null 2>&1
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
+adb shell am start -W -n $PKG/com.ludwize.animalcare.ui.MainActivity >> "$OUT/start.txt" 2>&1
+sleep 6
+shot 80-intro
+scroll; shot 81-intro-scroll
+tap_text "Get started"
+sleep 2
+shot 82-after-intro
+
 PID=$(adb shell pidof $PKG | tr -d '\r')
 echo "pid=$PID" > "$OUT/status.txt"
 adb logcat -d > "$OUT/logcat.txt"
