@@ -87,6 +87,16 @@ shot 01-animals
 tap_text "Lola"
 sleep 2
 shot 10-lola
+# vet PDF: build it and open the share sheet
+tap_text "Podeli karton"
+shot 18-share-dialog
+tap_text "PDF dokument"
+sleep 5
+shot 19-pdf-share
+adb exec-out run-as $PKG ls -la cache/share > "$OUT/pdf.txt" 2>&1 || true
+adb exec-out run-as $PKG cat cache/share/Sharo-Lola.pdf > "$OUT/Sharo-Lola.pdf" 2>/dev/null || true
+back
+sleep 1
 tap_find "Besnilo"
 shot 20-health-edit
 scroll; shot 21-health-edit-scroll

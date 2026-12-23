@@ -58,3 +58,8 @@ Namespace / Kotlin paket ostaje `com.ludwize.animalcare`.
 ## Režim vlasnik / azil (PR "Mode", Dec 23 2026)
 - Prefs.mode (AppMode OWNER / SHELTER), Podešavanja > Način rada. Bez sačuvanog izbora: SHELTER ako baza već ima slučajeve ili statuse za azil, inače OWNER.
 - OWNER skriva tab Slučajevi, sekciju slučajeva na profilu (osim ako ih životinja već ima) i statuse Na zbrinjavanju / Privremeni smeštaj / Za udomljavanje. Ništa se ne briše, isti podaci (Data safety se ne menja).
+
+## PDF za veterinara (PR "Vet PDF", Dec 23 2026)
+- ui/RecordPdf.kt: A4 PDF (PdfDocument na telefonu) sa slikom, osnovnim podacima, težinom, aktivnim terapijama, sledećim terminima i kartonom; podnožje "podatke je uneo vlasnik, nije medicinski dokument". Fajl u cache/share, deli se preko FileProvider-a i sistemskog menija. Bez servera.
+- Dugme Podeli na profilu sada nudi "PDF dokument" ili "Tekst" (stari tekst ostaje).
+- Smoke pravi PDF za Lolu i čuva ga u artefaktu smoke-* (Sharo-Lola.pdf).
