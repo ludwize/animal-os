@@ -1,5 +1,8 @@
 package com.ludwize.animalcare.ui
 
+import com.ludwize.animalcare.data.tr
+import com.ludwize.animalcare.data.plural
+import com.ludwize.animalcare.data.Money
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -50,7 +53,7 @@ fun AnimalsScreen(pad: PaddingValues) {
         Screen("Sharo", pad) {
             SelfUpdate.Banner { nav.tab(Tab.SETTINGS) }
             if (db.animals.isEmpty()) {
-                Empty("Još nema životinja", "Dodaj prvu: profil sa slikama, zdravstveni karton, terapije i podsetnici.")
+                Empty(tr("Još nema životinja", "No animals yet"), tr("Dodaj prvu: profil sa slikama, zdravstveni karton, terapije i podsetnici.", "Add the first one: a profile with photos, health record, treatments and reminders."))
                 return@Screen
             }
             val now = System.currentTimeMillis()
@@ -62,37 +65,33 @@ fun AnimalsScreen(pad: PaddingValues) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Filled.Alarm, null, tint = if (late > 0) K.Red else MaterialTheme.colorScheme.primary)
                         Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                            Text("Danas: ${dueToday.size} ${plural(dueToday.size, "podsetnik", "podsetnika", "podsetnika")}", fontWeight = FontWeight.SemiBold)
-                            if (late > 0) Text("$late ${plural(late, "kasni", "kasne", "kasni")}", color = K.Red, fontSize = 13.sp)
-                            else Text(dueToday.minBy { it.at }.let { "Sledeći: ${it.title}, ${Dates.fmtTime(Dates.minutesOf(it.at))}" },
+                            Text(tr("Danas", "Today") + ": ${dueToday.size} ${plural(dueToday.size, "podsetnik", "podsetnika", "podsetnika", "reminder", "reminders")}", fontWeight = FontWeight.SemiBold)
+                            if (late > 0) Text("$late ${plural(late, "kasni", "kasne", "kasni", "overdue", "overdue")}", color = K.Red, fontSize = 13.sp)
+                            else Text(dueToday.minBy { it.at }.let { tr("Sledeći", "Next") + ": ${it.title}, ${Dates.fmtTime(Dates.minutesOf(it.at))}" },
                                 fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         Icon(Icons.Filled.ChevronRight, null)
                     }
                 }
             }
-            if (db.animals.size > 5) Field("Pretraga", query, { query = it })
+            if (db.animals.size > 5) Field(tr("Pretraga", "Search"), query, { query = it })
             val archivedCount = db.animals.count { it.status == AnimalStatus.ARCHIVED }
-            if (archivedCount > 0) ChoiceChips(listOf(false, true), archived, { if (it) "Arhiva ($archivedCount)" else "Aktivne" }) { archived = it }
+            if (archivedCount > 0) ChoiceChips(listOf(false, true), archived, { if (it) tr("Arhiva", "Archive") + " ($archivedCount)" else tr("Aktivne", "Active") }) { archived = it }
             val list = db.animals
                 .filter { (it.status == AnimalStatus.ARCHIVED) == archived }
                 .filter { query.isBlank() || it.name.contains(query.trim(), true) || it.breed.contains(query.trim(), true) || it.chip.contains(query.trim()) }
                 .sortedBy { it.name.lowercase() }
-            if (list.isEmpty()) Empty(if (archived) "Arhiva je prazna" else "Nema rezultata")
+            if (list.isEmpty()) Empty(if (archived) tr("Arhiva je prazna", "The archive is empty") else tr("Nema rezultata", "No results"))
             list.forEach { a -> AnimalRow(a) }
         }
         ExtendedFloatingActionButton(
             onClick = { nav.go(Route.AnimalEdit(null)) },
-            icon = { Icon(Icons.Filled.Add, null) }, text = { Text("Dodaj životinju") },
+            icon = { Icon(Icons.Filled.Add, null) }, text = { Text(tr("Dodaj životinju", "Add animal")) },
             modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = pad.calculateBottomPadding() + 16.dp),
         )
     }
 }
 
-fun plural(n: Int, one: String, few: String, many: String): String {
-    val m10 = n % 10; val m100 = n % 100
-    return when { m10 == 1 && m100 != 11 -> one; m10 in 2..4 && m100 !in 12..14 -> few; else -> many }
-}
 
 @Composable
 private fun AnimalRow(a: Animal) {
@@ -145,9 +144,9 @@ fun AnimalDetailScreen(id: String, pad: PaddingValues) {
     }
 
     Screen(a.name, pad, onBack = { nav.back() }, actions = {
-        IconButton({ shareRecord(ctx, db, a) }) { Icon(Icons.Filled.Share, "Podeli karton") }
-        IconButton({ nav.go(Route.AnimalEdit(a.id)) }) { Icon(Icons.Filled.Edit, "Izmeni") }
-        IconButton({ confirmDelete = true }) { Icon(Icons.Filled.Delete, "Obriši") }
+        IconButton({ shareRecord(ctx, db, a) }) { Icon(Icons.Filled.Share, tr("Podeli karton", "Share record")) }
+        IconButton({ nav.go(Route.AnimalEdit(a.id)) }) { Icon(Icons.Filled.Edit, tr("Izmeni", "Edit")) }
+        IconButton({ confirmDelete = true }) { Icon(Icons.Filled.Delete, tr("Obriši", "Delete")) }
     }) {
         // ---- header
         val cover = a.photos.firstOrNull()
@@ -164,50 +163,50 @@ fun AnimalDetailScreen(id: String, pad: PaddingValues) {
                 Avatar(a, 84.dp)
                 Column(Modifier.padding(start = 16.dp)) {
                     Text(animalSubtitle(a), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("Dodaj sliku ispod", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(tr("Dodaj sliku ispod", "Add a photo below"), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             ColorPill(a.status.label, statusColor(a.status))
             Pill("${a.species.emoji} ${a.species.label}")
-            if (a.sex != Sex.UNKNOWN) Pill(a.sex.label + if (a.neutered) " · sterilisan/a" else "")
+            if (a.sex != Sex.UNKNOWN) Pill(a.sex.label + if (a.neutered) tr(" · sterilisan/a", " · neutered") else "")
             if (a.birthDay != null) Pill(Dates.age(a.birthDay))
         }
 
         // ---- photos
-        SectionTitle("Slike${if (a.photos.isNotEmpty()) " (${a.photos.size})" else ""}")
+        SectionTitle(tr("Slike", "Photos") + if (a.photos.isNotEmpty()) " (${a.photos.size})" else "")
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             a.photos.forEach { p ->
                 AsyncImage(MediaFiles.photo(p), null, Modifier.size(88.dp).clip(RoundedCornerShape(14.dp))
                     .clickable { nav.go(Route.Photo(MediaFiles.photo(p).absolutePath)) }, contentScale = ContentScale.Crop)
             }
-            AddTile(Icons.Filled.AddPhotoAlternate, "Galerija", pick.gallery)
-            AddTile(Icons.Filled.PhotoCamera, "Kamera", pick.camera)
+            AddTile(Icons.Filled.AddPhotoAlternate, tr("Galerija", "Gallery"), pick.gallery)
+            AddTile(Icons.Filled.PhotoCamera, tr("Kamera", "Camera"), pick.camera)
         }
-        if (importing) Text("Uvozim slike…", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (importing) Text(tr("Uvozim slike…", "Importing photos…"), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
         // ---- reminders
         val rems = db.reminders.filter { it.animalId == a.id && !it.done }.sortedBy { it.at }
-        SectionTitle("Podsetnici", "Dodaj") { nav.go(Route.ReminderEdit(a.id, null)) }
-        if (rems.isEmpty()) Hint("Nema zakazanih podsetnika.")
+        SectionTitle(tr("Podsetnici", "Reminders"), tr("Dodaj", "Add")) { nav.go(Route.ReminderEdit(a.id, null)) }
+        if (rems.isEmpty()) Hint(tr("Nema zakazanih podsetnika.", "No reminders scheduled."))
         rems.take(5).forEach { ReminderRow(it, db, showAnimal = false) }
-        if (rems.size > 5) Hint("+ još ${rems.size - 5} u tabu Podsetnici")
+        if (rems.size > 5) Hint(tr("+ još ${rems.size - 5} u tabu Podsetnici", "+ ${rems.size - 5} more in Reminders"))
 
         // ---- health
         val health = db.health.filter { it.animalId == a.id }.sortedWith(compareByDescending<com.ludwize.animalcare.data.HealthEntry> { it.day }.thenByDescending { it.updatedAt })
-        SectionTitle("Zdravstveni karton", "Dodaj") { nav.go(Route.HealthEdit(a.id, null)) }
+        SectionTitle(tr("Zdravstveni karton", "Health record"), tr("Dodaj", "Add")) { nav.go(Route.HealthEdit(a.id, null)) }
         val weights = health.filter { it.weightKg != null }.map { it.day to it.weightKg!! }.sortedBy { it.first }
         if (weights.isNotEmpty()) Card {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.MonitorWeight, null, tint = MaterialTheme.colorScheme.primary)
-                Text("Težina: ${weights.last().second.fmt()} kg", fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 8.dp).weight(1f))
+                Text(tr("Težina", "Weight") + ": ${weights.last().second.fmt()} kg", fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 8.dp).weight(1f))
                 Text(Dates.fmtDay(weights.last().first), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (weights.size >= 2) { Spacer(Modifier.height(8.dp)); WeightChart(weights) }
         }
         val records = health.filter { it.type != HealthType.WEIGHT || it.notes.isNotBlank() || it.attachments.isNotEmpty() }
-        if (records.isEmpty()) Hint("Vakcine, pregledi, nalazi, intervencije…")
+        if (records.isEmpty()) Hint(tr("Vakcine, pregledi, nalazi, intervencije…", "Vaccines, checkups, test results, procedures…"))
         (if (showAllHealth) records else records.take(6)).forEach { h ->
             Card(onClick = { nav.go(Route.HealthEdit(a.id, h.id)) }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -221,20 +220,20 @@ fun AnimalDetailScreen(id: String, pad: PaddingValues) {
                     Text(Dates.fmtDay(h.day), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Text(h.title, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 6.dp))
-                val meta = listOfNotNull(h.vet.takeIf { it.isNotBlank() }, h.weightKg?.let { "${it.fmt()} kg" }, h.cost?.let { "${it.fmt()} din" }).joinToString(" · ")
+                val meta = listOfNotNull(h.vet.takeIf { it.isNotBlank() }, h.weightKg?.let { "${it.fmt()} kg" }, h.cost?.let { "${it.fmt()} ${Money.symbol}" }).joinToString(" · ")
                 if (meta.isNotBlank()) Text(meta, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (h.notes.isNotBlank()) Text(h.notes, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
                 h.nextDueDay?.let {
-                    Text("Sledeći termin: ${Dates.fmtDay(it)}", fontSize = 13.sp, color = if (it < Dates.today()) K.Red else MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 2.dp))
+                    Text(tr("Sledeći termin", "Next due") + ": ${Dates.fmtDay(it)}", fontSize = 13.sp, color = if (it < Dates.today()) K.Red else MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 2.dp))
                 }
             }
         }
-        if (records.size > 6) TextButton({ showAllHealth = !showAllHealth }) { Text(if (showAllHealth) "Prikaži manje" else "Prikaži sve (${records.size})") }
+        if (records.size > 6) TextButton({ showAllHealth = !showAllHealth }) { Text(if (showAllHealth) tr("Prikaži manje", "Show less") else tr("Prikaži sve", "Show all") + " (${records.size})") }
 
         // ---- treatments
         val treatments = db.treatments.filter { it.animalId == a.id }.sortedWith(compareByDescending<com.ludwize.animalcare.data.Treatment> { it.active }.thenByDescending { it.startDay })
-        SectionTitle("Terapije", "Dodaj") { nav.go(Route.TreatmentEdit(a.id, null)) }
-        if (treatments.isEmpty()) Hint("Lekovi i suplementi sa vremenom davanja — podsetnici se prave sami.")
+        SectionTitle(tr("Terapije", "Treatments"), tr("Dodaj", "Add")) { nav.go(Route.TreatmentEdit(a.id, null)) }
+        if (treatments.isEmpty()) Hint(tr("Lekovi i suplementi sa vremenom davanja — podsetnici se prave sami.", "Medicines and supplements with dose times. Reminders are created for you."))
         treatments.forEach { t ->
             val ended = t.endDay != null && t.endDay < Dates.today()
             Card(onClick = { nav.go(Route.TreatmentEdit(a.id, t.id)) }) {
@@ -243,38 +242,38 @@ fun AnimalDetailScreen(id: String, pad: PaddingValues) {
                     Column(Modifier.padding(start = 10.dp).weight(1f)) {
                         Text(t.name + if (t.dose.isNotBlank()) " — ${t.dose}" else "", fontWeight = FontWeight.Medium)
                         Text(
-                            "${t.repeat.label} u ${t.times.sorted().joinToString { Dates.fmtTime(it) }}" + (t.endDay?.let { " · do ${Dates.fmtDay(it)}" } ?: ""),
+                            "${t.repeat.label} ${tr("u", "at")} ${t.times.sorted().joinToString { Dates.fmtTime(it) }}" + (t.endDay?.let { " · ${tr("do", "until")} ${Dates.fmtDay(it)}" } ?: ""),
                             fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    if (!t.active || ended) Pill(if (ended) "Završena" else "Pauzirana")
+                    if (!t.active || ended) Pill(if (ended) tr("Završena", "Finished") else tr("Pauzirana", "Paused"))
                 }
             }
         }
 
         // ---- cases
         val cases = db.cases.filter { it.animalId == a.id }.sortedByDescending { it.openedDay }
-        SectionTitle("Slučajevi", "Novi") { nav.go(Route.CaseEdit(a.id, null)) }
-        if (cases.isEmpty()) Hint("Epizode zbrinjavanja: prijem → tok → ishod.")
+        SectionTitle(tr("Slučajevi", "Cases"), tr("Novi", "New")) { nav.go(Route.CaseEdit(a.id, null)) }
+        if (cases.isEmpty()) Hint(tr("Epizode zbrinjavanja: prijem → tok → ishod.", "Episodes of care: intake → progress → outcome."))
         cases.forEach { CaseRow(it, db, showAnimal = false) }
 
         // ---- info
-        SectionTitle("Podaci")
+        SectionTitle(tr("Podaci", "Details"))
         Card {
-            InfoRow("Vrsta", a.species.label)
-            InfoRow("Rasa", a.breed)
-            InfoRow("Pol", a.sex.label + if (a.neutered) ", sterilisan/a" else "")
-            InfoRow("Datum rođenja", a.birthDay?.let { "${Dates.fmtDay(it)} (${Dates.age(it)})" } ?: "")
-            InfoRow("Boja / oznake", a.color)
-            InfoRow("Mikročip", a.chip)
-            InfoRow("Poreklo", if (a.origin == Origin.UNKNOWN) "" else a.origin.label)
-            InfoRow("Od kada", a.originDay?.let { Dates.fmtDay(it) } ?: "")
-            InfoRow("Mesto", a.originPlace)
-            InfoRow("Napomena", a.notes)
+            InfoRow(tr("Vrsta", "Species"), a.species.label)
+            InfoRow(tr("Rasa", "Breed"), a.breed)
+            InfoRow(tr("Pol", "Sex"), a.sex.label + if (a.neutered) tr(", sterilisan/a", ", neutered") else "")
+            InfoRow(tr("Datum rođenja", "Date of birth"), a.birthDay?.let { "${Dates.fmtDay(it)} (${Dates.age(it)})" } ?: "")
+            InfoRow(tr("Boja / oznake", "Colour / markings"), a.color)
+            InfoRow(tr("Mikročip", "Microchip"), a.chip)
+            InfoRow(tr("Poreklo", "Origin"), if (a.origin == Origin.UNKNOWN) "" else a.origin.label)
+            InfoRow(tr("Od kada", "Since"), a.originDay?.let { Dates.fmtDay(it) } ?: "")
+            InfoRow(tr("Mesto", "Place"), a.originPlace)
+            InfoRow(tr("Napomena", "Notes"), a.notes)
         }
     }
     if (confirmDelete) Confirm(
-        "Obrisati ${a.name}?", "Briše se profil, slike, karton, terapije, podsetnici i slučajevi. Ovo se ne može vratiti (osim iz rezervne kopije).",
+        tr("Obrisati ${a.name}?", "Delete ${a.name}?"), tr("Briše se profil, slike, karton, terapije, podsetnici i slučajevi. Ovo se ne može vratiti (osim iz rezervne kopije).", "This deletes the profile, photos, health record, treatments, reminders and cases. It can't be undone (except from a backup)."),
         onConfirm = { Store.deleteAnimal(a.id); nav.back() }, onDismiss = { confirmDelete = false },
     )
 }
@@ -310,33 +309,33 @@ fun AnimalEditScreen(id: String?, pad: PaddingValues) {
         if (existing == null) nav.replace(Route.AnimalDetail(clean.id)) else nav.back()
     }
 
-    Screen(if (existing == null) "Nova životinja" else "Izmena — ${existing.name}", pad,
+    Screen(if (existing == null) tr("Nova životinja", "New animal") else tr("Izmena", "Edit") + " — ${existing.name}", pad,
         onBack = { if (dirty) confirmLeave = true else nav.back() },
-        actions = { TextButton(onClick = ::save, enabled = a.name.isNotBlank()) { Text("Sačuvaj", fontWeight = FontWeight.Bold) } }) {
-        Field("Ime *", a.name, { a = a.copy(name = it) })
-        Label("Vrsta")
+        actions = { TextButton(onClick = ::save, enabled = a.name.isNotBlank()) { Text(tr("Sačuvaj", "Save"), fontWeight = FontWeight.Bold) } }) {
+        Field(tr("Ime *", "Name *"), a.name, { a = a.copy(name = it) })
+        Label(tr("Vrsta", "Species"))
         ChoiceChips(Species.entries, a.species, { "${it.emoji} ${it.label}" }) { a = a.copy(species = it) }
-        Field("Rasa", a.breed, { a = a.copy(breed = it) })
-        Label("Pol")
+        Field(tr("Rasa", "Breed"), a.breed, { a = a.copy(breed = it) })
+        Label(tr("Pol", "Sex"))
         ChoiceChips(Sex.entries, a.sex, { it.label }) { a = a.copy(sex = it) }
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-            Text("Sterilisan / kastriran", modifier = Modifier.weight(1f))
+            Text(tr("Sterilisan / kastriran", "Spayed / neutered"), modifier = Modifier.weight(1f))
             Switch(a.neutered, { a = a.copy(neutered = it) })
         }
-        DateField("Datum rođenja (može i približno)", a.birthDay, { a = a.copy(birthDay = it) })
-        Field("Boja / oznake", a.color, { a = a.copy(color = it) })
-        Field("Broj mikročipa", a.chip, { a = a.copy(chip = it) })
-        Label("Status")
+        DateField(tr("Datum rođenja (može i približno)", "Date of birth (approximate is fine)"), a.birthDay, { a = a.copy(birthDay = it) })
+        Field(tr("Boja / oznake", "Colour / markings"), a.color, { a = a.copy(color = it) })
+        Field(tr("Broj mikročipa", "Microchip number"), a.chip, { a = a.copy(chip = it) })
+        Label(tr("Status", "Status"))
         ChoiceChips(AnimalStatus.entries, a.status, { it.label }) { a = a.copy(status = it) }
-        Label("Poreklo")
+        Label(tr("Poreklo", "Origin"))
         ChoiceChips(Origin.entries, a.origin, { it.label }) { a = a.copy(origin = it) }
         if (a.origin != Origin.UNKNOWN) {
-            DateField("Od kada je kod nas", a.originDay, { a = a.copy(originDay = it) })
-            Field("Mesto (gde je pronađen / odakle je)", a.originPlace, { a = a.copy(originPlace = it) })
+            DateField(tr("Od kada je kod nas", "With us since"), a.originDay, { a = a.copy(originDay = it) })
+            Field(tr("Mesto (gde je pronađen / odakle je)", "Place (where found / where from)"), a.originPlace, { a = a.copy(originPlace = it) })
         }
-        Field("Napomena (karakter, alergije, navike…)", a.notes, { a = a.copy(notes = it) }, singleLine = false, minLines = 3)
-        if (existing == null) Hint("Slike dodaješ na profilu, posle čuvanja.")
+        Field(tr("Napomena (karakter, alergije, navike…)", "Notes (temperament, allergies, habits…)"), a.notes, { a = a.copy(notes = it) }, singleLine = false, minLines = 3)
+        if (existing == null) Hint(tr("Slike dodaješ na profilu, posle čuvanja.", "You can add photos on the profile after saving."))
     }
-    if (confirmLeave) Confirm("Odbaciti izmene?", "Promene neće biti sačuvane.", confirm = "Odbaci",
+    if (confirmLeave) Confirm(tr("Odbaciti izmene?", "Discard changes?"), tr("Promene neće biti sačuvane.", "Your changes won't be saved."), confirm = tr("Odbaci", "Discard"),
         onConfirm = { nav.back() }, onDismiss = { confirmLeave = false })
 }

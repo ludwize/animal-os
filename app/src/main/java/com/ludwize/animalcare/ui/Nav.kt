@@ -1,5 +1,6 @@
 package com.ludwize.animalcare.ui
 
+import com.ludwize.animalcare.data.tr
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.compositionLocalOf
@@ -8,7 +9,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 
-enum class Tab(val label: String) { ANIMALS("Životinje"), REMINDERS("Podsetnici"), CASES("Slučajevi"), SETTINGS("Podešavanja") }
+enum class Tab(private val sr: String, private val en: String) {
+    ANIMALS("Životinje", "Animals"), REMINDERS("Podsetnici", "Reminders"), CASES("Slučajevi", "Cases"), SETTINGS("Podešavanja", "Settings");
+    val label: String get() = com.ludwize.animalcare.data.tr(sr, en)
+}
 
 sealed class Route {
     data class AnimalDetail(val id: String) : Route()

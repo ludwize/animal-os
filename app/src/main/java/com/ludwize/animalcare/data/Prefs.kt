@@ -4,7 +4,10 @@ import android.content.Context
 import android.content.SharedPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 
-enum class ThemeMode(val label: String) { DARK("Tamna"), LIGHT("Svetla"), SYSTEM("Kao sistem") }
+enum class ThemeMode(private val sr: String, private val en: String) {
+    DARK("Tamna", "Dark"), LIGHT("Svetla", "Light"), SYSTEM("Kao sistem", "System");
+    val label: String get() = tr(sr, en)
+}
 
 object Prefs {
     private lateinit var sp: SharedPreferences
@@ -38,6 +41,13 @@ object Prefs {
     var skippedBuild: Int
         get() = sp.getInt("skippedBuild", 0)
         set(v) = sp.edit().putInt("skippedBuild", v).apply()
+    var lang: AppLang
+        get() = runCatching { AppLang.valueOf(sp.getString("lang", "SYSTEM")!!) }.getOrDefault(AppLang.SYSTEM)
+        set(v) = sp.edit().putString("lang", v.name).apply()
+    /** ISO code like RSD / EUR, or null for automatic */
+    var currency: String?
+        get() = sp.getString("currency", null)
+        set(v) = sp.edit().putString("currency", v).apply()
     var onboarded: Boolean
         get() = sp.getBoolean("onboarded", false)
         set(v) = sp.edit().putBoolean("onboarded", v).apply()

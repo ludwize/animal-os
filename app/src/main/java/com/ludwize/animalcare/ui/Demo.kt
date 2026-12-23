@@ -24,6 +24,8 @@ object Demo {
 
     fun seedIfEmpty() {
         if (Store.db.value.animals.isNotEmpty()) return
+        // demo data and the smoke test are in Serbian
+        com.ludwize.animalcare.data.Prefs.lang = com.ludwize.animalcare.data.AppLang.SR
         val t = Dates.today()
         val dog = Animal(
             name = "Lola", species = Species.DOG, breed = "Mešanka", sex = Sex.FEMALE, neutered = true,

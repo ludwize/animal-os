@@ -1,5 +1,9 @@
 package com.ludwize.animalcare.ui
 
+import android.app.Activity
+import com.ludwize.animalcare.data.AppLang
+import com.ludwize.animalcare.data.Money
+import com.ludwize.animalcare.data.tr
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -51,6 +55,8 @@ fun SettingsScreen(pad: PaddingValues) {
     var restoreUri by remember { mutableStateOf<Uri?>(null) }
     var canNotify by remember { mutableStateOf(Scheduler.canNotify(ctx)) }
     var exact by remember { mutableStateOf(Scheduler.canExact(ctx)) }
+    var lang by remember { mutableStateOf(Prefs.lang) }
+    var currency by remember { mutableStateOf(Prefs.currency) }
     fun refresh() {
         backupName = Prefs.backupName; lastBackup = Prefs.lastBackupAt; backupError = Prefs.lastBackupError
         canNotify = Scheduler.canNotify(ctx)
@@ -59,11 +65,11 @@ fun SettingsScreen(pad: PaddingValues) {
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh() }
 
     fun runBackup() {
-        busy = "Pravim rezervnu kopiju…"
+        busy = tr("Pravim rezervnu kopiju…", "Making a backup…")
         scope.launch {
             val r = Backup.backupNow(ctx)
             busy = null; refresh()
-            message = r.fold({ "Rezervna kopija sačuvana (${it / 1024} KB)." }, { "Greška: ${it.message}" })
+            message = r.fold({ tr("Rezervna kopija sačuvana", "Backup saved") + " (${it / 1024} KB)." }, { tr("Greška", "Error") + ": ${it.message}" })
         }
     }
 
@@ -77,71 +83,87 @@ fun SettingsScreen(pad: PaddingValues) {
     }
     val openDoc = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) restoreUri = uri }
 
-    Screen("Podešavanja", pad) {
-        SectionTitle("Izgled")
+    Screen(tr("Podešavanja", "Settings"), pad) {
+        SectionTitle(tr("Izgled", "Appearance"))
         ChoiceChips(ThemeMode.entries, theme, { it.label }) { Prefs.setTheme(it) }
 
-        SectionTitle("Rezervna kopija")
+        SectionTitle(tr("Jezik", "Language"))
+        ChoiceChips(AppLang.entries, lang, {
+            when (it) { AppLang.SYSTEM -> tr("Kao sistem", "System"); AppLang.SR -> "Srpski"; AppLang.EN -> "English" }
+        }) {
+            if (it != lang) {
+                lang = it; Prefs.lang = it
+                Scheduler.createChannel(ctx) // notification channel name follows the language
+                (ctx as? Activity)?.recreate()
+            }
+        }
+
+        SectionTitle(tr("Valuta za troškove", "Currency for costs"))
+        ChoiceChips(listOf<String?>(null) + Money.choices, currency, { c ->
+            if (c == null) tr("Automatski", "Automatic") + " (${Money.symbolOf(Money.autoCode())})" else Money.symbolOf(c).let { s -> if (s == c) c else "$s ($c)" }
+        }) { currency = it; Prefs.currency = it }
+
+        SectionTitle(tr("Rezervna kopija", "Backup"))
         Card {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.CloudUpload, null, tint = MaterialTheme.colorScheme.primary)
                 Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                    Text(backupName ?: "Mesto nije izabrano", fontWeight = FontWeight.SemiBold)
+                    Text(backupName ?: tr("Mesto nije izabrano", "No location chosen"), fontWeight = FontWeight.SemiBold)
                     Text(
                         when {
-                            backupName == null -> "Izaberi Google Drive (ili drugo mesto) u sistemskom prozoru za čuvanje."
-                            lastBackup > 0 -> "Poslednja kopija: ${Dates.fmtDateTime(lastBackup)}"
-                            else -> "Još nije napravljena"
+                            backupName == null -> tr("Izaberi Google Drive (ili drugo mesto) u sistemskom prozoru za čuvanje.", "Pick Google Drive (or another place) in the system save window.")
+                            lastBackup > 0 -> tr("Poslednja kopija", "Last backup") + ": ${Dates.fmtDateTime(lastBackup)}"
+                            else -> tr("Još nije napravljena", "Not made yet")
                         },
                         fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    if (backupError != null) Text("Poslednja greška: $backupError", fontSize = 13.sp, color = K.Red)
+                    if (backupError != null) Text(tr("Poslednja greška", "Last error") + ": $backupError", fontSize = 13.sp, color = K.Red)
                 }
             }
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (backupName != null) Button(onClick = ::runBackup, enabled = busy == null) { Text("Napravi kopiju sada") }
-                SmallButton(if (backupName == null) "Izaberi mesto" else "Promeni mesto") { runCatching { createDoc.launch(Backup.FILE_NAME) } }
+                if (backupName != null) Button(onClick = ::runBackup, enabled = busy == null) { Text(tr("Napravi kopiju sada", "Back up now")) }
+                SmallButton(if (backupName == null) tr("Izaberi mesto", "Choose location") else tr("Promeni mesto", "Change location")) { runCatching { createDoc.launch(Backup.FILE_NAME) } }
             }
             if (backupName != null) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                 Column(Modifier.weight(1f)) {
-                    Text("Automatska kopija")
-                    Text("Na svakih 12 h, ako ima izmena", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(tr("Automatska kopija", "Automatic backup"))
+                    Text(tr("Na svakih 12 h, ako ima izmena", "Every 12 h, if something changed"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Switch(auto, { auto = it; Prefs.autoBackup = it; Backup.schedule(ctx) })
             }
         }
-        SmallButton("Vrati podatke iz kopije…", Icons.Filled.Restore, Modifier.padding(top = 4.dp)) {
+        SmallButton(tr("Vrati podatke iz kopije…", "Restore from backup…"), Icons.Filled.Restore, Modifier.padding(top = 4.dp)) {
             runCatching { openDoc.launch(arrayOf("application/zip", "application/octet-stream", "*/*")) }
         }
         busy?.let { Column(Modifier.padding(vertical = 8.dp)) { Text(it, fontSize = 13.sp); LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 4.dp)) } }
         message?.let { Text(it, fontSize = 13.sp, modifier = Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.primary) }
 
-        SectionTitle("Obaveštenja")
+        SectionTitle(tr("Obaveštenja", "Notifications"))
         Card {
-            StatusLine(canNotify, if (canNotify) "Obaveštenja su uključena" else "Obaveštenja su isključena")
-            StatusLine(exact, if (exact) "Tačna vremena podsetnika" else "Podsetnici mogu kasniti nekoliko minuta")
-            if (!canNotify) SmallButton("Uključi obaveštenja", Icons.Filled.Notifications, Modifier.padding(top = 6.dp)) { openNotificationSettings(ctx) }
-            if (!exact) SmallButton("Dozvoli tačna vremena", Icons.Filled.Alarm, Modifier.padding(top = 6.dp)) { Scheduler.openExactAlarmSettings(ctx) }
+            StatusLine(canNotify, if (canNotify) tr("Obaveštenja su uključena", "Notifications are on") else tr("Obaveštenja su isključena", "Notifications are off"))
+            StatusLine(exact, if (exact) tr("Tačna vremena podsetnika", "Reminders at the exact time") else tr("Podsetnici mogu kasniti nekoliko minuta", "Reminders may be a few minutes late"))
+            if (!canNotify) SmallButton(tr("Uključi obaveštenja", "Turn on notifications"), Icons.Filled.Notifications, Modifier.padding(top = 6.dp)) { openNotificationSettings(ctx) }
+            if (!exact) SmallButton(tr("Dozvoli tačna vremena", "Allow exact times"), Icons.Filled.Alarm, Modifier.padding(top = 6.dp)) { Scheduler.openExactAlarmSettings(ctx) }
             val open = db.reminders.count { !it.done }
-            Text("Aktivnih podsetnika: $open", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
+            Text(tr("Aktivnih podsetnika", "Active reminders") + ": $open", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
         }
 
         if (SelfUpdate.ENABLED) {
-            SectionTitle("Ažuriranje")
+            SectionTitle(tr("Ažuriranje", "Updates"))
             SelfUpdate.SettingsCard()
         }
 
-        SectionTitle("O aplikaciji")
+        SectionTitle(tr("O aplikaciji", "About"))
         Card {
-            InfoRow("Verzija", "${BuildConfig.VERSION_NAME} (build ${BuildConfig.BUILD_NUMBER})")
-            InfoRow("Životinje", "${db.animals.size}")
-            InfoRow("Unosi u kartonu", "${db.health.size}")
-            InfoRow("Terapije", "${db.treatments.size}")
-            InfoRow("Slučajevi", "${db.cases.size}")
+            InfoRow(tr("Verzija", "Version"), "${BuildConfig.VERSION_NAME} (build ${BuildConfig.BUILD_NUMBER})")
+            InfoRow(tr("Životinje", "Animals"), "${db.animals.size}")
+            InfoRow(tr("Unosi u kartonu", "Health record entries"), "${db.health.size}")
+            InfoRow(tr("Terapije", "Treatments"), "${db.treatments.size}")
+            InfoRow(tr("Slučajevi", "Cases"), "${db.cases.size}")
             val bytes = (Store.photosDir.listFiles().orEmpty().toList() + Store.filesDir.listFiles().orEmpty().toList()).sumOf { it.length() }
-            InfoRow("Slike i prilozi", "%.1f MB".format(bytes / 1_000_000.0))
-            Text("Podaci su samo na ovom telefonu i u rezervnoj kopiji koju ti izabereš.", fontSize = 12.sp,
+            InfoRow(tr("Slike i prilozi", "Photos and attachments"), "%.1f MB".format(bytes / 1_000_000.0))
+            Text(tr("Podaci su samo na ovom telefonu i u rezervnoj kopiji koju ti izabereš.", "Your data stays on this phone and in the backup you choose."), fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
         }
     }
@@ -149,20 +171,20 @@ fun SettingsScreen(pad: PaddingValues) {
     restoreUri?.let { uri ->
         AlertDialog(
             onDismissRequest = { restoreUri = null },
-            title = { Text("Vratiti podatke iz kopije?") },
-            text = { Text("Svi trenutni podaci u aplikaciji biće zamenjeni sadržajem izabrane kopije.") },
+            title = { Text(tr("Vratiti podatke iz kopije?", "Restore from backup?")) },
+            text = { Text(tr("Svi trenutni podaci u aplikaciji biće zamenjeni sadržajem izabrane kopije.", "All current data in the app will be replaced with the chosen backup.")) },
             confirmButton = {
                 TextButton({
                     restoreUri = null
-                    busy = "Vraćam podatke…"
+                    busy = tr("Vraćam podatke…", "Restoring…")
                     scope.launch {
                         val r = Backup.restore(ctx, uri)
                         busy = null
-                        message = r.fold({ "Vraćeno: ${it.animals.size} životinja, ${it.health.size} unosa." }, { "Greška: ${it.message}" })
+                        message = r.fold({ tr("Vraćeno: ${it.animals.size} životinja, ${it.health.size} unosa.", "Restored: ${it.animals.size} animals, ${it.health.size} entries.") }, { tr("Greška", "Error") + ": ${it.message}" })
                     }
-                }) { Text("Vrati", color = MaterialTheme.colorScheme.error) }
+                }) { Text(tr("Vrati", "Restore"), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton({ restoreUri = null }) { Text("Otkaži") } },
+            dismissButton = { TextButton({ restoreUri = null }) { Text(tr("Otkaži", "Cancel")) } },
         )
     }
 }

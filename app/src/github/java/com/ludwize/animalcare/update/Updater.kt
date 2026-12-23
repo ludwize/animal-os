@@ -44,7 +44,7 @@ object Updater {
         val out = File(dir, "AnimalOS-${r.build}.apk")
         Http.client().newCall(Request.Builder().url(r.apkUrl).build()).execute().use { resp ->
             if (!resp.isSuccessful) error("HTTP ${resp.code}")
-            val body = resp.body ?: error("prazan odgovor")
+            val body = resp.body ?: error("empty response")
             val total = body.contentLength().takeIf { it > 0 } ?: r.sizeBytes
             body.byteStream().use { inp ->
                 out.outputStream().use { os ->

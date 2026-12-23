@@ -1,5 +1,6 @@
 package com.ludwize.animalcare.ui
 
+import com.ludwize.animalcare.data.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.rememberTransformableState
@@ -48,18 +49,18 @@ fun PhotoScreen(path: String) {
             contentScale = ContentScale.Fit,
         )
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton({ nav.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Nazad", tint = Color.White) }
+            IconButton({ nav.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Nazad", "Back"), tint = Color.White) }
             Spacer(Modifier.weight(1f))
             if (owner != null) {
                 val isCover = owner.photos.firstOrNull() == file.name
                 IconButton({ if (!isCover) Store.saveAnimal(owner.copy(photos = listOf(file.name) + (owner.photos - file.name))) }) {
-                    Icon(if (isCover) Icons.Filled.Star else Icons.Filled.StarBorder, "Naslovna slika", tint = Color.White)
+                    Icon(if (isCover) Icons.Filled.Star else Icons.Filled.StarBorder, tr("Naslovna slika", "Cover photo"), tint = Color.White)
                 }
-                IconButton({ confirmDelete = true }) { Icon(Icons.Filled.Delete, "Obriši sliku", tint = Color.White) }
+                IconButton({ confirmDelete = true }) { Icon(Icons.Filled.Delete, tr("Obriši sliku", "Delete photo"), tint = Color.White) }
             }
         }
     }
-    if (confirmDelete && owner != null) Confirm("Obrisati sliku?", "Slika se briše iz profila ${owner.name}.", onConfirm = {
+    if (confirmDelete && owner != null) Confirm(tr("Obrisati sliku?", "Delete photo?"), tr("Slika se briše iz profila ${owner.name}.", "The photo is removed from ${owner.name}'s profile."), onConfirm = {
         Store.saveAnimal(owner.copy(photos = owner.photos - file.name))
         file.delete()
         nav.back()

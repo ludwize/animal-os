@@ -1,5 +1,6 @@
 package com.ludwize.animalcare.update
 
+import com.ludwize.animalcare.data.tr
 import android.content.Context
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -43,7 +44,7 @@ object SelfUpdate {
             Card(onClick = onClick) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.SystemUpdate, null, tint = MaterialTheme.colorScheme.primary)
-                    Text("Nova verzija (build ${r.build}) — dodirni za instalaciju", Modifier.padding(start = 10.dp), fontSize = 14.sp)
+                    Text(tr("Nova verzija (build ${r.build}) — dodirni za instalaciju", "New version (build ${r.build}). Tap to install"), Modifier.padding(start = 10.dp), fontSize = 14.sp)
                 }
             }
         }
@@ -69,7 +70,7 @@ internal fun UpdateCard() {
         val r = available
         when {
             r != null -> {
-                Text("Dostupna nova verzija: build ${r.build}", fontWeight = FontWeight.SemiBold)
+                Text(tr("Dostupna nova verzija: build ${r.build}", "New version available: build ${r.build}"), fontWeight = FontWeight.SemiBold)
                 if (r.sizeBytes > 0) Text("%.1f MB".format(r.sizeBytes / 1_000_000.0), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(8.dp))
                 val p = progress
@@ -85,23 +86,23 @@ internal fun UpdateCard() {
                                 .onFailure { error = it.message; progress = null }
                         }
                     }
-                }) { Icon(Icons.Filled.SystemUpdate, null); Spacer(Modifier.width(8.dp)); Text(if (apk != null) "Instaliraj" else "Preuzmi i instaliraj") }
+                }) { Icon(Icons.Filled.SystemUpdate, null); Spacer(Modifier.width(8.dp)); Text(if (apk != null) tr("Instaliraj", "Install") else tr("Preuzmi i instaliraj", "Download and install")) }
             }
             else -> {
                 Text(
                     when {
-                        checking -> "Proveravam…"
-                        checkedOnce && latest == null -> "Provera nije uspela (nema interneta?)"
-                        else -> "Imaš najnoviju verziju (build ${BuildConfig.BUILD_NUMBER})"
+                        checking -> tr("Proveravam…", "Checking…")
+                        checkedOnce && latest == null -> tr("Provera nije uspela (nema interneta?)", "Check failed (no internet?)")
+                        else -> tr("Imaš najnoviju verziju (build ${BuildConfig.BUILD_NUMBER})", "You have the latest version (build ${BuildConfig.BUILD_NUMBER})")
                     },
                     fontSize = 14.sp,
                 )
-                SmallButton("Proveri sada", Icons.Filled.Refresh, Modifier.padding(top = 6.dp)) {
+                SmallButton(tr("Proveri sada", "Check now"), Icons.Filled.Refresh, Modifier.padding(top = 6.dp)) {
                     checking = true
                     scope.launch { latest = UpdateState.check(force = true); checking = false; checkedOnce = true }
                 }
             }
         }
-        error?.let { Text("Greška: $it", color = K.Red, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp)) }
+        error?.let { Text(tr("Greška", "Error") + ": $it", color = K.Red, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp)) }
     }
 }

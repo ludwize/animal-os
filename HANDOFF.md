@@ -44,3 +44,8 @@ Namespace / Kotlin paket ostaje `com.ludwize.animalcare`.
 - Demo podaci samo na emulatoru (Demo.isEmulator).
 - Play upload ključ: signing/upload.jks.enc + secret KP_UPLOAD_PASS (workflow make-upload-key, jednom). Bez njega play AAB se potpisuje sideload ključem uz upozorenje.
 - CI radi i za PR-ove naslonjene na drugi PR.
+
+## Engleski i valuta (PR "English", Dec 23 2026)
+- Tekst je u kodu kao tr("srpski", "English") (data/Lang.kt). Jezik: Podešavanja > Jezik (Kao sistem / Srpski / English); "Kao sistem" daje srpski za sr/hr/bs telefone, inače engleski. Android 13+ nudi i jezik po aplikaciji (locales_config).
+- Valuta za troškove: Podešavanja > Valuta (Automatski = din za srpski, inače valuta regiona telefona; ili din, €, $, £, CHF, KM). Iznos se ne preračunava, menja se samo oznaka.
+- Novi tekst uvek pisati kroz tr(...). Demo/smoke rade na srpskom; smoke na kraju prebaci na English i slika glavne ekrane.

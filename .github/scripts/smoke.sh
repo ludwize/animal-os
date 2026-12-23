@@ -161,6 +161,28 @@ back
 tap_text "Podešavanja"
 tap_text "Tamna"
 
+# --- English: switch the app language, check the main screens
+tap_text "English"
+sleep 4
+shot 70-settings-en
+tap_text "Animals"
+sleep 2
+shot 71-animals-en
+tap_text "Lola"
+sleep 2
+shot 72-lola-en
+scroll; shot 73-lola-en-scroll
+back
+tap_text "Reminders"
+sleep 2
+shot 74-reminders-en
+tap_text "Cases"
+sleep 2
+shot 75-cases-en
+tap_text "Settings"
+sleep 2
+scroll; shot 76-settings-en-scroll
+
 # --- notifications: the demo has an overdue reminder; run the WorkManager safety net once
 adb shell cmd jobscheduler run -f $PKG 0 >/dev/null 2>&1 || true
 for j in 1 2 3 4 5 6; do adb shell cmd jobscheduler run -f $PKG $j >/dev/null 2>&1 || true; done
