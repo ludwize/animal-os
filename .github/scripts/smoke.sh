@@ -182,7 +182,10 @@ shot 75-cases-en
 tap_text "Settings"
 sleep 2
 scroll; shot 76-settings-en-scroll
-# owner mode hides the Cases tab
+# owner mode hides the Cases tab (reopen Settings so the Mode chips are on screen)
+tap_text "Animals"
+tap_text "Settings"
+sleep 2
 tap_text "Owner (my pets)"
 sleep 2
 shot 77-owner-mode
