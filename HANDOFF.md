@@ -62,4 +62,4 @@ Namespace / Kotlin paket ostaje `com.ludwize.animalcare`.
 ## PDF za veterinara (PR "Vet PDF", Dec 23 2026)
 - ui/RecordPdf.kt: A4 PDF (PdfDocument na telefonu) sa slikom, osnovnim podacima, težinom, aktivnim terapijama, sledećim terminima i kartonom; podnožje "podatke je uneo vlasnik, nije medicinski dokument". Fajl u cache/share, deli se preko FileProvider-a i sistemskog menija. Bez servera.
 - Dugme Podeli na profilu sada nudi "PDF dokument" ili "Tekst" (stari tekst ostaje).
-- Smoke pravi PDF za Lolu i čuva ga u artefaktu smoke-* (Sharo-Lola.pdf).
+- Smoke pravi PDF za Lolu; aplikacija u logcat upiše "pdf ok: ime, veličina" i to se vidi u logu smoke posla.

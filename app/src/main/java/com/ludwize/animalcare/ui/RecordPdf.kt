@@ -126,6 +126,7 @@ object RecordPdf {
         w.finish()
         out.outputStream().use { doc.writeTo(it) }
         doc.close()
+        Log.i(TAG, "pdf ok: ${out.name}, ${out.length()} bytes")
         return out
     }
 
