@@ -1,6 +1,10 @@
 shot 01-animals
 tapped Lola
 shot 10-lola
+tapped Podeli karton
+shot 18-share-dialog
+tapped PDF dokument
+shot 19-pdf-share
 NOT FOUND: Besnilo
 NOT FOUND: Besnilo
 tapped Besnilo
