@@ -1,0 +1,4 @@
+12-23 13:58:34.498  3171  3259 I AnimalOS: pdf ok: Sharo-Lola.pdf, 72563 bytes
+12-23 13:58:34.512   517   909 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10091; state: DISABLED
+12-23 13:58:34.512   517   909 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10091; state: DISABLED
+12-23 13:58:34.513   517   909 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10091; state: DISABLED
