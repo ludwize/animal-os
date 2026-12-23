@@ -67,3 +67,7 @@ tapped Cases
 shot 75-cases-en
 tapped Settings
 shot 76-settings-en-scroll
+shot 80-intro
+shot 81-intro-scroll
+tapped Get started
+shot 82-after-intro
