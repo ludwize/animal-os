@@ -227,19 +227,22 @@ object Dates {
     }
 
     private val months = listOf("jan", "feb", "mar", "apr", "maj", "jun", "jul", "avg", "sep", "okt", "nov", "dec")
-    fun fmtDay(epochDay: Long): String = LocalDate.ofEpochDay(epochDay).let { "${it.dayOfMonth}. ${months[it.monthValue - 1]} ${it.year}." }
+    private val monthsEn = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+    fun fmtDay(epochDay: Long): String = LocalDate.ofEpochDay(epochDay).let {
+        if (L.isSr) "${it.dayOfMonth}. ${months[it.monthValue - 1]} ${it.year}." else "${it.dayOfMonth} ${monthsEn[it.monthValue - 1]} ${it.year}"
+    }
     fun fmtTime(minutes: Int) = "%02d:%02d".format(minutes / 60, minutes % 60)
-    fun fmtDateTime(millis: Long) = "${fmtDay(dayOf(millis))} u ${fmtTime(minutesOf(millis))}"
+    fun fmtDateTime(millis: Long) = "${fmtDay(dayOf(millis))} ${tr("u", "at")} ${fmtTime(minutesOf(millis))}"
 
     /** "3 god. 2 mes." style age */
     fun age(birthDay: Long?): String {
         if (birthDay == null) return ""
         val p = java.time.Period.between(LocalDate.ofEpochDay(birthDay), LocalDate.now())
         return when {
-            p.years > 0 && p.months > 0 -> "${p.years} god. ${p.months} mes."
-            p.years > 0 -> "${p.years} god."
-            p.months > 0 -> "${p.months} mes."
-            else -> "${p.days} dana"
+            p.years > 0 && p.months > 0 -> tr("${p.years} god. ${p.months} mes.", "${p.years} y ${p.months} mo")
+            p.years > 0 -> tr("${p.years} god.", "${p.years} y")
+            p.months > 0 -> tr("${p.months} mes.", "${p.months} mo")
+            else -> tr("${p.days} dana", "${p.days} days")
         }
     }
 
@@ -247,10 +250,10 @@ object Dates {
         val d = dayOf(millis) - today()
         val time = fmtTime(minutesOf(millis))
         return when (d) {
-            0L -> "Danas u $time"
-            1L -> "Sutra u $time"
-            -1L -> "Juče u $time"
-            in 2..6 -> "Za $d dana, $time"
+            0L -> tr("Danas u $time", "Today at $time")
+            1L -> tr("Sutra u $time", "Tomorrow at $time")
+            -1L -> tr("Juče u $time", "Yesterday at $time")
+            in 2..6 -> tr("Za $d dana, $time", "In $d days, $time")
             else -> fmtDateTime(millis)
         }
     }

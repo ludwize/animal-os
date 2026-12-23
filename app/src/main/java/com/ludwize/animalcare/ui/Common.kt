@@ -1,5 +1,6 @@
 package com.ludwize.animalcare.ui
 
+import com.ludwize.animalcare.data.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -81,7 +82,7 @@ fun Screen(
             Modifier.fillMaxWidth().statusBarsPadding().padding(start = if (onBack != null) 4.dp else 20.dp, end = 8.dp, top = 8.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Nazad") }
+            if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Nazad", "Back")) }
             Text(title, style = if (onBack == null) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium.copy(fontSize = 20.sp), modifier = Modifier.weight(1f), maxLines = 1)
             actions()
         }
@@ -162,14 +163,14 @@ fun Label(text: String) {
 @Composable
 fun DateField(label: String, day: Long?, onChange: (Long?) -> Unit, clearable: Boolean = true) {
     var open by remember { mutableStateOf(false) }
-    PickerRow(label, day?.let { Dates.fmtDay(it) } ?: "Nije izabrano", Icons.Filled.CalendarMonth, { open = true },
+    PickerRow(label, day?.let { Dates.fmtDay(it) } ?: tr("Nije izabrano", "Not set"), Icons.Filled.CalendarMonth, { open = true },
         if (clearable && day != null) ({ onChange(null) }) else null)
     if (open) {
         val st = rememberDatePickerState(initialSelectedDateMillis = (day ?: Dates.today()) * 86_400_000L)
         DatePickerDialog(
             onDismissRequest = { open = false },
-            confirmButton = { TextButton({ st.selectedDateMillis?.let { onChange(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate().toEpochDay()) }; open = false }) { Text("U redu") } },
-            dismissButton = { TextButton({ open = false }) { Text("Otkaži") } },
+            confirmButton = { TextButton({ st.selectedDateMillis?.let { onChange(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate().toEpochDay()) }; open = false }) { Text(tr("U redu", "OK")) } },
+            dismissButton = { TextButton({ open = false }) { Text(tr("Otkaži", "Cancel")) } },
         ) { DatePicker(st) }
     }
 }
@@ -183,8 +184,8 @@ fun TimeField(label: String, minutes: Int, onChange: (Int) -> Unit, onRemove: ((
         val st = rememberTimePickerState(minutes / 60, minutes % 60, is24Hour = true)
         AlertDialog(
             onDismissRequest = { open = false },
-            confirmButton = { TextButton({ onChange(st.hour * 60 + st.minute); open = false }) { Text("U redu") } },
-            dismissButton = { TextButton({ open = false }) { Text("Otkaži") } },
+            confirmButton = { TextButton({ onChange(st.hour * 60 + st.minute); open = false }) { Text(tr("U redu", "OK")) } },
+            dismissButton = { TextButton({ open = false }) { Text(tr("Otkaži", "Cancel")) } },
             text = { TimePicker(st) },
         )
     }
@@ -202,16 +203,16 @@ private fun PickerRow(label: String, value: String, icon: androidx.compose.ui.gr
             Text(label, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(value, fontSize = 16.sp)
         }
-        if (onClear != null) IconButton(onClick = onClear, modifier = Modifier.size(32.dp)) { Icon(Icons.Filled.Close, "Obriši", Modifier.size(18.dp)) }
+        if (onClear != null) IconButton(onClick = onClear, modifier = Modifier.size(32.dp)) { Icon(Icons.Filled.Close, tr("Obriši", "Delete"), Modifier.size(18.dp)) }
     }
 }
 
 @Composable
-fun Confirm(title: String, text: String, confirm: String = "Obriši", onConfirm: () -> Unit, onDismiss: () -> Unit) {
+fun Confirm(title: String, text: String, confirm: String = tr("Obriši", "Delete"), onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss, title = { Text(title) }, text = { Text(text) },
         confirmButton = { TextButton({ onConfirm(); onDismiss() }) { Text(confirm, color = MaterialTheme.colorScheme.error) } },
-        dismissButton = { TextButton(onDismiss) { Text("Otkaži") } },
+        dismissButton = { TextButton(onDismiss) { Text(tr("Otkaži", "Cancel")) } },
     )
 }
 

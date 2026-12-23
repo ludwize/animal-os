@@ -1,5 +1,6 @@
 package com.ludwize.animalcare.remind
 
+import com.ludwize.animalcare.data.tr
 import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -35,8 +36,8 @@ object Scheduler {
     const val EXTRA_ID = "reminderId"
 
     fun createChannel(ctx: Context) {
-        val ch = NotificationChannel(CHANNEL, "Podsetnici", NotificationManager.IMPORTANCE_HIGH).apply {
-            description = "Terapije, vakcine, kontrole"
+        val ch = NotificationChannel(CHANNEL, tr("Podsetnici", "Reminders"), NotificationManager.IMPORTANCE_HIGH).apply {
+            description = tr("Terapije, vakcine, kontrole", "Treatments, vaccines, checkups")
         }
         ctx.getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
         WorkManager.getInstance(ctx).enqueueUniquePeriodicWork(
@@ -105,13 +106,13 @@ object Scheduler {
         val n = NotificationCompat.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(r.title)
-            .setContentText(r.notes.ifBlank { "Vreme je" })
+            .setContentText(r.notes.ifBlank { tr("Vreme je", "It's time") })
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setContentIntent(open)
             .setAutoCancel(true)
-            .addAction(0, "Urađeno", action(ACTION_DONE))
-            .addAction(0, "Za 30 min", action(ACTION_SNOOZE))
+            .addAction(0, tr("Urađeno", "Done"), action(ACTION_DONE))
+            .addAction(0, tr("Za 30 min", "In 30 min"), action(ACTION_SNOOZE))
             .build()
         NotificationManagerCompat.from(ctx).notify(code, n)
     }

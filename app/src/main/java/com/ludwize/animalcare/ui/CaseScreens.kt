@@ -1,5 +1,7 @@
 package com.ludwize.animalcare.ui
 
+import com.ludwize.animalcare.data.tr
+import com.ludwize.animalcare.data.plural
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -33,15 +35,15 @@ fun CasesScreen(pad: PaddingValues) {
     val db by Store.db.collectAsState()
     var filter by remember { mutableStateOf(0) }
     Box(Modifier.fillMaxSize()) {
-        Screen("Slučajevi", pad) {
+        Screen(tr("Slučajevi", "Cases"), pad) {
             if (db.cases.isEmpty()) {
-                Empty("Nema slučajeva", "Slučaj je jedna epizoda zbrinjavanja: prijem → događaji → ishod. Npr. povreda, bolest, pronađena životinja.")
+                Empty(tr("Nema slučajeva", "No cases"), tr("Slučaj je jedna epizoda zbrinjavanja: prijem → događaji → ishod. Npr. povreda, bolest, pronađena životinja.", "A case is one episode of care: intake → events → outcome. For example an injury, an illness, a found animal."))
             } else {
                 val openCount = db.cases.count { !it.outcome.closed }
-                ChoiceChips(listOf(0, 1, 2), filter, { listOf("U toku ($openCount)", "Zatvoreni (${db.cases.size - openCount})", "Svi")[it] }) { filter = it }
+                ChoiceChips(listOf(0, 1, 2), filter, { listOf(tr("U toku", "Ongoing") + " ($openCount)", tr("Zatvoreni", "Closed") + " (${db.cases.size - openCount})", tr("Svi", "All"))[it] }) { filter = it }
                 val list = db.cases.filter { when (filter) { 0 -> !it.outcome.closed; 1 -> it.outcome.closed; else -> true } }
                     .sortedWith(compareBy<CaseFile> { it.outcome.closed }.thenByDescending { it.openedDay })
-                if (list.isEmpty()) Empty(if (filter == 0) "Nema otvorenih slučajeva" else "Nema zatvorenih slučajeva")
+                if (list.isEmpty()) Empty(if (filter == 0) tr("Nema otvorenih slučajeva", "No open cases") else tr("Nema zatvorenih slučajeva", "No closed cases"))
                 list.forEach { CaseRow(it, db) }
                 if (filter == 1 || filter == 2) Stats(db)
             }
@@ -51,7 +53,7 @@ fun CasesScreen(pad: PaddingValues) {
                 val a = db.animals.filter { it.status != AnimalStatus.ARCHIVED }.minByOrNull { it.name.lowercase() } ?: db.animals.firstOrNull()
                 if (a == null) nav.go(Route.AnimalEdit(null)) else nav.go(Route.CaseEdit(a.id, null))
             },
-            icon = { Icon(Icons.Filled.Add, null) }, text = { Text("Novi slučaj") },
+            icon = { Icon(Icons.Filled.Add, null) }, text = { Text(tr("Novi slučaj", "New case")) },
             modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = pad.calculateBottomPadding() + 16.dp),
         )
     }
@@ -62,7 +64,7 @@ fun CasesScreen(pad: PaddingValues) {
 private fun Stats(db: Db) {
     val closed = db.cases.filter { it.outcome.closed }
     if (closed.size < 2) return
-    SectionTitle("Ishodi")
+    SectionTitle(tr("Ishodi", "Outcomes"))
     Card {
         closed.groupBy { it.outcome }.entries.sortedByDescending { it.value.size }.forEach { (o, l) ->
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 3.dp)) {
@@ -72,7 +74,7 @@ private fun Stats(db: Db) {
             }
         }
         val durations = closed.mapNotNull { c -> c.closedDay?.let { it - c.openedDay } }
-        if (durations.isNotEmpty()) Text("Prosečno trajanje: ${durations.average().toInt()} dana", fontSize = 13.sp,
+        if (durations.isNotEmpty()) Text(tr("Prosečno trajanje: ${durations.average().toInt()} dana", "Average length: ${durations.average().toInt()} days"), fontSize = 13.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
     }
 }
@@ -88,7 +90,7 @@ fun CaseRow(c: CaseFile, db: Db, showAnimal: Boolean = true) {
                 Text(c.title, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 val days = (c.closedDay ?: Dates.today()) - c.openedDay
                 Text(
-                    listOfNotNull(if (showAnimal) animal?.name else null, Dates.fmtDay(c.openedDay), "$days ${plural(days.toInt(), "dan", "dana", "dana")}").joinToString(" · "),
+                    listOfNotNull(if (showAnimal) animal?.name else null, Dates.fmtDay(c.openedDay), "$days ${plural(days.toInt(), "dan", "dana", "dana", "day", "days")}").joinToString(" · "),
                     fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
                 )
             }
@@ -109,8 +111,8 @@ fun CaseDetailScreen(id: String, pad: PaddingValues) {
     var deleteEvent by remember { mutableStateOf<CaseEvent?>(null) }
 
     Screen(c.title, pad, onBack = { nav.back() }, actions = {
-        IconButton({ nav.go(Route.CaseEdit(c.animalId, c.id)) }) { Icon(Icons.Filled.Edit, "Izmeni") }
-        IconButton({ confirmDelete = true }) { Icon(Icons.Filled.Delete, "Obriši") }
+        IconButton({ nav.go(Route.CaseEdit(c.animalId, c.id)) }) { Icon(Icons.Filled.Edit, tr("Izmeni", "Edit")) }
+        IconButton({ confirmDelete = true }) { Icon(Icons.Filled.Delete, tr("Obriši", "Delete")) }
     }) {
         if (animal != null) Card(onClick = { nav.go(Route.AnimalDetail(animal.id)) }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -124,23 +126,23 @@ fun CaseDetailScreen(id: String, pad: PaddingValues) {
         }
         Card {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Ishod", Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
+                Text(tr("Ishod", "Outcome"), Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
                 ColorPill(c.outcome.label, outcomeColor(c.outcome))
             }
-            InfoRow("Prijem", Dates.fmtDay(c.openedDay))
-            InfoRow("Mesto", c.place)
-            InfoRow("Razlog", c.reason)
-            InfoRow("Zatvoren", c.closedDay?.let { "${Dates.fmtDay(it)} (${it - c.openedDay} dana)" } ?: "")
-            InfoRow("Napomena o ishodu", c.outcomeNotes)
+            InfoRow(tr("Prijem", "Intake"), Dates.fmtDay(c.openedDay))
+            InfoRow(tr("Mesto", "Place"), c.place)
+            InfoRow(tr("Razlog", "Reason"), c.reason)
+            InfoRow(tr("Zatvoren", "Closed"), c.closedDay?.let { "${Dates.fmtDay(it)} (${it - c.openedDay} ${tr("dana", "days")})" } ?: "")
+            InfoRow(tr("Napomena o ishodu", "Outcome notes"), c.outcomeNotes)
         }
         if (!c.outcome.closed) Button(onClick = { nav.go(Route.CaseEdit(c.animalId, c.id)) }, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
-            Icon(Icons.Filled.TaskAlt, null); Spacer(Modifier.width(8.dp)); Text("Upiši ishod / zatvori slučaj")
+            Icon(Icons.Filled.TaskAlt, null); Spacer(Modifier.width(8.dp)); Text(tr("Upiši ishod / zatvori slučaj", "Record outcome / close case"))
         }
 
-        SectionTitle("Tok (${c.events.size})")
-        Field("Novi događaj (npr. dobio antibiotik, jede sam…)", note, { note = it }, singleLine = false)
+        SectionTitle(tr("Tok", "Log") + " (${c.events.size})")
+        Field(tr("Novi događaj (npr. dobio antibiotik, jede sam…)", "New event (e.g. got antibiotics, eats on its own…)"), note, { note = it }, singleLine = false)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            SmallButton("Dodaj u tok", Icons.Filled.Add) {
+            SmallButton(tr("Dodaj u tok", "Add to log"), Icons.Filled.Add) {
                 if (note.isNotBlank()) {
                     Store.saveCase(c.copy(events = c.events + CaseEvent(at = System.currentTimeMillis(), text = note.trim())))
                     note = ""
@@ -148,7 +150,7 @@ fun CaseDetailScreen(id: String, pad: PaddingValues) {
             }
         }
         val events = c.events.sortedByDescending { it.at }
-        if (events.isEmpty()) Hint("Još nema upisa.")
+        if (events.isEmpty()) Hint(tr("Još nema upisa.", "No entries yet."))
         events.forEach { ev ->
             Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.Top) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(top = 6.dp, end = 12.dp)) { Dot(MaterialTheme.colorScheme.primary, 10) }
@@ -156,14 +158,14 @@ fun CaseDetailScreen(id: String, pad: PaddingValues) {
                     Text(Dates.fmtDateTime(ev.at), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(ev.text, fontSize = 15.sp)
                 }
-                IconButton({ deleteEvent = ev }, Modifier.size(32.dp)) { Icon(Icons.Filled.Close, "Obriši upis", Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+                IconButton({ deleteEvent = ev }, Modifier.size(32.dp)) { Icon(Icons.Filled.Close, tr("Obriši upis", "Delete entry"), Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
         }
     }
     deleteEvent?.let { ev ->
-        Confirm("Obrisati upis?", ev.text, onConfirm = { Store.saveCase(c.copy(events = c.events.filterNot { it.id == ev.id })) }, onDismiss = { deleteEvent = null })
+        Confirm(tr("Obrisati upis?", "Delete entry?"), ev.text, onConfirm = { Store.saveCase(c.copy(events = c.events.filterNot { it.id == ev.id })) }, onDismiss = { deleteEvent = null })
     }
-    if (confirmDelete) Confirm("Obrisati slučaj?", "${c.title} i ceo njegov tok.", onConfirm = { Store.deleteCase(c.id); nav.back() }, onDismiss = { confirmDelete = false })
+    if (confirmDelete) Confirm(tr("Obrisati slučaj?", "Delete case?"), tr("${c.title} i ceo njegov tok.", "${c.title} and its whole log."), onConfirm = { Store.deleteCase(c.id); nav.back() }, onDismiss = { confirmDelete = false })
 }
 
 @Composable
@@ -186,27 +188,27 @@ fun CaseEditScreen(animalId: String, id: String?, pad: PaddingValues) {
         if (existing == null) nav.replace(Route.CaseDetail(clean.id)) else nav.back()
     }
 
-    Screen(if (existing == null) "Novi slučaj" else "Izmena slučaja", pad,
+    Screen(if (existing == null) tr("Novi slučaj", "New case") else tr("Izmena slučaja", "Edit case"), pad,
         onBack = { if (dirty) confirmLeave = true else nav.back() },
-        actions = { TextButton(onClick = ::save, enabled = c.title.isNotBlank()) { Text("Sačuvaj", fontWeight = FontWeight.Bold) } }) {
-        Label("Životinja")
+        actions = { TextButton(onClick = ::save, enabled = c.title.isNotBlank()) { Text(tr("Sačuvaj", "Save"), fontWeight = FontWeight.Bold) } }) {
+        Label(tr("Životinja", "Animal"))
         val animals = db.animals.filter { it.status != AnimalStatus.ARCHIVED || it.id == c.animalId }.sortedBy { it.name.lowercase() }
         ChoiceChips(animals.map { it.id }, c.animalId, { aid -> animals.firstOrNull { it.id == aid }?.let { "${it.species.emoji} ${it.name}" } ?: "?" }) { c = c.copy(animalId = it) }
-        TextButton({ nav.go(Route.AnimalEdit(null)) }) { Icon(Icons.Filled.Add, null); Spacer(Modifier.width(4.dp)); Text("Nova životinja") }
-        Field("Naslov * (npr. Povreda šape, Prijem — ptić)", c.title, { c = c.copy(title = it) })
-        DateField("Datum prijema / početka", c.openedDay, { if (it != null) c = c.copy(openedDay = it) }, clearable = false)
-        Field("Mesto", c.place, { c = c.copy(place = it) })
-        Field("Razlog / stanje na prijemu", c.reason, { c = c.copy(reason = it) }, singleLine = false, minLines = 2)
-        Label("Ishod")
+        TextButton({ nav.go(Route.AnimalEdit(null)) }) { Icon(Icons.Filled.Add, null); Spacer(Modifier.width(4.dp)); Text(tr("Nova životinja", "New animal")) }
+        Field(tr("Naslov * (npr. Povreda šape, Prijem — ptić)", "Title * (e.g. Paw injury, Intake — fledgling)"), c.title, { c = c.copy(title = it) })
+        DateField(tr("Datum prijema / početka", "Intake / start date"), c.openedDay, { if (it != null) c = c.copy(openedDay = it) }, clearable = false)
+        Field(tr("Mesto", "Place"), c.place, { c = c.copy(place = it) })
+        Field(tr("Razlog / stanje na prijemu", "Reason / condition at intake"), c.reason, { c = c.copy(reason = it) }, singleLine = false, minLines = 2)
+        Label(tr("Ishod", "Outcome"))
         ChoiceChips(Outcome.entries, c.outcome, { it.label }) { o -> c = c.copy(outcome = o, closedDay = if (o.closed) (c.closedDay ?: Dates.today()) else null) }
         if (c.outcome.closed) {
-            DateField("Datum zatvaranja", c.closedDay ?: Dates.today(), { if (it != null) c = c.copy(closedDay = it) }, clearable = false)
-            Field("Napomena o ishodu", c.outcomeNotes, { c = c.copy(outcomeNotes = it) }, singleLine = false, minLines = 2)
+            DateField(tr("Datum zatvaranja", "Closing date"), c.closedDay ?: Dates.today(), { if (it != null) c = c.copy(closedDay = it) }, clearable = false)
+            Field(tr("Napomena o ishodu", "Outcome notes"), c.outcomeNotes, { c = c.copy(outcomeNotes = it) }, singleLine = false, minLines = 2)
             if (leavesCare) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
-                Text("Prebaci ${animal?.name} u arhivu", Modifier.weight(1f))
+                Text(tr("Prebaci ${animal?.name} u arhivu", "Move ${animal?.name} to the archive"), Modifier.weight(1f))
                 Switch(archiveAnimal, { archiveAnimal = it })
             }
         }
     }
-    if (confirmLeave) Confirm("Odbaciti izmene?", "Promene neće biti sačuvane.", confirm = "Odbaci", onConfirm = { nav.back() }, onDismiss = { confirmLeave = false })
+    if (confirmLeave) Confirm(tr("Odbaciti izmene?", "Discard changes?"), tr("Promene neće biti sačuvane.", "Your changes won't be saved."), confirm = tr("Odbaci", "Discard"), onConfirm = { nav.back() }, onDismiss = { confirmLeave = false })
 }

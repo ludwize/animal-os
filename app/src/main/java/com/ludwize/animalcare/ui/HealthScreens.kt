@@ -1,5 +1,7 @@
 package com.ludwize.animalcare.ui
 
+import com.ludwize.animalcare.data.tr
+import com.ludwize.animalcare.data.Money
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -67,39 +69,39 @@ fun HealthEditScreen(animalId: String, id: String?, pad: PaddingValues) {
 
     fun save() {
         val w = weight.toDoubleOrNullLoose()
-        val title = e.title.trim().ifBlank { if (e.type == HealthType.WEIGHT && w != null) "Merenje" else e.type.label }
+        val title = e.title.trim().ifBlank { if (e.type == HealthType.WEIGHT && w != null) tr("Merenje", "Weighing") else e.type.label }
         val removed = (existing?.attachments ?: emptyList()) - e.attachments.toSet()
         removed.forEach { MediaFiles.attachment(it).delete() }
         Store.saveHealth(e.copy(title = title, weightKg = w, cost = cost.toDoubleOrNullLoose(), vet = e.vet.trim()))
         nav.back()
     }
 
-    Screen(if (existing == null) "Novi unos" + (animal?.let { " — ${it.name}" } ?: "") else "Izmena unosa", pad,
+    Screen(if (existing == null) tr("Novi unos", "New entry") + (animal?.let { " — ${it.name}" } ?: "") else tr("Izmena unosa", "Edit entry"), pad,
         onBack = { if (dirty) confirmLeave = true else nav.back() },
         actions = {
-            if (existing != null) IconButton({ confirmDelete = true }) { Icon(Icons.Filled.Delete, "Obriši") }
-            TextButton(onClick = ::save) { Text("Sačuvaj", fontWeight = FontWeight.Bold) }
+            if (existing != null) IconButton({ confirmDelete = true }) { Icon(Icons.Filled.Delete, tr("Obriši", "Delete")) }
+            TextButton(onClick = ::save) { Text(tr("Sačuvaj", "Save"), fontWeight = FontWeight.Bold) }
         }) {
-        Label("Vrsta unosa")
+        Label(tr("Vrsta unosa", "Entry type"))
         ChoiceChips(HealthType.entries, e.type, { it.label }) { e = e.copy(type = it) }
         Field(titleHint(e.type), e.title, { e = e.copy(title = it) })
-        DateField("Datum", e.day, { if (it != null) e = e.copy(day = it) }, clearable = false)
-        if (e.type != HealthType.WEIGHT) Field("Veterinar / ambulanta", e.vet, { e = e.copy(vet = it) })
+        DateField(tr("Datum", "Date"), e.day, { if (it != null) e = e.copy(day = it) }, clearable = false)
+        if (e.type != HealthType.WEIGHT) Field(tr("Veterinar / ambulanta", "Vet / clinic"), e.vet, { e = e.copy(vet = it) })
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Field("Težina (kg)", weight, { weight = it }, Modifier.weight(1f), number = true)
-            if (e.type != HealthType.WEIGHT) Field("Cena (din)", cost, { cost = it }, Modifier.weight(1f), number = true)
+            Field(tr("Težina (kg)", "Weight (kg)"), weight, { weight = it }, Modifier.weight(1f), number = true)
+            if (e.type != HealthType.WEIGHT) Field(tr("Cena", "Cost") + " (${Money.symbol})", cost, { cost = it }, Modifier.weight(1f), number = true)
         }
-        Field("Beleška / nalaz / dijagnoza", e.notes, { e = e.copy(notes = it) }, singleLine = false, minLines = 3)
+        Field(tr("Beleška / nalaz / dijagnoza", "Notes / findings / diagnosis"), e.notes, { e = e.copy(notes = it) }, singleLine = false, minLines = 3)
         if (e.type in listOf(HealthType.VACCINE, HealthType.CHECKUP, HealthType.DEWORM, HealthType.LAB, HealthType.SURGERY)) {
-            DateField("Sledeći termin (pravi podsetnik)", e.nextDueDay, { e = e.copy(nextDueDay = it) })
+            DateField(tr("Sledeći termin (pravi podsetnik)", "Next due date (creates a reminder)"), e.nextDueDay, { e = e.copy(nextDueDay = it) })
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                listOf("+1 mes." to 1L, "+3 mes." to 3L, "+6 mes." to 6L, "+1 god." to 12L).forEach { (label, months) ->
+                listOf(tr("+1 mes.", "+1 mo") to 1L, tr("+3 mes.", "+3 mo") to 3L, tr("+6 mes.", "+6 mo") to 6L, tr("+1 god.", "+1 yr") to 12L).forEach { (label, months) ->
                     SmallButton(label) { e = e.copy(nextDueDay = java.time.LocalDate.ofEpochDay(e.day).plusMonths(months).toEpochDay()) }
                 }
             }
         }
 
-        SectionTitle("Prilozi (nalazi, PDF, slike)")
+        SectionTitle(tr("Prilozi (nalazi, PDF, slike)", "Attachments (results, PDF, images)"))
         e.attachments.forEach { name ->
             val f = MediaFiles.attachment(name)
             Row(
@@ -111,33 +113,33 @@ fun HealthEditScreen(animalId: String, id: String?, pad: PaddingValues) {
                 if (MediaFiles.isImage(name)) AsyncImage(f, null, Modifier.size(52.dp).clip(RoundedCornerShape(10.dp)), contentScale = ContentScale.Crop)
                 else Icon(Icons.Filled.PictureAsPdf, null, Modifier.size(52.dp), tint = MaterialTheme.colorScheme.primary)
                 Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                    Text(if (MediaFiles.isImage(name)) "Slika" else name.substringAfterLast('.').uppercase() + " dokument", fontSize = 14.sp)
+                    Text(if (MediaFiles.isImage(name)) tr("Slika", "Image") else name.substringAfterLast('.').uppercase() + tr(" dokument", " document"), fontSize = 14.sp)
                     Text(sizeLabel(f), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                IconButton({ e = e.copy(attachments = e.attachments - name) }) { Icon(Icons.Filled.Close, "Ukloni prilog") }
+                IconButton({ e = e.copy(attachments = e.attachments - name) }) { Icon(Icons.Filled.Close, tr("Ukloni prilog", "Remove attachment")) }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-            SmallButton("Dokument / PDF", Icons.Filled.UploadFile, onClick = pick.document)
-            SmallButton("Galerija", Icons.Filled.AddPhotoAlternate, onClick = pick.gallery)
-            SmallButton("Kamera", Icons.Filled.PhotoCamera, onClick = pick.camera)
+            SmallButton(tr("Dokument / PDF", "Document / PDF"), Icons.Filled.UploadFile, onClick = pick.document)
+            SmallButton(tr("Galerija", "Gallery"), Icons.Filled.AddPhotoAlternate, onClick = pick.gallery)
+            SmallButton(tr("Kamera", "Camera"), Icons.Filled.PhotoCamera, onClick = pick.camera)
         }
-        if (importing) Hint("Uvozim…")
+        if (importing) Hint(tr("Uvozim…", "Importing…"))
     }
-    if (confirmDelete && existing != null) Confirm("Obrisati unos?", "${existing.type.label}: ${existing.title}",
+    if (confirmDelete && existing != null) Confirm(tr("Obrisati unos?", "Delete entry?"), "${existing.type.label}: ${existing.title}",
         onConfirm = { Store.deleteHealth(existing.id); added.forEach { MediaFiles.attachment(it).delete() }; nav.back() }, onDismiss = { confirmDelete = false })
-    if (confirmLeave) Confirm("Odbaciti izmene?", "Promene neće biti sačuvane.", confirm = "Odbaci", onConfirm = ::discard, onDismiss = { confirmLeave = false })
+    if (confirmLeave) Confirm(tr("Odbaciti izmene?", "Discard changes?"), tr("Promene neće biti sačuvane.", "Your changes won't be saved."), confirm = tr("Odbaci", "Discard"), onConfirm = ::discard, onDismiss = { confirmLeave = false })
 }
 
 private fun titleHint(t: HealthType) = when (t) {
-    HealthType.VACCINE -> "Vakcina (npr. Besnilo, DHPPi)"
-    HealthType.CHECKUP -> "Razlog pregleda"
-    HealthType.DEWORM -> "Preparat (npr. Bravecto, Milbemax)"
-    HealthType.LAB -> "Analiza (npr. KKS, biohemija)"
-    HealthType.SURGERY -> "Intervencija"
-    HealthType.WEIGHT -> "Naslov (nije obavezno)"
-    HealthType.SYMPTOM -> "Simptom"
-    HealthType.NOTE -> "Naslov"
+    HealthType.VACCINE -> tr("Vakcina (npr. Besnilo, DHPPi)", "Vaccine (e.g. Rabies, DHPPi)")
+    HealthType.CHECKUP -> tr("Razlog pregleda", "Reason for the visit")
+    HealthType.DEWORM -> tr("Preparat (npr. Bravecto, Milbemax)", "Product (e.g. Bravecto, Milbemax)")
+    HealthType.LAB -> tr("Analiza (npr. KKS, biohemija)", "Test (e.g. CBC, biochemistry)")
+    HealthType.SURGERY -> tr("Intervencija", "Procedure")
+    HealthType.WEIGHT -> tr("Naslov (nije obavezno)", "Title (optional)")
+    HealthType.SYMPTOM -> tr("Simptom", "Symptom")
+    HealthType.NOTE -> tr("Naslov", "Title")
 }
 
 private fun sizeLabel(f: File): String {
@@ -160,42 +162,42 @@ fun TreatmentEditScreen(animalId: String, id: String?, pad: PaddingValues) {
         nav.back()
     }
 
-    Screen(if (existing == null) "Nova terapija" else "Izmena terapije", pad,
+    Screen(if (existing == null) tr("Nova terapija", "New treatment") else tr("Izmena terapije", "Edit treatment"), pad,
         onBack = { if (dirty) confirmLeave = true else nav.back() },
         actions = {
-            if (existing != null) IconButton({ confirmDelete = true }) { Icon(Icons.Filled.Delete, "Obriši") }
-            TextButton(onClick = ::save, enabled = t.name.isNotBlank()) { Text("Sačuvaj", fontWeight = FontWeight.Bold) }
+            if (existing != null) IconButton({ confirmDelete = true }) { Icon(Icons.Filled.Delete, tr("Obriši", "Delete")) }
+            TextButton(onClick = ::save, enabled = t.name.isNotBlank()) { Text(tr("Sačuvaj", "Save"), fontWeight = FontWeight.Bold) }
         }) {
-        Field("Lek / suplement *", t.name, { t = t.copy(name = it) })
-        Field("Doza (npr. 1/2 tablete, 5 kapi)", t.dose, { t = t.copy(dose = it) })
-        Label("Ponavljanje")
+        Field(tr("Lek / suplement *", "Medicine / supplement *"), t.name, { t = t.copy(name = it) })
+        Field(tr("Doza (npr. 1/2 tablete, 5 kapi)", "Dose (e.g. 1/2 tablet, 5 drops)"), t.dose, { t = t.copy(dose = it) })
+        Label(tr("Ponavljanje", "Repeat"))
         ChoiceChips(listOf(Repeat.DAILY, Repeat.WEEKLY, Repeat.MONTHLY, Repeat.NONE), t.repeat, { it.label }) { t = t.copy(repeat = it) }
-        Label("Vreme davanja")
+        Label(tr("Vreme davanja", "Dose times"))
         t.times.forEachIndexed { i, m ->
-            TimeField("Doza ${i + 1}", m, { nm -> t = t.copy(times = t.times.toMutableList().also { it[i] = nm }) },
+            TimeField(tr("Doza", "Dose") + " ${i + 1}", m, { nm -> t = t.copy(times = t.times.toMutableList().also { it[i] = nm }) },
                 onRemove = if (t.times.size > 1) ({ t = t.copy(times = t.times.filterIndexed { j, _ -> j != i }) }) else null)
         }
-        SmallButton("Dodaj vreme", Icons.Filled.Add) {
+        SmallButton(tr("Dodaj vreme", "Add time"), Icons.Filled.Add) {
             val last = t.times.maxOrNull() ?: (8 * 60)
             t = t.copy(times = t.times + ((last + 12 * 60) % (24 * 60)))
         }
-        DateField("Početak", t.startDay, { if (it != null) t = t.copy(startDay = it) }, clearable = false)
-        DateField("Kraj (prazno = bez kraja)", t.endDay, { t = t.copy(endDay = it) })
+        DateField(tr("Početak", "Start"), t.startDay, { if (it != null) t = t.copy(startDay = it) }, clearable = false)
+        DateField(tr("Kraj (prazno = bez kraja)", "End (empty = no end)"), t.endDay, { t = t.copy(endDay = it) })
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-            listOf(5L, 7L, 10L, 14L, 30L).forEach { d -> SmallButton("$d dana") { t = t.copy(endDay = t.startDay + d - 1) } }
+            listOf(5L, 7L, 10L, 14L, 30L).forEach { d -> SmallButton("$d " + tr("dana", "days")) { t = t.copy(endDay = t.startDay + d - 1) } }
         }
-        Field("Napomena (uz hranu, pre jela…)", t.notes, { t = t.copy(notes = it) }, singleLine = false, minLines = 2)
+        Field(tr("Napomena (uz hranu, pre jela…)", "Notes (with food, before meals…)"), t.notes, { t = t.copy(notes = it) }, singleLine = false, minLines = 2)
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
             Column(Modifier.weight(1f)) {
-                Text("Aktivna")
-                Text("Isključi da pauziraš podsetnike", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tr("Aktivna", "Active"))
+                Text(tr("Isključi da pauziraš podsetnike", "Turn off to pause reminders"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(t.active, { t = t.copy(active = it) })
         }
         if (existing != null) {
             val history = Store.db.value.reminders.filter { it.sourceId == existing.id && it.done }.sortedByDescending { it.doneAt ?: it.at }
             if (history.isNotEmpty()) {
-                SectionTitle("Data doza (${history.size})")
+                SectionTitle(tr("Data doza", "Doses given") + " (${history.size})")
                 history.take(10).forEach {
                     Text("✓ ${Dates.fmtDateTime(it.doneAt ?: it.at)}", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(vertical = 2.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -203,7 +205,7 @@ fun TreatmentEditScreen(animalId: String, id: String?, pad: PaddingValues) {
             }
         }
     }
-    if (confirmDelete && existing != null) Confirm("Obrisati terapiju?", "${existing.name} i njeni budući podsetnici.",
+    if (confirmDelete && existing != null) Confirm(tr("Obrisati terapiju?", "Delete treatment?"), tr("${existing.name} i njeni budući podsetnici.", "${existing.name} and its upcoming reminders."),
         onConfirm = { Store.deleteTreatment(existing.id); nav.back() }, onDismiss = { confirmDelete = false })
-    if (confirmLeave) Confirm("Odbaciti izmene?", "Promene neće biti sačuvane.", confirm = "Odbaci", onConfirm = { nav.back() }, onDismiss = { confirmLeave = false })
+    if (confirmLeave) Confirm(tr("Odbaciti izmene?", "Discard changes?"), tr("Promene neće biti sačuvane.", "Your changes won't be saved."), confirm = tr("Odbaci", "Discard"), onConfirm = { nav.back() }, onDismiss = { confirmLeave = false })
 }
