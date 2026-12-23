@@ -1,5 +1,6 @@
 package com.ludwize.animalcare.ui
 
+import com.ludwize.animalcare.data.AppMode
 import android.Manifest
 import android.content.Intent
 import android.os.Build
@@ -70,7 +71,7 @@ class MainActivity : ComponentActivity() {
     private fun handleIntent(i: Intent?) {
         when (i?.getStringExtra(EXTRA_TAB)) {
             "reminders" -> nav.tab(Tab.REMINDERS)
-            "cases" -> nav.tab(Tab.CASES)
+            "cases" -> if (Prefs.mode.value == AppMode.SHELTER) nav.tab(Tab.CASES)
         }
     }
 
@@ -100,12 +101,15 @@ private fun Root(nav: Navigator) {
     }
     val entry = nav.stack.lastOrNull()
     val top = entry?.route
+    val mode by Prefs.mode.collectAsState()
+    val tabs = Tab.entries.filter { it != Tab.CASES || mode == AppMode.SHELTER }
+    LaunchedEffect(mode) { if (nav.tab.value !in tabs) nav.tab(Tab.ANIMALS) }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
             if (top == null) NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
-                Tab.entries.forEach { t ->
+                tabs.forEach { t ->
                     NavigationBarItem(
                         selected = nav.tab.value == t,
                         onClick = { nav.tab(t) },

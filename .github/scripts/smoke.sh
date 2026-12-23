@@ -182,6 +182,19 @@ shot 75-cases-en
 tap_text "Settings"
 sleep 2
 scroll; shot 76-settings-en-scroll
+# owner mode hides the Cases tab (reopen Settings so the Mode chips are on screen)
+tap_text "Animals"
+tap_text "Settings"
+sleep 2
+tap_text "Owner (my pets)"
+sleep 2
+shot 77-owner-mode
+tap_text "Animals"
+sleep 2
+shot 78-animals-owner
+tap_text "Settings"
+tap_text "Shelter or rescue centre"
+sleep 1
 
 # --- notifications: the demo has an overdue reminder; run the WorkManager safety net once
 adb shell cmd jobscheduler run -f $PKG 0 >/dev/null 2>&1 || true
