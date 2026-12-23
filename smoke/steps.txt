@@ -67,6 +67,14 @@ tapped Cases
 shot 75-cases-en
 tapped Settings
 shot 76-settings-en-scroll
+tapped Animals
+tapped Settings
+tapped Owner (my pets)
+shot 77-owner-mode
+tapped Animals
+shot 78-animals-owner
+tapped Settings
+tapped Shelter or rescue centre
 shot 80-intro
 shot 81-intro-scroll
 tapped Get started
