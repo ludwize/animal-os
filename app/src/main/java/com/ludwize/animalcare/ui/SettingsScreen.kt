@@ -87,6 +87,15 @@ fun SettingsScreen(pad: PaddingValues) {
         SectionTitle(tr("Izgled", "Appearance"))
         ChoiceChips(ThemeMode.entries, theme, { it.label }) { Prefs.setTheme(it) }
 
+        SectionTitle(tr("Način rada", "Mode"))
+        val mode by Prefs.mode.collectAsState()
+        ChoiceChips(com.ludwize.animalcare.data.AppMode.entries, mode, { it.label }) { Prefs.setMode(it) }
+        Text(
+            if (mode == com.ludwize.animalcare.data.AppMode.OWNER) tr("Skriveni su slučajevi i statusi za azil. Podaci se ne brišu.", "Cases and shelter statuses are hidden. No data is deleted.")
+            else tr("Vidljivo je sve: slučajevi (prijem → tok → ishod) i statusi za azil.", "Everything is shown: cases (intake → progress → outcome) and shelter statuses."),
+            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+
         SectionTitle(tr("Jezik", "Language"))
         ChoiceChips(AppLang.entries, lang, {
             when (it) { AppLang.SYSTEM -> tr("Kao sistem", "System"); AppLang.SR -> "Srpski"; AppLang.EN -> "English" }
@@ -160,7 +169,7 @@ fun SettingsScreen(pad: PaddingValues) {
             InfoRow(tr("Životinje", "Animals"), "${db.animals.size}")
             InfoRow(tr("Unosi u kartonu", "Health record entries"), "${db.health.size}")
             InfoRow(tr("Terapije", "Treatments"), "${db.treatments.size}")
-            InfoRow(tr("Slučajevi", "Cases"), "${db.cases.size}")
+            if (db.cases.isNotEmpty()) InfoRow(tr("Slučajevi", "Cases"), "${db.cases.size}")
             val bytes = (Store.photosDir.listFiles().orEmpty().toList() + Store.filesDir.listFiles().orEmpty().toList()).sumOf { it.length() }
             InfoRow(tr("Slike i prilozi", "Photos and attachments"), "%.1f MB".format(bytes / 1_000_000.0))
             Text(tr("Podaci su samo na ovom telefonu i u rezervnoj kopiji koju ti izabereš.", "Your data stays on this phone and in the backup you choose."), fontSize = 12.sp,

@@ -54,3 +54,7 @@ Namespace / Kotlin paket ostaje `com.ludwize.animalcare`.
 - ui/IntroScreen.kt: jedna strana sa koracima Obaveštenja, Tačna vremena, Baterija (sistemska lista optimizacije, bez posebne dozvole), Rezervna kopija; "Počni" ili "Preskoči". Prefs.introDone.
 - Postojeće instalacije sa životinjama preskaču uvod. Na listi životinja kartica "Nema rezervne kopije" dok se ne izabere mesto.
 - Smoke na kraju obriše podatke (pm clear), otvori uvod na engleskom i pritisne "Get started".
+
+## Režim vlasnik / azil (PR "Mode", Dec 23 2026)
+- Prefs.mode (AppMode OWNER / SHELTER), Podešavanja > Način rada. Bez sačuvanog izbora: SHELTER ako baza već ima slučajeve ili statuse za azil, inače OWNER.
+- OWNER skriva tab Slučajevi, sekciju slučajeva na profilu (osim ako ih životinja već ima) i statuse Na zbrinjavanju / Privremeni smeštaj / Za udomljavanje. Ništa se ne briše, isti podaci (Data safety se ne menja).

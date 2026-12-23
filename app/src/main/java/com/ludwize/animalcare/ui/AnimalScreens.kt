@@ -263,11 +263,14 @@ fun AnimalDetailScreen(id: String, pad: PaddingValues) {
             }
         }
 
-        // ---- cases
+        // ---- cases (shelter mode, or an owner who already has cases for this animal)
         val cases = db.cases.filter { it.animalId == a.id }.sortedByDescending { it.openedDay }
-        SectionTitle(tr("Slučajevi", "Cases"), tr("Novi", "New")) { nav.go(Route.CaseEdit(a.id, null)) }
-        if (cases.isEmpty()) Hint(tr("Epizode zbrinjavanja: prijem → tok → ishod.", "Episodes of care: intake → progress → outcome."))
-        cases.forEach { CaseRow(it, db, showAnimal = false) }
+        val mode by Prefs.mode.collectAsState()
+        if (mode == com.ludwize.animalcare.data.AppMode.SHELTER || cases.isNotEmpty()) {
+            SectionTitle(tr("Slučajevi", "Cases"), tr("Novi", "New")) { nav.go(Route.CaseEdit(a.id, null)) }
+            if (cases.isEmpty()) Hint(tr("Epizode zbrinjavanja: prijem → tok → ishod.", "Episodes of care: intake → progress → outcome."))
+            cases.forEach { CaseRow(it, db, showAnimal = false) }
+        }
 
         // ---- info
         SectionTitle(tr("Podaci", "Details"))
@@ -338,7 +341,11 @@ fun AnimalEditScreen(id: String?, pad: PaddingValues) {
         Field(tr("Boja / oznake", "Colour / markings"), a.color, { a = a.copy(color = it) })
         Field(tr("Broj mikročipa", "Microchip number"), a.chip, { a = a.copy(chip = it) })
         Label(tr("Status", "Status"))
-        ChoiceChips(AnimalStatus.entries, a.status, { it.label }) { a = a.copy(status = it) }
+        val mode by Prefs.mode.collectAsState()
+        // owners only need "at home" / "archive"; a status set earlier stays visible so it can be changed
+        val statuses = if (mode == com.ludwize.animalcare.data.AppMode.SHELTER) AnimalStatus.entries
+            else AnimalStatus.entries.filter { it !in Prefs.shelterStatuses || it == a.status }
+        ChoiceChips(statuses, a.status, { it.label }) { a = a.copy(status = it) }
         Label(tr("Poreklo", "Origin"))
         ChoiceChips(Origin.entries, a.origin, { it.label }) { a = a.copy(origin = it) }
         if (a.origin != Origin.UNKNOWN) {

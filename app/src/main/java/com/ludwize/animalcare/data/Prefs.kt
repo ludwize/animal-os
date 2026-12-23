@@ -9,14 +9,29 @@ enum class ThemeMode(private val sr: String, private val en: String) {
     val label: String get() = tr(sr, en)
 }
 
+/** OWNER hides shelter parts (cases tab, care statuses); SHELTER shows everything. Same data either way. */
+enum class AppMode(private val sr: String, private val en: String) {
+    OWNER("Vlasnik (moje životinje)", "Owner (my pets)"), SHELTER("Azil ili centar", "Shelter or rescue centre");
+    val label: String get() = tr(sr, en)
+}
+
 object Prefs {
     private lateinit var sp: SharedPreferences
     val theme = MutableStateFlow(ThemeMode.DARK)
+    val mode = MutableStateFlow(AppMode.OWNER)
 
     fun init(ctx: Context) {
         sp = ctx.getSharedPreferences("prefs", Context.MODE_PRIVATE)
         theme.value = runCatching { ThemeMode.valueOf(sp.getString("theme", "DARK")!!) }.getOrDefault(ThemeMode.DARK)
     }
+
+    /** Call after Store.init: with no saved choice, an install that already uses shelter parts starts as SHELTER. */
+    fun resolveMode(db: Db) {
+        val saved = sp.getString("mode", null)?.let { runCatching { AppMode.valueOf(it) }.getOrNull() }
+        mode.value = saved ?: if (db.cases.isNotEmpty() || db.animals.any { it.status in shelterStatuses }) AppMode.SHELTER else AppMode.OWNER
+    }
+    fun setMode(m: AppMode) { mode.value = m; sp.edit().putString("mode", m.name).apply() }
+    val shelterStatuses = setOf(AnimalStatus.IN_CARE, AnimalStatus.FOSTER, AnimalStatus.FOR_ADOPTION)
 
     fun setTheme(t: ThemeMode) { theme.value = t; sp.edit().putString("theme", t.name).apply() }
 

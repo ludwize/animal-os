@@ -26,6 +26,7 @@ object Demo {
         if (Store.db.value.animals.isNotEmpty()) return
         // demo data and the smoke test are in Serbian
         com.ludwize.animalcare.data.Prefs.lang = com.ludwize.animalcare.data.AppLang.SR
+        com.ludwize.animalcare.data.Prefs.setMode(com.ludwize.animalcare.data.AppMode.SHELTER) // demo has cases
         val t = Dates.today()
         val dog = Animal(
             name = "Lola", species = Species.DOG, breed = "Mešanka", sex = Sex.FEMALE, neutered = true,
