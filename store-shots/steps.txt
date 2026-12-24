@@ -1,0 +1,23 @@
+shot 01-animals
+tapped Max
+shot 02-max
+shot 01-max-scroll-1
+shot 02-max-scroll-2
+shot 03-max-scroll-3
+shot 04-max-scroll-4
+shot 05-max-scroll-5
+tapped Share record
+shot 04-share-dialog
+tapped PDF document
+shot 05-pdf-share
+NOT FOUND: Reminders
+shot 06-reminders
+NOT FOUND: Settings
+shot 07-settings
+shot 07-settings-scroll
+shot 08-shelter-animals
+tapped Cases
+shot 09-cases
+tapped Injured leg
+shot 10-case
+shot 10-case-scroll
