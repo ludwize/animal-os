@@ -1,5 +1,8 @@
 name: store-shots
 
+permissions:
+  contents: write
+
 on:
   push:
     branches: [claude/store-shots]
@@ -35,6 +38,11 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none
           script: bash .github/scripts/store-shots.sh
+      - name: Publish shots to ci-logs branch
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/publish-log.sh store-shots shots
       - uses: actions/upload-artifact@v4
         if: always()
         with:
