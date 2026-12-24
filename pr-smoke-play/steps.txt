@@ -59,33 +59,33 @@ shot 63-lola-light
 shot 64-animals-bottom-shelters
 tapped Podešavanja
 tapped Tamna
+seen Azili i udomljavanje
 shot 65-settings-shelters
-NOT FOUND: Azili i udomljavanje
+tapped Azili i udomljavanje
 shot 66-shelters-opened
-tapped Životinje
-tapped Podešavanja
-NOT FOUND: English
+tapped English
 shot 70-settings-en
-NOT FOUND: Animals
+tapped Animals
 shot 71-animals-en
-NOT FOUND: Lola
+tapped Lola
 shot 72-lola-en
 shot 73-lola-en-scroll
-NOT FOUND: Reminders
+tapped Reminders
 shot 74-reminders-en
-NOT FOUND: Cases
+tapped Cases
 shot 75-cases-en
-NOT FOUND: Settings
+tapped Settings
 shot 76-settings-en-scroll
+seen Shelters and adoption
 shot 76b-settings-en-shelters
-NOT FOUND: Animals
-NOT FOUND: Settings
-NOT FOUND: Owner (my pets)
+tapped Animals
+tapped Settings
+tapped Owner (my pets)
 shot 77-owner-mode
-NOT FOUND: Animals
+tapped Animals
 shot 78-animals-owner
-NOT FOUND: Settings
-NOT FOUND: Shelter or rescue centre
+tapped Settings
+tapped Shelter or rescue centre
 shot 80-intro
 shot 81-intro-scroll
 tapped Get started
