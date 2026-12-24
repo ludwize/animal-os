@@ -1,4 +1,4 @@
-12-24 12:31:36.395  3228  3344 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
-12-24 12:31:36.403  1538  4503 I PeopleGalProvider: Gal directories started.
-12-24 12:31:36.404  1538  4503 I PeopleGalProvider: Method 1 completed.
-12-24 12:31:36.404  1538  4503 I PeopleGalProvider: Method 1 finished successfully.
+12-24 12:49:41.728  3257  3371 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+12-24 12:49:41.731  1682  2361 I BgTaskExecutorImpl: Starting NONEXCLUSIVE background task UPDATE_GSERVICES_CONFIG.
+12-24 12:49:41.737   518   905 I ImeTracker: net.kravos.sharo:fa60f0cb: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 12:49:41.737   518   905 I ImeTracker: net.kravos.sharo:fa60f0cb: onCancelled at PHASE_SERVER_SHOULD_HIDE
