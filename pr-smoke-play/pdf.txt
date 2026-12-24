@@ -1,4 +1,4 @@
-12-24 12:10:08.273  3230  3335 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
-12-24 12:10:08.277   522  2451 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
-12-24 12:10:08.277   522  2451 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
-12-24 12:10:08.277   522  2451 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10092; state: DISABLED
+12-24 12:18:13.874  2616  2764 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+12-24 12:18:13.877   521  1101 I ImeTracker: net.kravos.sharo:e9310685: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 12:18:13.877   521  1101 I ImeTracker: net.kravos.sharo:e9310685: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 12:18:13.878  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 

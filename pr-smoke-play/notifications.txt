@@ -1,16 +1,16 @@
-3:    NotificationRecord(0x008f1ca7: pkg=net.kravos.sharo user=UserHandle{0} id=2003395581 tag=null importance=4 key=0|net.kravos.sharo|2003395581|null|10192: Notification(channel=podsetnici shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0x00000000 category=reminder actions=2 vis=PRIVATE))
+3:    NotificationRecord(0x0fde17dd: pkg=net.kravos.sharo user=UserHandle{0} id=-787101645 tag=null importance=4 key=0|net.kravos.sharo|-787101645|null|10192: Notification(channel=podsetnici shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0x00000000 category=reminder actions=2 vis=PRIVATE))
 4-      uid=10192 userId=0
 5-      opPkg=net.kravos.sharo
 6:      icon=Icon(typ=RESOURCE pkg=net.kravos.sharo id=0x7f050009)
 7-      flags=0x10
 8-      originalFlags=0x10
 9-      pri=1
-10-      key=0|net.kravos.sharo|2003395581|null|10192
+10-      key=0|net.kravos.sharo|-787101645|null|10192
 11-      seen=true
-12-      groupKey=0|net.kravos.sharo|2003395581|null|10192
+12-      groupKey=0|net.kravos.sharo|-787101645|null|10192
 13-      notification=
 14-            fullscreenIntent=null
-15-            contentIntent=PendingIntent{7d44554: PendingIntentRecord{b4eadbb net.kravos.sharo startActivity (allowlist: 4e9bb2f:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+15-            contentIntent=PendingIntent{ec3af52: PendingIntentRecord{fa376ff net.kravos.sharo startActivity (allowlist: f158ccc:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
 16-            deleteIntent=null
 17-            number=0
 18-            groupAlertBehavior=0

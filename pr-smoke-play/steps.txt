@@ -80,87 +80,12 @@ seen Shelters and adoption
 shot 76b-settings-en-shelters
 tapped Animals
 tapped Settings
-NOT FOUND: Owner (my pets)
+tapped Owner (my pets)
 shot 77-owner-mode
 tapped Animals
 shot 78-animals-owner
 tapped Settings
-NOT FOUND: Shelter or rescue centre
-tapped Animals
-tapped Settings
-tapped Español
-shot a0-es-settings
-shot a1-es-settings-scroll
-shot a2-es-settings-scroll
-tapped Animales
-shot b0-es-animals
-tapped Lola
-shot b1-es-lola
-tapped Compartir historial
-shot b4-es-share-dialog
-tapped Documento PDF
-shot b5-es-pdf-share
-shot b2-es-lola-scroll
-shot b3-es-lola-scroll
-tapped Recordatorios
-shot c0-es-reminders
-shot c1-es-reminders-scroll
-tapped Casos
-shot d0-es-cases
-tapped Povreda noge
-shot d1-es-case-detail
-tapped Ajustes
-language pass es done
-tapped Animales
-tapped Ajustes
-tapped Italiano
-shot a0-it-settings
-shot a1-it-settings-scroll
-shot a2-it-settings-scroll
-tapped Animali
-shot b0-it-animals
-tapped Lola
-shot b1-it-lola
-tapped Condividi libretto
-shot b4-it-share-dialog
-tapped Documento PDF
-shot b5-it-pdf-share
-shot b2-it-lola-scroll
-shot b3-it-lola-scroll
-tapped Promemoria
-shot c0-it-reminders
-shot c1-it-reminders-scroll
-tapped Casi
-shot d0-it-cases
-tapped Povreda noge
-shot d1-it-case-detail
-tapped Impostazioni
-language pass it done
-tapped Animali
-tapped Impostazioni
-tapped Français
-shot a0-fr-settings
-shot a1-fr-settings-scroll
-shot a2-fr-settings-scroll
-tapped Animaux
-shot b0-fr-animals
-tapped Lola
-shot b1-fr-lola
-tapped Partager le carnet
-shot b4-fr-share-dialog
-tapped Document PDF
-shot b5-fr-pdf-share
-shot b2-fr-lola-scroll
-shot b3-fr-lola-scroll
-tapped Rappels
-shot c0-fr-reminders
-shot c1-fr-reminders-scroll
-tapped Dossiers
-shot d0-fr-cases
-tapped Povreda noge
-shot d1-fr-case-detail
-tapped Paramètres
-language pass fr done
+tapped Shelter or rescue centre
 shot 80-intro
 shot 81-intro-scroll
 tapped Get started

@@ -1,400 +1,400 @@
-51323:12-24 12:13:52.343  7115  7115 I AndroidRuntime: Leaving lock profiling enabled
-51336:12-24 12:13:52.451  7115  7115 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-51395:12-24 12:13:53.486  7115  7115 D AndroidRuntime: Shutting down VM
-52481:12-24 12:13:56.895  7163  7163 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-52482:12-24 12:13:56.900  7163  7163 I AndroidRuntime: Using default boot image
-52483:12-24 12:13:56.900  7163  7163 I AndroidRuntime: Leaving lock profiling enabled
-52496:12-24 12:13:57.004  7163  7163 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-52597:12-24 12:13:58.048  7163  7163 D AndroidRuntime: Shutting down VM
-52647:12-24 12:14:02.063  7200  7200 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-52648:12-24 12:14:02.068  7200  7200 I AndroidRuntime: Using default boot image
-52649:12-24 12:14:02.068  7200  7200 I AndroidRuntime: Leaving lock profiling enabled
-52662:12-24 12:14:02.171  7200  7200 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-52718:12-24 12:14:03.206  7200  7200 D AndroidRuntime: Shutting down VM
-52809:12-24 12:14:04.114   841   878 V WindowManagerShell: Transition requested: android.os.BinderProxy@f8c18d5 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity } baseActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} numActivities=2 lastActiveTime=319215 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@7f5a8ea} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{c0c67db com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-52913:12-24 12:14:04.759   522   540 V WindowManager: Sent Transition #14 createdAt=12-24 12:14:04.110 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity } baseActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} numActivities=2 lastActiveTime=319215 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{50e406a Task{b63d399 #8 type=standard A=10192:net.kravos.sharo}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{47efee6 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-52915:12-24 12:14:04.761   522   540 V WindowManager:     info={id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{7a0cc27 Task{f4cb157 #10 type=standard A=10150:com.android.chrome}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=10)/@0x73b8828 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{50e406a Task{b63d399 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x7ad43d8 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-53201:12-24 12:14:11.344   522  2147 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
-53202:12-24 12:14:11.344   841   878 V WindowManagerShell: Transition requested: android.os.BinderProxy@b8ebc76 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity } baseActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} topActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} origActivity=null realActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} numActivities=1 lastActiveTime=319276 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@2766277} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{d725ee4 com.ludwize.animalcare.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-53203:12-24 12:14:11.345   841   878 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}
-53208:12-24 12:14:11.373   522  2169 D CoreBackPreview: Window{a0cf5d7 u0 Splash Screen net.kravos.sharo}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@68ac8cf, mPriority=0, mIsAnimationCallback=false}
-53227:12-24 12:14:11.405   522   540 V WindowManager: Sent Transition #15 createdAt=12-24 12:14:11.336 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity } baseActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} topActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} origActivity=null realActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} numActivities=1 lastActiveTime=319276 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{50e406a Task{b63d399 #8 type=standard A=10192:net.kravos.sharo}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{aade95b com.ludwize.animalcare.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-53230:12-24 12:14:11.405   522   540 V WindowManager:     info={id=15 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{50e406a Task{b63d399 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=8)/@0x7ad43d8 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{7a0cc27 Task{f4cb157 #10 type=standard A=10150:com.android.chrome}}} m=TO_BACK f=NONE leash=Surface(name=Task=10)/@0x73b8828 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-53337:12-24 12:14:11.435   522   821 I ImeTracker: net.kravos.sharo:d683a29e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-53338:12-24 12:14:11.435   522   821 I ImeTracker: net.kravos.sharo:d683a29e: onCancelled at PHASE_SERVER_SHOULD_HIDE
-53341:12-24 12:14:11.439  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
-53348:12-24 12:14:11.444   522  2203 W InputManager-JNI: Input channel object 'a0cf5d7 Splash Screen net.kravos.sharo (client)' was disposed without first being removed with the input manager!
-53349:12-24 12:14:11.446   522  2147 D CoreBackPreview: Window{a0cf5d7 u0 Splash Screen net.kravos.sharo EXITING}: Setting back callback null
-53590:12-24 12:14:25.633  7503  7503 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-53591:12-24 12:14:25.638  7503  7503 I AndroidRuntime: Using default boot image
-53592:12-24 12:14:25.638  7503  7503 I AndroidRuntime: Leaving lock profiling enabled
-53605:12-24 12:14:25.789  7503  7503 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-53667:12-24 12:14:26.864  7503  7503 D AndroidRuntime: Shutting down VM
-53736:12-24 12:14:27.757  3230  3230 I ActivityThread: Schedule relaunch activity: com.ludwize.animalcare.ui.MainActivity
-53738:12-24 12:14:27.764   522  2203 D CoreBackPreview: Window{e3a9e2b u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback null
-53741:12-24 12:14:27.808   522  2203 I WindowManager: finishDrawing of relaunch: Window{e3a9e2b u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} 49ms
-53771:12-24 12:14:34.067  7537  7537 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-53772:12-24 12:14:34.073  7537  7537 I AndroidRuntime: Using default boot image
-53773:12-24 12:14:34.073  7537  7537 I AndroidRuntime: Leaving lock profiling enabled
-53788:12-24 12:14:34.216  7537  7537 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-53847:12-24 12:14:35.265  7537  7537 D AndroidRuntime: Shutting down VM
-53947:12-24 12:14:36.238   522   540 V WindowManager:     info={id=16 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{8845f8 Task{79d6200 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x2a23c07 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{50e406a Task{b63d399 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x7ad43d8 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{7922a86 token=android.os.Binder@5016f61})/@0x681ed2a sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-54036:12-24 12:14:40.454  7573  7573 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-54037:12-24 12:14:40.459  7573  7573 I AndroidRuntime: Using default boot image
-54038:12-24 12:14:40.459  7573  7573 I AndroidRuntime: Leaving lock profiling enabled
-54051:12-24 12:14:40.558  7573  7573 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-54115:12-24 12:14:41.601  7573  7573 D AndroidRuntime: Shutting down VM
-54210:12-24 12:14:51.382  7619  7619 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-54211:12-24 12:14:51.387  7619  7619 I AndroidRuntime: Using default boot image
-54212:12-24 12:14:51.387  7619  7619 I AndroidRuntime: Leaving lock profiling enabled
-54225:12-24 12:14:51.486  7619  7619 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-54281:12-24 12:14:52.533  7619  7619 D AndroidRuntime: Shutting down VM
-54437:12-24 12:14:53.514   522   540 V WindowManager:     info={id=17 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{8845f8 Task{79d6200 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x2a23c07 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{50e406a Task{b63d399 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x7ad43d8 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{7922a86 token=android.os.Binder@5016f61})/@0x681ed2a sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-54487:12-24 12:14:57.723  7656  7656 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-54488:12-24 12:14:57.727  7656  7656 I AndroidRuntime: Using default boot image
-54489:12-24 12:14:57.727  7656  7656 I AndroidRuntime: Leaving lock profiling enabled
-54517:12-24 12:14:57.834  7656  7656 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-54604:12-24 12:14:58.877  7656  7656 D AndroidRuntime: Shutting down VM
-54718:12-24 12:14:59.848   522   540 V WindowManager:     info={id=18 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{8845f8 Task{79d6200 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x2a23c07 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{50e406a Task{b63d399 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x7ad43d8 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{7922a86 token=android.os.Binder@5016f61})/@0x681ed2a sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-54772:12-24 12:15:04.048  7700  7700 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-54773:12-24 12:15:04.052  7700  7700 I AndroidRuntime: Using default boot image
-54774:12-24 12:15:04.052  7700  7700 I AndroidRuntime: Leaving lock profiling enabled
-54787:12-24 12:15:04.152  7700  7700 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-54835:12-24 12:15:05.186  7700  7700 D AndroidRuntime: Shutting down VM
-55150:12-24 12:15:06.207   522   540 V WindowManager:     info={id=19 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{8845f8 Task{79d6200 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x2a23c07 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{50e406a Task{b63d399 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x7ad43d8 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{7922a86 token=android.os.Binder@5016f61})/@0x681ed2a sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-55486:12-24 12:15:12.848  7975  7975 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-55487:12-24 12:15:12.852  7975  7975 I AndroidRuntime: Using default boot image
-55488:12-24 12:15:12.852  7975  7975 I AndroidRuntime: Leaving lock profiling enabled
-55501:12-24 12:15:12.949  7975  7975 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-55553:12-24 12:15:13.995  7975  7975 D AndroidRuntime: Shutting down VM
-55642:12-24 12:15:17.390  8004  8004 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-55643:12-24 12:15:17.394  8004  8004 I AndroidRuntime: Using default boot image
-55644:12-24 12:15:17.394  8004  8004 I AndroidRuntime: Leaving lock profiling enabled
-55657:12-24 12:15:17.507  8004  8004 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-55715:12-24 12:15:18.544  8004  8004 D AndroidRuntime: Shutting down VM
-55797:12-24 12:15:21.998  8028  8028 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-55798:12-24 12:15:22.008  8028  8028 I AndroidRuntime: Using default boot image
-55799:12-24 12:15:22.008  8028  8028 I AndroidRuntime: Leaving lock profiling enabled
-55812:12-24 12:15:22.117  8028  8028 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-55871:12-24 12:15:23.168  8028  8028 D AndroidRuntime: Shutting down VM
-55954:12-24 12:15:27.154  8062  8062 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-55955:12-24 12:15:27.158  8062  8062 I AndroidRuntime: Using default boot image
-55956:12-24 12:15:27.158  8062  8062 I AndroidRuntime: Leaving lock profiling enabled
-55969:12-24 12:15:27.261  8062  8062 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-56018:12-24 12:15:28.296  8062  8062 D AndroidRuntime: Shutting down VM
-56100:12-24 12:15:31.298  8088  8088 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-56101:12-24 12:15:31.302  8088  8088 I AndroidRuntime: Using default boot image
-56102:12-24 12:15:31.302  8088  8088 I AndroidRuntime: Leaving lock profiling enabled
-56115:12-24 12:15:31.401  8088  8088 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-56172:12-24 12:15:32.437  8088  8088 D AndroidRuntime: Shutting down VM
-56247:12-24 12:15:37.465  8111  8111 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-56248:12-24 12:15:37.469  8111  8111 I AndroidRuntime: Using default boot image
-56249:12-24 12:15:37.469  8111  8111 I AndroidRuntime: Leaving lock profiling enabled
-56262:12-24 12:15:37.570  8111  8111 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-56322:12-24 12:15:38.606  8111  8111 D AndroidRuntime: Shutting down VM
-56396:12-24 12:15:43.751  8133  8133 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-56397:12-24 12:15:43.755  8133  8133 I AndroidRuntime: Using default boot image
-56398:12-24 12:15:43.755  8133  8133 I AndroidRuntime: Leaving lock profiling enabled
-56411:12-24 12:15:43.854  8133  8133 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-56469:12-24 12:15:44.882  8133  8133 D AndroidRuntime: Shutting down VM
-56784:12-24 12:15:50.044  8184  8184 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-56785:12-24 12:15:50.049  8184  8184 I AndroidRuntime: Using default boot image
-56786:12-24 12:15:50.049  8184  8184 I AndroidRuntime: Leaving lock profiling enabled
-56800:12-24 12:15:50.155  8184  8184 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-56858:12-24 12:15:51.187  8184  8184 D AndroidRuntime: Shutting down VM
-56928:12-24 12:15:54.199  8209  8209 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-56929:12-24 12:15:54.204  8209  8209 I AndroidRuntime: Using default boot image
-56930:12-24 12:15:54.204  8209  8209 I AndroidRuntime: Leaving lock profiling enabled
-56943:12-24 12:15:54.307  8209  8209 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-57002:12-24 12:15:55.341  8209  8209 D AndroidRuntime: Shutting down VM
-57194:12-24 12:15:59.348  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, true)
-57278:12-24 12:15:59.419   522  2448 W InputManager-JNI: Input channel object 'e3a9e2b net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity (client)' was disposed without first being removed with the input manager!
-57319:12-24 12:15:59.473   522  2098 D CoreBackPreview: Window{efd3e85 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4583e01, mPriority=0, mIsAnimationCallback=false}
-57330:12-24 12:15:59.498  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, true)
-57421:12-24 12:15:59.572   522  2098 I WindowManager: finishDrawing of relaunch: Window{efd3e85 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} 188ms
-57696:12-24 12:15:59.760  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, true)
-57801:12-24 12:15:59.832   522   540 V WindowManager:     info={id=20 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{c525956 Display{#0 state=ON size=720x1280 ROTATION_0}}} leash=Surface(name=WindowToken{af095af type=2000 android.os.BinderProxy@3135589})/@0x4466118 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 720, 1280) d=0},{WCT{RemoteToken{50e406a Task{b63d399 #8 type=standard A=10192:net.kravos.sharo}}} m=CHANGE f=NONE p=WCT{RemoteToken{4cc6dd7 DefaultTaskDisplayArea@52935681}} leash=Surface(name=Task=8)/@0x7ad43d8 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 720, 1280) d=0},{WCT{RemoteToken{4cc6dd7 DefaultTaskDisplayArea@52935681}} m=CHANGE f=NONE p=WCT{RemoteToken{c525956 Display{#0 state=ON size=720x1280 ROTATION_0}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x6a2c246 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 720, 1280) d=0},{WCT{RemoteToken{c525956 Display{#0 state=ON size=720x1280 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xd55419c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 720, 1280) d=0}]}
-57904:12-24 12:15:59.919  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, true)
-57977:12-24 12:15:59.982   522  1796 I ImeTracker: net.kravos.sharo:b854ac36: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-57980:12-24 12:15:59.983   522  1796 I ImeTracker: net.kravos.sharo:b854ac36: onCancelled at PHASE_SERVER_SHOULD_HIDE
-57986:12-24 12:15:59.987  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
-58108:12-24 12:16:00.147  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, true)
-58283:12-24 12:16:00.615  1102  1176 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}
-58341:12-24 12:16:03.530  8279  8279 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-58342:12-24 12:16:03.536  8279  8279 I AndroidRuntime: Using default boot image
-58343:12-24 12:16:03.536  8279  8279 I AndroidRuntime: Leaving lock profiling enabled
-58356:12-24 12:16:03.647  8279  8279 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-58410:12-24 12:16:04.698  8279  8279 D AndroidRuntime: Shutting down VM
-58487:12-24 12:16:07.718  8304  8304 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-58488:12-24 12:16:07.723  8304  8304 I AndroidRuntime: Using default boot image
-58489:12-24 12:16:07.724  8304  8304 I AndroidRuntime: Leaving lock profiling enabled
-58502:12-24 12:16:07.830  8304  8304 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-58552:12-24 12:16:08.868  8304  8304 D AndroidRuntime: Shutting down VM
-58652:12-24 12:16:17.427  8358  8358 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-58653:12-24 12:16:17.431  8358  8358 I AndroidRuntime: Using default boot image
-58654:12-24 12:16:17.431  8358  8358 I AndroidRuntime: Leaving lock profiling enabled
-58667:12-24 12:16:17.539  8358  8358 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-58715:12-24 12:16:18.600  8358  8358 D AndroidRuntime: Shutting down VM
-58792:12-24 12:16:19.516  3230  3230 I ActivityThread: Schedule relaunch activity: com.ludwize.animalcare.ui.MainActivity
-58794:12-24 12:16:19.525   522   903 D CoreBackPreview: Window{efd3e85 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback null
-58797:12-24 12:16:19.570   522   903 I WindowManager: finishDrawing of relaunch: Window{efd3e85 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} 53ms
-58832:12-24 12:16:31.217  8409  8409 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-58833:12-24 12:16:31.222  8409  8409 I AndroidRuntime: Using default boot image
-58834:12-24 12:16:31.222  8409  8409 I AndroidRuntime: Leaving lock profiling enabled
-58847:12-24 12:16:31.338  8409  8409 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-58899:12-24 12:16:32.389  8409  8409 D AndroidRuntime: Shutting down VM
-59045:12-24 12:16:37.655  8440  8440 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-59046:12-24 12:16:37.660  8440  8440 I AndroidRuntime: Using default boot image
-59047:12-24 12:16:37.660  8440  8440 I AndroidRuntime: Leaving lock profiling enabled
-59061:12-24 12:16:37.771  8440  8440 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-59117:12-24 12:16:38.805  8440  8440 D AndroidRuntime: Shutting down VM
-59199:12-24 12:16:44.038  8469  8469 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-59200:12-24 12:16:44.043  8469  8469 I AndroidRuntime: Using default boot image
-59201:12-24 12:16:44.043  8469  8469 I AndroidRuntime: Leaving lock profiling enabled
-59215:12-24 12:16:44.157  8469  8469 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-59271:12-24 12:16:45.198  8469  8469 D AndroidRuntime: Shutting down VM
-59341:12-24 12:16:46.104   522  2147 D CoreBackPreview: Window{5e1736e u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b35587a, mPriority=0, mIsAnimationCallback=false}
-59343:12-24 12:16:46.189   522  2147 I ImeTracker: net.kravos.sharo:afcdc073: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-59344:12-24 12:16:46.189   522  2147 I ImeTracker: net.kravos.sharo:afcdc073: onCancelled at PHASE_SERVER_SHOULD_HIDE
-59347:12-24 12:16:46.193  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
-59360:12-24 12:16:48.450  8498  8498 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-59361:12-24 12:16:48.455  8498  8498 I AndroidRuntime: Using default boot image
-59362:12-24 12:16:48.455  8498  8498 I AndroidRuntime: Leaving lock profiling enabled
-59375:12-24 12:16:48.566  8498  8498 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-59432:12-24 12:16:49.658  8498  8498 D AndroidRuntime: Shutting down VM
-59502:12-24 12:16:50.582   522  2147 D CoreBackPreview: Window{5e1736e u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback null
-59503:12-24 12:16:50.583   522  2147 W InputManager-JNI: Input channel object '5e1736e net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity (client)' was disposed without first being removed with the input manager!
-59506:12-24 12:16:50.613   522  2203 I ImeTracker: net.kravos.sharo:64730daf: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-59507:12-24 12:16:50.614   522  2203 I ImeTracker: net.kravos.sharo:64730daf: onCancelled at PHASE_SERVER_SHOULD_HIDE
-59510:12-24 12:16:50.615  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
-59514:12-24 12:16:50.672  3230  3335 I AnimalOS: pdf ok: Sharo-Lola.pdf, 77018 bytes
-59655:12-24 12:16:57.878   522   537 I ImeTracker: net.kravos.sharo:1ae55d27: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-59656:12-24 12:16:57.878   522   537 I ImeTracker: net.kravos.sharo:1ae55d27: onCancelled at PHASE_SERVER_SHOULD_HIDE
-59659:12-24 12:16:57.880  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
-59713:12-24 12:17:07.321  8575  8575 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-59714:12-24 12:17:07.327  8575  8575 I AndroidRuntime: Using default boot image
-59715:12-24 12:17:07.327  8575  8575 I AndroidRuntime: Leaving lock profiling enabled
-59729:12-24 12:17:07.442  8575  8575 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-59779:12-24 12:17:08.479  8575  8575 D AndroidRuntime: Shutting down VM
-59937:12-24 12:17:16.432  8615  8615 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-59938:12-24 12:17:16.437  8615  8615 I AndroidRuntime: Using default boot image
-59939:12-24 12:17:16.438  8615  8615 I AndroidRuntime: Leaving lock profiling enabled
-59952:12-24 12:17:16.545  8615  8615 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-59999:12-24 12:17:17.595  8615  8615 D AndroidRuntime: Shutting down VM
-60092:12-24 12:17:22.836  8642  8642 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-60093:12-24 12:17:22.841  8642  8642 I AndroidRuntime: Using default boot image
-60094:12-24 12:17:22.841  8642  8642 I AndroidRuntime: Leaving lock profiling enabled
-60107:12-24 12:17:22.947  8642  8642 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-60154:12-24 12:17:23.978  8642  8642 D AndroidRuntime: Shutting down VM
-60249:12-24 12:17:29.258  8676  8676 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-60250:12-24 12:17:29.264  8676  8676 I AndroidRuntime: Using default boot image
-60251:12-24 12:17:29.264  8676  8676 I AndroidRuntime: Leaving lock profiling enabled
-60264:12-24 12:17:29.374  8676  8676 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-60311:12-24 12:17:30.405  8676  8676 D AndroidRuntime: Shutting down VM
-60397:12-24 12:17:35.445  8701  8701 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-60398:12-24 12:17:35.450  8701  8701 I AndroidRuntime: Using default boot image
-60399:12-24 12:17:35.450  8701  8701 I AndroidRuntime: Leaving lock profiling enabled
-60412:12-24 12:17:35.556  8701  8701 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-60458:12-24 12:17:36.589  8701  8701 D AndroidRuntime: Shutting down VM
-60543:12-24 12:17:39.614  8727  8727 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-60544:12-24 12:17:39.619  8727  8727 I AndroidRuntime: Using default boot image
-60545:12-24 12:17:39.620  8727  8727 I AndroidRuntime: Leaving lock profiling enabled
-60558:12-24 12:17:39.725  8727  8727 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-60615:12-24 12:17:40.754  8727  8727 D AndroidRuntime: Shutting down VM
-60708:12-24 12:17:49.297  8780  8780 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-60709:12-24 12:17:49.302  8780  8780 I AndroidRuntime: Using default boot image
-60710:12-24 12:17:49.302  8780  8780 I AndroidRuntime: Leaving lock profiling enabled
-60723:12-24 12:17:49.403  8780  8780 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-60774:12-24 12:17:50.435  8780  8780 D AndroidRuntime: Shutting down VM
-60849:12-24 12:17:51.328  3230  3230 I ActivityThread: Schedule relaunch activity: com.ludwize.animalcare.ui.MainActivity
-60852:12-24 12:17:51.381   522   537 I WindowManager: finishDrawing of relaunch: Window{efd3e85 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} 52ms
-60894:12-24 12:18:03.013  8830  8830 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-60895:12-24 12:18:03.018  8830  8830 I AndroidRuntime: Using default boot image
-60896:12-24 12:18:03.018  8830  8830 I AndroidRuntime: Leaving lock profiling enabled
-60909:12-24 12:18:03.119  8830  8830 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-60983:12-24 12:18:04.181  8830  8830 D AndroidRuntime: Shutting down VM
-61106:12-24 12:18:09.423  8864  8864 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-61107:12-24 12:18:09.428  8864  8864 I AndroidRuntime: Using default boot image
-61108:12-24 12:18:09.428  8864  8864 I AndroidRuntime: Leaving lock profiling enabled
-61121:12-24 12:18:09.531  8864  8864 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-61169:12-24 12:18:10.550  8864  8864 D AndroidRuntime: Shutting down VM
-61262:12-24 12:18:15.790  8894  8894 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-61263:12-24 12:18:15.795  8894  8894 I AndroidRuntime: Using default boot image
-61264:12-24 12:18:15.795  8894  8894 I AndroidRuntime: Leaving lock profiling enabled
-61277:12-24 12:18:15.899  8894  8894 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-61328:12-24 12:18:16.932  8894  8894 D AndroidRuntime: Shutting down VM
-61406:12-24 12:18:17.852   522   536 D CoreBackPreview: Window{803f13d u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c36439, mPriority=0, mIsAnimationCallback=false}
-61407:12-24 12:18:17.899   522   536 I ImeTracker: net.kravos.sharo:e2501c66: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-61408:12-24 12:18:17.899   522   536 I ImeTracker: net.kravos.sharo:e2501c66: onCancelled at PHASE_SERVER_SHOULD_HIDE
-61411:12-24 12:18:17.901  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
-61425:12-24 12:18:20.180  8923  8923 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-61426:12-24 12:18:20.185  8923  8923 I AndroidRuntime: Using default boot image
-61427:12-24 12:18:20.185  8923  8923 I AndroidRuntime: Leaving lock profiling enabled
-61440:12-24 12:18:20.290  8923  8923 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-61578:12-24 12:18:21.347  8923  8923 D AndroidRuntime: Shutting down VM
-61646:12-24 12:18:22.261   522  2451 D CoreBackPreview: Window{803f13d u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback null
-61647:12-24 12:18:22.264   522  2451 W InputManager-JNI: Input channel object '803f13d net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity (client)' was disposed without first being removed with the input manager!
-61650:12-24 12:18:22.294   522  2451 I ImeTracker: net.kravos.sharo:b22dadc9: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-61651:12-24 12:18:22.294   522  2451 I ImeTracker: net.kravos.sharo:b22dadc9: onCancelled at PHASE_SERVER_SHOULD_HIDE
-61654:12-24 12:18:22.302  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
-61658:12-24 12:18:22.333  3230  3335 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74995 bytes
-61822:12-24 12:18:29.530   522  2199 I ImeTracker: net.kravos.sharo:cbaf445e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-61823:12-24 12:18:29.530   522  2199 I ImeTracker: net.kravos.sharo:cbaf445e: onCancelled at PHASE_SERVER_SHOULD_HIDE
-61829:12-24 12:18:29.533  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
-61886:12-24 12:18:38.971  9012  9012 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-61887:12-24 12:18:38.977  9012  9012 I AndroidRuntime: Using default boot image
-61888:12-24 12:18:38.977  9012  9012 I AndroidRuntime: Leaving lock profiling enabled
-61901:12-24 12:18:39.086  9012  9012 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-61961:12-24 12:18:40.120  9012  9012 D AndroidRuntime: Shutting down VM
-62049:12-24 12:18:48.015  9053  9053 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-62050:12-24 12:18:48.019  9053  9053 I AndroidRuntime: Using default boot image
-62051:12-24 12:18:48.019  9053  9053 I AndroidRuntime: Leaving lock profiling enabled
-62064:12-24 12:18:48.123  9053  9053 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-62110:12-24 12:18:49.153  9053  9053 D AndroidRuntime: Shutting down VM
-62201:12-24 12:18:54.437  9080  9080 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-62202:12-24 12:18:54.442  9080  9080 I AndroidRuntime: Using default boot image
-62203:12-24 12:18:54.442  9080  9080 I AndroidRuntime: Leaving lock profiling enabled
-62216:12-24 12:18:54.546  9080  9080 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-62321:12-24 12:18:55.590  9080  9080 D AndroidRuntime: Shutting down VM
-62368:12-24 12:19:00.882  9113  9113 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-62370:12-24 12:19:00.888  9113  9113 I AndroidRuntime: Using default boot image
-62371:12-24 12:19:00.888  9113  9113 I AndroidRuntime: Leaving lock profiling enabled
-62430:12-24 12:19:01.022  9113  9113 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-62478:12-24 12:19:02.053  9113  9113 D AndroidRuntime: Shutting down VM
-62567:12-24 12:19:07.088  9142  9142 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-62568:12-24 12:19:07.093  9142  9142 I AndroidRuntime: Using default boot image
-62569:12-24 12:19:07.093  9142  9142 I AndroidRuntime: Leaving lock profiling enabled
-62582:12-24 12:19:07.198  9142  9142 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-62630:12-24 12:19:08.234  9142  9142 D AndroidRuntime: Shutting down VM
-62715:12-24 12:19:11.252  9167  9167 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-62716:12-24 12:19:11.256  9167  9167 I AndroidRuntime: Using default boot image
-62717:12-24 12:19:11.256  9167  9167 I AndroidRuntime: Leaving lock profiling enabled
-62730:12-24 12:19:11.365  9167  9167 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-62777:12-24 12:19:12.403  9167  9167 D AndroidRuntime: Shutting down VM
-62880:12-24 12:19:20.917  9222  9222 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-62881:12-24 12:19:20.922  9222  9222 I AndroidRuntime: Using default boot image
-62882:12-24 12:19:20.922  9222  9222 I AndroidRuntime: Leaving lock profiling enabled
-62895:12-24 12:19:21.029  9222  9222 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-62952:12-24 12:19:22.068  9222  9222 D AndroidRuntime: Shutting down VM
-63022:12-24 12:19:23.007  3230  3230 I ActivityThread: Schedule relaunch activity: com.ludwize.animalcare.ui.MainActivity
-63025:12-24 12:19:23.057   522  1033 I WindowManager: finishDrawing of relaunch: Window{efd3e85 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} 49ms
-63111:12-24 12:19:34.709  9273  9273 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-63114:12-24 12:19:34.713  9273  9273 I AndroidRuntime: Using default boot image
-63115:12-24 12:19:34.713  9273  9273 I AndroidRuntime: Leaving lock profiling enabled
-63230:12-24 12:19:34.881  9273  9273 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-63320:12-24 12:19:35.950  9273  9273 D AndroidRuntime: Shutting down VM
-63464:12-24 12:19:41.208  9310  9310 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-63465:12-24 12:19:41.212  9310  9310 I AndroidRuntime: Using default boot image
-63466:12-24 12:19:41.212  9310  9310 I AndroidRuntime: Leaving lock profiling enabled
-63479:12-24 12:19:41.307  9310  9310 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-63534:12-24 12:19:42.346  9310  9310 D AndroidRuntime: Shutting down VM
-63622:12-24 12:19:47.575  9338  9338 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-63623:12-24 12:19:47.579  9338  9338 I AndroidRuntime: Using default boot image
-63624:12-24 12:19:47.580  9338  9338 I AndroidRuntime: Leaving lock profiling enabled
-63637:12-24 12:19:47.679  9338  9338 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-63685:12-24 12:19:48.708  9338  9338 D AndroidRuntime: Shutting down VM
-63766:12-24 12:19:49.670   522  2199 D CoreBackPreview: Window{c7e18e8 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e8fdb94, mPriority=0, mIsAnimationCallback=false}
-63767:12-24 12:19:49.730   522  2199 I ImeTracker: net.kravos.sharo:f6072502: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-63768:12-24 12:19:49.731   522  2199 I ImeTracker: net.kravos.sharo:f6072502: onCancelled at PHASE_SERVER_SHOULD_HIDE
-63771:12-24 12:19:49.737  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
-63786:12-24 12:19:51.954  9368  9368 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-63787:12-24 12:19:51.958  9368  9368 I AndroidRuntime: Using default boot image
-63788:12-24 12:19:51.958  9368  9368 I AndroidRuntime: Leaving lock profiling enabled
-63801:12-24 12:19:52.053  9368  9368 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-63899:12-24 12:19:53.134  9368  9368 D AndroidRuntime: Shutting down VM
-63928:12-24 12:19:54.028   522  1794 D CoreBackPreview: Window{c7e18e8 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback null
-63929:12-24 12:19:54.030   522  1794 W InputManager-JNI: Input channel object 'c7e18e8 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity (client)' was disposed without first being removed with the input manager!
-63932:12-24 12:19:54.061   522  1794 I ImeTracker: net.kravos.sharo:ee127cdb: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-63933:12-24 12:19:54.061   522  1794 I ImeTracker: net.kravos.sharo:ee127cdb: onCancelled at PHASE_SERVER_SHOULD_HIDE
-63936:12-24 12:19:54.064  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
-63940:12-24 12:19:54.113  3230  3335 I AnimalOS: pdf ok: Sharo-Lola.pdf, 79411 bytes
-64054:12-24 12:20:01.296   522  2449 I ImeTracker: net.kravos.sharo:c4e27d21: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-64056:12-24 12:20:01.297   522  2449 I ImeTracker: net.kravos.sharo:c4e27d21: onCancelled at PHASE_SERVER_SHOULD_HIDE
-64064:12-24 12:20:01.306  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
-64097:12-24 12:20:10.703  9440  9440 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-64098:12-24 12:20:10.707  9440  9440 I AndroidRuntime: Using default boot image
-64099:12-24 12:20:10.707  9440  9440 I AndroidRuntime: Leaving lock profiling enabled
-64112:12-24 12:20:10.804  9440  9440 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-64159:12-24 12:20:11.829  9440  9440 D AndroidRuntime: Shutting down VM
-64317:12-24 12:20:19.686  9479  9479 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-64318:12-24 12:20:19.690  9479  9479 I AndroidRuntime: Using default boot image
-64319:12-24 12:20:19.690  9479  9479 I AndroidRuntime: Leaving lock profiling enabled
-64332:12-24 12:20:19.797  9479  9479 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-64389:12-24 12:20:20.847  9479  9479 D AndroidRuntime: Shutting down VM
-64483:12-24 12:20:26.050  9510  9510 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-64484:12-24 12:20:26.055  9510  9510 I AndroidRuntime: Using default boot image
-64485:12-24 12:20:26.055  9510  9510 I AndroidRuntime: Leaving lock profiling enabled
-64498:12-24 12:20:26.153  9510  9510 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-64555:12-24 12:20:27.188  9510  9510 D AndroidRuntime: Shutting down VM
-64636:12-24 12:20:32.428  9543  9543 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-64637:12-24 12:20:32.432  9543  9543 I AndroidRuntime: Using default boot image
-64638:12-24 12:20:32.432  9543  9543 I AndroidRuntime: Leaving lock profiling enabled
-64651:12-24 12:20:32.528  9543  9543 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-64703:12-24 12:20:33.562  9543  9543 D AndroidRuntime: Shutting down VM
-64862:12-24 12:20:38.534  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, true)
-64887:12-24 12:20:38.543   522  2169 W InputManager-JNI: Input channel object 'efd3e85 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity (client)' was disposed without first being removed with the input manager!
-64944:12-24 12:20:38.615  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, true)
-64984:12-24 12:20:38.646   522  1033 D CoreBackPreview: Window{cab593f u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b008e36, mPriority=0, mIsAnimationCallback=false}
-65063:12-24 12:20:38.710   522  2169 I WindowManager: finishDrawing of relaunch: Window{cab593f u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} 98ms
-65068:12-24 12:20:38.716   522  1033 D CoreBackPreview: Window{cab593f u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback null
-65069:12-24 12:20:38.718   522  2169 W InputManager-JNI: Input channel object 'cab593f net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity (client)' was disposed without first being removed with the input manager!
-65075:12-24 12:20:38.735   522  2169 D CoreBackPreview: Window{19ed627 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d83627d, mPriority=0, mIsAnimationCallback=false}
-65108:12-24 12:20:38.797   522   540 V WindowManager:     info={id=28 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{c525956 Display{#0 state=ON size=320x640 ROTATION_0}}} leash=Surface(name=WindowToken{af095af type=2000 android.os.BinderProxy@3135589})/@0x4466118 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{50e406a Task{b63d399 #8 type=standard A=10192:net.kravos.sharo}}} m=CHANGE f=NONE p=WCT{RemoteToken{4cc6dd7 DefaultTaskDisplayArea@52935681}} leash=Surface(name=Task=8)/@0x7ad43d8 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{4cc6dd7 DefaultTaskDisplayArea@52935681}} m=CHANGE f=NONE p=WCT{RemoteToken{c525956 Display{#0 state=ON size=320x640 ROTATION_0}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x6a2c246 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{c525956 Display{#0 state=ON size=320x640 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xd55419c sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 320, 640) d=0}]}
-65123:12-24 12:20:38.810   522  1917 I ImeTracker: net.kravos.sharo:5e1cb32f: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-65124:12-24 12:20:38.810   522  1917 I ImeTracker: net.kravos.sharo:5e1cb32f: onCancelled at PHASE_SERVER_SHOULD_HIDE
-65127:12-24 12:20:38.811  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
-65228:12-24 12:20:38.964  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, true)
-65365:12-24 12:20:39.126  1102  1176 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}
-65425:12-24 12:20:41.653   522   537 D JobScheduler: executeRunCommand(): net.kravos.sharo/null/0 0 s=false f=true
-65426:12-24 12:20:41.671   522   537 D JobScheduler: executeRunCommand(): net.kravos.sharo/null/0 1 s=false f=true
-65427:12-24 12:20:41.689   522   537 D JobScheduler: executeRunCommand(): net.kravos.sharo/null/0 2 s=false f=true
-65428:12-24 12:20:41.707   522   537 D JobScheduler: executeRunCommand(): net.kravos.sharo/null/0 3 s=false f=true
-65429:12-24 12:20:41.723   522   537 D JobScheduler: executeRunCommand(): net.kravos.sharo/null/0 4 s=false f=true
-65430:12-24 12:20:41.741   522   537 D JobScheduler: executeRunCommand(): net.kravos.sharo/null/0 5 s=false f=true
-65431:12-24 12:20:41.757   522   537 D JobScheduler: executeRunCommand(): net.kravos.sharo/null/0 6 s=false f=true
-65433:12-24 12:20:47.836   522   537 I ActivityManager: Force stopping net.kravos.sharo appid=10192 user=0: clear data
-65434:12-24 12:20:47.837   522   537 I ActivityManager: Killing 3230:net.kravos.sharo/u0a192 (adj 0): stop net.kravos.sharo due to clear data
-65435:12-24 12:20:47.839   522   537 W ActivityTaskManager: Force removing ActivityRecord{53e2b12 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity t8 f}}: app died, no saved state
-65436:12-24 12:20:47.840   841   878 V WindowManagerShell: Transition requested: android.os.BinderProxy@d798af4 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} numActivities=0 lastActiveTime=676365 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@1ceb21d} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-65438:12-24 12:20:47.853   522  2453 I ImeTracker: net.kravos.sharo:61f84cba: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-65440:12-24 12:20:47.854   522  2453 I ImeTracker: net.kravos.sharo:61f84cba: onCancelled at PHASE_SERVER_SHOULD_HIDE
-65444:12-24 12:20:47.864   522  1097 I WindowManager: WIN DEATH: Window{19ed627 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}
-65446:12-24 12:20:47.866   522  1097 W InputManager-JNI: Input channel object '19ed627 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity (client)' was disposed without first being removed with the input manager!
-65448:12-24 12:20:47.868   522  1917 V ActivityManager: Got obituary of 3230:net.kravos.sharo
-65451:12-24 12:20:47.872   522   550 I ActivityManager: Force stopping net.kravos.sharo appid=10192 user=-1: clearApplicationUserData
-65452:12-24 12:20:47.872   522   550 I WindowManager:   Force removing ActivityRecord{53e2b12 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity t8 f} isExiting}
-65453:12-24 12:20:47.873   522   550 W WindowManager: removeAppToken: Attempted to remove non-existing token: Token{54fe65e ActivityRecord{53e2b12 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity t8 f} isExiting}}
-65469:12-24 12:20:47.910   522   544 W WindowManager: Failed to deliver inset control state change to w=Window{19ed627 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity EXITING}
-65520:12-24 12:20:48.045  1063  1063 D CarrierSvcBindHelper: onHandleForceStop: [net.kravos.sharo]
-65552:12-24 12:20:48.129  1632  2475 D MediaProvider: Deleted 0 Android/media items belonging to net.kravos.sharo on /data/user/0/com.google.android.providers.media.module/databases/external.db
-65563:12-24 12:20:48.153  1632  2475 D MediaGrants: Removed 0 media_grants for 0 user for net.kravos.sharo. Reason: Package orphaned
-65589:12-24 12:20:48.188   522   536 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-65595:12-24 12:20:48.198   522   902 D CoreBackPreview: Window{eaa5f9d u0 Splash Screen net.kravos.sharo}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7e4875e, mPriority=0, mIsAnimationCallback=false}
-65600:12-24 12:20:48.296   522   544 W WindowManager: Failed to deliver inset control state change to w=Window{19ed627 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity EXITING}
-65630:12-24 12:20:48.392   522   551 I ActivityManager: Start proc 9692:net.kravos.sharo/u0a192 for next-top-activity {net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}
-65634:12-24 12:20:48.439  5632  5746 I Icing   : doRemovePackageData net.kravos.sharo
-65639:12-24 12:20:48.496   843   843 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for net.kravos.sharo for u0
-65673:12-24 12:20:48.538   522   540 V WindowManager: Sent Transition #30 createdAt=12-24 12:20:47.839 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} numActivities=0 lastActiveTime=676365 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{50e406a Task{b63d399 #8 type=standard A=10192:net.kravos.sharo}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-65675:12-24 12:20:48.538   522   540 V WindowManager:     info={id=30 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{820103b Task{2a74d86 #14 type=standard A=10192:net.kravos.sharo}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=14)/@0x5b5b235 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{50e406a Task{b63d399 #8 type=standard A=10192:net.kravos.sharo}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x7ad43d8 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-65679:12-24 12:20:48.544  9692  9692 D nativeloader: Configuring clns-6 for other apk /data/app/~~qVUhgH_VMhQzABHkPb3SRg==/net.kravos.sharo-on66PXzro0Vvuvl2Hbhnjw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~qVUhgH_VMhQzABHkPb3SRg==/net.kravos.sharo-on66PXzro0Vvuvl2Hbhnjw==/lib/x86_64:/data/app/~~qVUhgH_VMhQzABHkPb3SRg==/net.kravos.sharo-on66PXzro0Vvuvl2Hbhnjw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/net.kravos.sharo
-65685:12-24 12:20:48.551   522   821 W WindowManager: Exception thrown during dispatchAppVisibility Window{19ed627 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity EXITING}
-65704:12-24 12:20:48.553   522   821 W WindowManager: Failed to deliver inset control state change to w=Window{19ed627 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity EXITING}
-65740:12-24 12:20:48.554  9692  9692 V GraphicsEnvironment: ANGLE GameManagerService for net.kravos.sharo: false
-65741:12-24 12:20:48.554  9692  9692 V GraphicsEnvironment: net.kravos.sharo is not listed in per-application setting
-65801:12-24 12:20:48.666   522   909 D CoreBackPreview: Window{1b3f6f6 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8a609a6, mPriority=0, mIsAnimationCallback=false}
-65807:12-24 12:20:48.859   522   543 I ActivityTaskManager: Destroy timeout of remove-task, attempt to kill Task{b63d399 #8 type=standard A=10192:net.kravos.sharo}
-65808:12-24 12:20:49.015  9692  9692 D WM-WorkerWrapper: Starting work for com.ludwize.animalcare.remind.ReminderWorker
-65809:12-24 12:20:49.016   522   540 I ActivityTaskManager: Displayed net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity for user 0: +848ms
-65815:12-24 12:20:49.023  9692  9725 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=3e4d7b14-8e92-448a-97ca-39121e445a59, tags={ com.ludwize.animalcare.remind.ReminderWorker } ]
-65837:12-24 12:20:49.039   522   821 I ImeTracker: net.kravos.sharo:e6168567: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-65838:12-24 12:20:49.039   522   821 I ImeTracker: net.kravos.sharo:e6168567: onCancelled at PHASE_SERVER_SHOULD_HIDE
-65842:12-24 12:20:49.045   522  2453 D CoreBackPreview: Window{eaa5f9d u0 Splash Screen net.kravos.sharo EXITING}: Setting back callback null
-65843:12-24 12:20:49.046   522   902 W JobScheduler: Job didn't exist in JobStore: 8a08c82 {androidx.work.systemjobscheduler} #u0a192/0 @androidx.work.systemjobscheduler@net.kravos.sharo/androidx.work.impl.background.systemjob.SystemJobService
-65844:12-24 12:20:49.047   522  1917 W InputManager-JNI: Input channel object 'eaa5f9d Splash Screen net.kravos.sharo (client)' was disposed without first being removed with the input manager!
-65846:12-24 12:20:49.047  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
-65862:12-24 12:20:53.692  9692  9756 D ProfileInstaller: Installing profile for net.kravos.sharo
-65884:12-24 12:20:57.850  9776  9776 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-65885:12-24 12:20:57.854  9776  9776 I AndroidRuntime: Using default boot image
-65886:12-24 12:20:57.854  9776  9776 I AndroidRuntime: Leaving lock profiling enabled
-65899:12-24 12:20:57.949  9776  9776 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-65974:12-24 12:20:59.016  9776  9776 D AndroidRuntime: Shutting down VM
+1623:12-24 12:17:51.107  1046  1046 D CarrierSvcBindHelper: onPackageAdded: net.kravos.sharo
+1656:12-24 12:17:51.129   521   536 E JobScheduler.JobStatus: App net.kravos.sharo became active but still in NEVER bucket
+1663:12-24 12:17:51.136  2616  2738 D WM-WorkerWrapper: Delaying execution for com.ludwize.animalcare.remind.ReminderWorker because it is being executed before schedule.
+1675:12-24 12:17:51.144   521  1918 E JobScheduler.JobStatus: App net.kravos.sharo became active but still in NEVER bucket
+1676:12-24 12:17:51.146   521   521 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package net.kravos.sharo
+1679:12-24 12:17:51.147   521   521 D nativeloader: Configuring clns-18 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~yOijoC6hfDJEM337VRanvA==/net.kravos.sharo-mA3_oFWQB7ikyz-R2SCmkg==/lib/x86_64:/data/app/~~yOijoC6hfDJEM337VRanvA==/net.kravos.sharo-mA3_oFWQB7ikyz-R2SCmkg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+1683:12-24 12:17:51.154   832   832 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package net.kravos.sharo
+1800:12-24 12:17:51.421   834   834 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: net.kravos.sharo, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+2224:12-24 12:17:52.295  1046  1382 D ImsResolver: maybeAddedImsService, packageName: net.kravos.sharo
+2225:12-24 12:17:52.295  1046  1046 D CarrierSvcBindHelper: onPackageModified: net.kravos.sharo
+2227:12-24 12:17:52.297  1046  1382 D ImsResolver: maybeAddedImsService, packageName: net.kravos.sharo
+4129:12-24 12:17:55.302  2616  3379 D ProfileInstaller: Installing profile for net.kravos.sharo
+4321:12-24 12:17:55.557   521   550 W ProcessStats: Tracking association SourceState{a491911 net.kravos.sharo/10192 BTop #1090} whose proc state 2 is better than process ProcessState{28ef452 com.google.android.gms.persistent/10131 pkg=com.google.android.gms} proc state 4 (11053 skipped)
+4525:12-24 12:17:55.834  1610  1610 I AiAiEcho: AppFetcherImplV2 updateApps package:[net.kravos.sharo], userId:[0], reason:[package is added.].
+5367:12-24 12:17:56.916  1046  1046 D CarrierSvcBindHelper: onPackageModified: net.kravos.sharo
+5386:12-24 12:17:56.964  1046  1382 D ImsResolver: maybeAddedImsService, packageName: net.kravos.sharo
+5482:12-24 12:17:57.122  2616  2616 D WM-RescheduleReceiver: Received intent Intent { act=android.intent.action.BOOT_COMPLETED flg=0x89000010 cmp=net.kravos.sharo/androidx.work.impl.background.systemalarm.RescheduleReceiver (has extras) }
+7142:12-24 12:17:59.386  1610  1610 I AiAiEcho: AppFetcherImpl onPackageChanged net.kravos.sharo.
+7143:12-24 12:17:59.389  1610  2573 I AiAiEcho: AppIndexer Package:[net.kravos.sharo] UserProfile:[0] Enabled:[true].
+7144:12-24 12:17:59.391  1610  2573 I AiAiEcho: AppFetcherImplV2 updateApps package:[net.kravos.sharo], userId:[0], reason:[package is updated.].
+7259:12-24 12:17:59.671  3806  3806 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+7265:12-24 12:17:59.681  3806  3806 I AndroidRuntime: Using default boot image
+7266:12-24 12:17:59.681  3806  3806 I AndroidRuntime: Leaving lock profiling enabled
+7324:12-24 12:17:59.841  3806  3806 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+7967:12-24 12:18:00.797  1610  1610 I AiAiEcho: AppFetcherImpl onPackageChanged net.kravos.sharo.
+7971:12-24 12:18:00.799  1610  2817 I AiAiEcho: AppIndexer Package:[net.kravos.sharo] UserProfile:[0] Enabled:[true].
+7972:12-24 12:18:00.799  1610  2817 I AiAiEcho: AppFetcherImplV2 updateApps package:[net.kravos.sharo], userId:[0], reason:[package is updated.].
+8122:12-24 12:18:01.110  3806  3806 D AndroidRuntime: Shutting down VM
+8643:12-24 12:18:02.398  1464  3323 I BlockstoreStorage: Clearing Blockstore Data for package net.kravos.sharo [CONTEXT service_id=258 ]
+8723:12-24 12:18:02.793  1406  3226 I FontLog : Package net.kravos.sharo has no metadata [CONTEXT service_id=132 ]
+11114:12-24 12:18:06.833  4460  4460 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11117:12-24 12:18:06.844  4460  4460 I AndroidRuntime: Using default boot image
+11118:12-24 12:18:06.844  4460  4460 I AndroidRuntime: Leaving lock profiling enabled
+11199:12-24 12:18:07.121  4460  4460 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+15991:12-24 12:18:08.244  4460  4460 D AndroidRuntime: Shutting down VM
+16538:12-24 12:18:09.248   521  1831 D CoreBackPreview: Window{c3ca770 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@32a56e8, mPriority=0, mIsAnimationCallback=false}
+16560:12-24 12:18:09.554   521  1101 I ImeTracker: net.kravos.sharo:cc786c84: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+16561:12-24 12:18:09.554   521  1101 I ImeTracker: net.kravos.sharo:cc786c84: onCancelled at PHASE_SERVER_SHOULD_HIDE
+16565:12-24 12:18:09.559  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
+17546:12-24 12:18:11.615  4644  4644 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+17547:12-24 12:18:11.623  4644  4644 I AndroidRuntime: Using default boot image
+17548:12-24 12:18:11.623  4644  4644 I AndroidRuntime: Leaving lock profiling enabled
+17569:12-24 12:18:11.744  4644  4644 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+18085:12-24 12:18:12.853  4644  4644 D AndroidRuntime: Shutting down VM
+18680:12-24 12:18:13.783   521  1101 D CoreBackPreview: Window{c3ca770 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback null
+18681:12-24 12:18:13.786   521   535 W InputManager-JNI: Input channel object 'c3ca770 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity (client)' was disposed without first being removed with the input manager!
+18686:12-24 12:18:13.874  2616  2764 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+18687:12-24 12:18:13.877   521  1101 I ImeTracker: net.kravos.sharo:e9310685: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+18688:12-24 12:18:13.877   521  1101 I ImeTracker: net.kravos.sharo:e9310685: onCancelled at PHASE_SERVER_SHOULD_HIDE
+18692:12-24 12:18:13.879  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
+20759:12-24 12:18:21.047   521  1916 I ImeTracker: net.kravos.sharo:624222e5: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+20760:12-24 12:18:21.047   521  1916 I ImeTracker: net.kravos.sharo:624222e5: onCancelled at PHASE_SERVER_SHOULD_HIDE
+20763:12-24 12:18:21.049  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
+21785:12-24 12:18:24.165  4997  4997 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+21786:12-24 12:18:24.169  4997  4997 I AndroidRuntime: Using default boot image
+21787:12-24 12:18:24.169  4997  4997 I AndroidRuntime: Leaving lock profiling enabled
+21830:12-24 12:18:24.338  4997  4997 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+23361:12-24 12:18:25.475  4997  4997 D AndroidRuntime: Shutting down VM
+27165:12-24 12:18:31.498  5257  5257 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+27168:12-24 12:18:31.506  5257  5257 I AndroidRuntime: Using default boot image
+27169:12-24 12:18:31.506  5257  5257 I AndroidRuntime: Leaving lock profiling enabled
+27216:12-24 12:18:31.659  5257  5257 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+28235:12-24 12:18:32.696  5257  5257 D AndroidRuntime: Shutting down VM
+29443:12-24 12:18:38.148  5639  5639 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+29444:12-24 12:18:38.152  5639  5639 I AndroidRuntime: Using default boot image
+29445:12-24 12:18:38.152  5639  5639 I AndroidRuntime: Leaving lock profiling enabled
+29458:12-24 12:18:38.256  5639  5639 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+30186:12-24 12:18:39.346  5639  5639 D AndroidRuntime: Shutting down VM
+31386:12-24 12:18:47.135  5769  5769 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+31387:12-24 12:18:47.139  5769  5769 I AndroidRuntime: Using default boot image
+31388:12-24 12:18:47.139  5769  5769 I AndroidRuntime: Leaving lock profiling enabled
+31410:12-24 12:18:47.236  5769  5769 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+33112:12-24 12:18:48.287  5769  5769 D AndroidRuntime: Shutting down VM
+42273:12-24 12:18:53.744  5880  5880 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+42274:12-24 12:18:53.748  5880  5880 I AndroidRuntime: Using default boot image
+42275:12-24 12:18:53.748  5880  5880 I AndroidRuntime: Leaving lock profiling enabled
+42289:12-24 12:18:53.835  5880  5880 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+42361:12-24 12:18:54.864  5880  5880 D AndroidRuntime: Shutting down VM
+42434:12-24 12:19:00.243  5903  5903 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+42435:12-24 12:19:00.247  5903  5903 I AndroidRuntime: Using default boot image
+42436:12-24 12:19:00.247  5903  5903 I AndroidRuntime: Leaving lock profiling enabled
+42449:12-24 12:19:00.331  5903  5903 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+42521:12-24 12:19:01.372  5903  5903 D AndroidRuntime: Shutting down VM
+43411:12-24 12:19:23.870  6043  6043 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+43420:12-24 12:19:23.878  6043  6043 I AndroidRuntime: Using default boot image
+43421:12-24 12:19:23.878  6043  6043 I AndroidRuntime: Leaving lock profiling enabled
+43452:12-24 12:19:23.967  6043  6043 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+43509:12-24 12:19:25.001  6043  6043 D AndroidRuntime: Shutting down VM
+43600:12-24 12:19:28.089  6076  6076 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+43601:12-24 12:19:28.093  6076  6076 I AndroidRuntime: Using default boot image
+43602:12-24 12:19:28.093  6076  6076 I AndroidRuntime: Leaving lock profiling enabled
+43615:12-24 12:19:28.176  6076  6076 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+43709:12-24 12:19:29.205  6076  6076 D AndroidRuntime: Shutting down VM
+43787:12-24 12:19:30.084  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, false)
+43797:12-24 12:19:30.089  2616  2616 I ImeTracker: net.kravos.sharo:f4225463: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+43814:12-24 12:19:30.100  2616  2616 I ImeTracker: net.kravos.sharo:a8f8c332: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+43817:12-24 12:19:30.101  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, true)
+43821:12-24 12:19:30.102  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}]}, false)
+43840:12-24 12:19:30.145  1533  1533 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
+43893:12-24 12:19:30.170   521  2705 D CoreBackPreview: Window{dc29578 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bb67806, mPriority=0, mIsAnimationCallback=false}
+43924:12-24 12:19:30.235   521  1400 I ImeTracker: net.kravos.sharo:f4225463: onFailed at PHASE_WM_SHOW_IME_RUNNER
+44092:12-24 12:19:30.699  2616  2616 I ImeTracker: net.kravos.sharo:a8f8c332: onShown
+44115:12-24 12:19:30.763  2616  2616 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 11615, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@net.kravos.sharo>
+44176:12-24 12:19:33.333  6135  6135 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+44177:12-24 12:19:33.337  6135  6135 I AndroidRuntime: Using default boot image
+44178:12-24 12:19:33.337  6135  6135 I AndroidRuntime: Leaving lock profiling enabled
+44191:12-24 12:19:33.421  6135  6135 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+44248:12-24 12:19:34.454  6135  6135 D AndroidRuntime: Shutting down VM
+44348:12-24 12:19:35.396  2616  2616 I ImeTracker: net.kravos.sharo:850878e0: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+44349:12-24 12:19:35.397  2616  2616 I ImeTracker: net.kravos.sharo:cd01b762: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+44354:12-24 12:19:35.404  2616  2616 I ImeTracker: net.kravos.sharo:cd01b762: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+44361:12-24 12:19:35.408   521  1835 D CoreBackPreview: Window{dc29578 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1c946ae, mPriority=0, mIsAnimationCallback=false}
+44362:12-24 12:19:35.408  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, true)
+44366:12-24 12:19:35.413  2616  2616 I ImeTracker: net.kravos.sharo:3956ec6c: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+44367:12-24 12:19:35.413   521  1165 I ImeTracker: net.kravos.sharo:3956ec6c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+44368:12-24 12:19:35.413  2616  2616 I ImeTracker: net.kravos.sharo:850878e0: onHidden
+44370:12-24 12:19:35.479  2616  2616 W FrameTracker: Missed SF frame:UNKNOWN: 80, 11890, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@net.kravos.sharo>
+44391:12-24 12:19:39.595  6182  6182 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+44392:12-24 12:19:39.598  6182  6182 I AndroidRuntime: Using default boot image
+44393:12-24 12:19:39.598  6182  6182 I AndroidRuntime: Leaving lock profiling enabled
+44406:12-24 12:19:39.680  6182  6182 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+44452:12-24 12:19:40.703  6182  6182 D AndroidRuntime: Shutting down VM
+44551:12-24 12:19:43.786  6211  6211 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+44552:12-24 12:19:43.790  6211  6211 I AndroidRuntime: Using default boot image
+44553:12-24 12:19:43.790  6211  6211 I AndroidRuntime: Leaving lock profiling enabled
+44566:12-24 12:19:43.873  6211  6211 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+44617:12-24 12:19:44.908  6211  6211 D AndroidRuntime: Shutting down VM
+44877:12-24 12:19:45.802  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, true)
+44881:12-24 12:19:45.803  2616  2616 I ImeTracker: net.kravos.sharo:8d89cf81: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+44884:12-24 12:19:45.806  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}]}, false)
+44888:12-24 12:19:45.810  2616  2616 I ImeTracker: net.kravos.sharo:1b955fbe: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+44891:12-24 12:19:45.811  1533  1533 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
+44954:12-24 12:19:45.853   521   900 D CoreBackPreview: Window{dc29578 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@49a452c, mPriority=0, mIsAnimationCallback=false}
+44955:12-24 12:19:45.853   521   900 I ImeTracker: net.kravos.sharo:8d89cf81: onFailed at PHASE_WM_SHOW_IME_RUNNER
+44994:12-24 12:19:45.898  2616  2616 I ImeTracker: net.kravos.sharo:1b955fbe: onShown
+45026:12-24 12:19:45.962  2616  2616 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 12117, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@net.kravos.sharo>
+45041:12-24 12:19:47.976  6245  6245 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+45042:12-24 12:19:47.980  6245  6245 I AndroidRuntime: Using default boot image
+45043:12-24 12:19:47.980  6245  6245 I AndroidRuntime: Leaving lock profiling enabled
+45056:12-24 12:19:48.070  6245  6245 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+45112:12-24 12:19:49.110  6245  6245 D AndroidRuntime: Shutting down VM
+45190:12-24 12:19:50.012  2616  2616 I ImeTracker: net.kravos.sharo:7ce86408: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+45191:12-24 12:19:50.013  2616  2616 I ImeTracker: net.kravos.sharo:2f8b369e: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+45200:12-24 12:19:50.023  2616  2616 I ImeTracker: net.kravos.sharo:2f8b369e: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+45202:12-24 12:19:50.024   521   821 D CoreBackPreview: Window{dc29578 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1e835b5, mPriority=0, mIsAnimationCallback=false}
+45203:12-24 12:19:50.025  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, true)
+45207:12-24 12:19:50.029  2616  2616 I ImeTracker: net.kravos.sharo:54d016c6: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+45208:12-24 12:19:50.032   521  1826 I ImeTracker: net.kravos.sharo:54d016c6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+45209:12-24 12:19:50.032  2616  2616 I ImeTracker: net.kravos.sharo:7ce86408: onHidden
+45211:12-24 12:19:50.095  2616  2616 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 12409, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@net.kravos.sharo>
+45324:12-24 12:19:56.233  6288  6288 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+45325:12-24 12:19:56.237  6288  6288 I AndroidRuntime: Using default boot image
+45326:12-24 12:19:56.237  6288  6288 I AndroidRuntime: Leaving lock profiling enabled
+45342:12-24 12:19:56.322  6288  6288 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+45389:12-24 12:19:57.353  6288  6288 D AndroidRuntime: Shutting down VM
+45778:12-24 12:19:59.151   521   539 V WindowManager:     info={id=9 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9dcba6f Task{bade6a5 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x7d226fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{4bacad1 token=android.os.Binder@16085f8})/@0x18aa3dd sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+45851:12-24 12:20:02.448  6350  6350 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+45852:12-24 12:20:02.452  6350  6350 I AndroidRuntime: Using default boot image
+45853:12-24 12:20:02.452  6350  6350 I AndroidRuntime: Leaving lock profiling enabled
+45866:12-24 12:20:02.543  6350  6350 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+45913:12-24 12:20:03.576  6350  6350 D AndroidRuntime: Shutting down VM
+46197:12-24 12:20:06.699  6396  6396 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+46198:12-24 12:20:06.703  6396  6396 I AndroidRuntime: Using default boot image
+46199:12-24 12:20:06.703  6396  6396 I AndroidRuntime: Leaving lock profiling enabled
+46212:12-24 12:20:06.787  6396  6396 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+46262:12-24 12:20:07.819  6396  6396 D AndroidRuntime: Shutting down VM
+46403:12-24 12:20:15.484  6436  6436 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+46404:12-24 12:20:15.488  6436  6436 I AndroidRuntime: Using default boot image
+46405:12-24 12:20:15.488  6436  6436 I AndroidRuntime: Leaving lock profiling enabled
+46418:12-24 12:20:15.573  6436  6436 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+46468:12-24 12:20:16.605  6436  6436 D AndroidRuntime: Shutting down VM
+46570:12-24 12:20:17.542   521   539 V WindowManager:     info={id=10 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9dcba6f Task{bade6a5 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x7d226fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{4bacad1 token=android.os.Binder@16085f8})/@0x18aa3dd sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+46619:12-24 12:20:21.697  6471  6471 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+46620:12-24 12:20:21.701  6471  6471 I AndroidRuntime: Using default boot image
+46621:12-24 12:20:21.701  6471  6471 I AndroidRuntime: Leaving lock profiling enabled
+46634:12-24 12:20:21.784  6471  6471 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+46681:12-24 12:20:22.804  6471  6471 D AndroidRuntime: Shutting down VM
+46867:12-24 12:20:30.480  6531  6531 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+46868:12-24 12:20:30.484  6531  6531 I AndroidRuntime: Using default boot image
+46869:12-24 12:20:30.484  6531  6531 I AndroidRuntime: Leaving lock profiling enabled
+46882:12-24 12:20:30.569  6531  6531 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+46988:12-24 12:20:31.605  6531  6531 D AndroidRuntime: Shutting down VM
+47020:12-24 12:20:34.701  6559  6559 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+47021:12-24 12:20:34.705  6559  6559 I AndroidRuntime: Using default boot image
+47022:12-24 12:20:34.705  6559  6559 I AndroidRuntime: Leaving lock profiling enabled
+47035:12-24 12:20:34.789  6559  6559 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+47093:12-24 12:20:35.823  6559  6559 D AndroidRuntime: Shutting down VM
+47186:12-24 12:20:43.472  6600  6600 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+47187:12-24 12:20:43.476  6600  6600 I AndroidRuntime: Using default boot image
+47188:12-24 12:20:43.476  6600  6600 I AndroidRuntime: Leaving lock profiling enabled
+47201:12-24 12:20:43.561  6600  6600 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+47247:12-24 12:20:44.587  6600  6600 D AndroidRuntime: Shutting down VM
+47361:12-24 12:20:45.530   521   539 V WindowManager:     info={id=11 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9dcba6f Task{bade6a5 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x7d226fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{4bacad1 token=android.os.Binder@16085f8})/@0x18aa3dd sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+47401:12-24 12:20:50.681  6644  6644 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+47402:12-24 12:20:50.685  6644  6644 I AndroidRuntime: Using default boot image
+47403:12-24 12:20:50.685  6644  6644 I AndroidRuntime: Leaving lock profiling enabled
+47416:12-24 12:20:50.766  6644  6644 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+47520:12-24 12:20:51.801  6644  6644 D AndroidRuntime: Shutting down VM
+47571:12-24 12:21:01.312  6682  6682 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+47572:12-24 12:21:01.315  6682  6682 I AndroidRuntime: Using default boot image
+47573:12-24 12:21:01.315  6682  6682 I AndroidRuntime: Leaving lock profiling enabled
+47587:12-24 12:21:01.401  6682  6682 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+47644:12-24 12:21:02.432  6682  6682 D AndroidRuntime: Shutting down VM
+47739:12-24 12:21:03.371   521   539 V WindowManager:     info={id=12 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9dcba6f Task{bade6a5 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x7d226fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{4bacad1 token=android.os.Binder@16085f8})/@0x18aa3dd sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+47785:12-24 12:21:07.515  6717  6717 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+47786:12-24 12:21:07.519  6717  6717 I AndroidRuntime: Using default boot image
+47787:12-24 12:21:07.519  6717  6717 I AndroidRuntime: Leaving lock profiling enabled
+47800:12-24 12:21:07.599  6717  6717 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+47846:12-24 12:21:08.623  6717  6717 D AndroidRuntime: Shutting down VM
+47998:12-24 12:21:23.157  6772  6772 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+47999:12-24 12:21:23.160  6772  6772 I AndroidRuntime: Using default boot image
+48000:12-24 12:21:23.160  6772  6772 I AndroidRuntime: Leaving lock profiling enabled
+48013:12-24 12:21:23.242  6772  6772 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+48075:12-24 12:21:24.268  6772  6772 D AndroidRuntime: Shutting down VM
+48224:12-24 12:21:25.206   521   539 V WindowManager:     info={id=13 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9dcba6f Task{bade6a5 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x7d226fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{4bacad1 token=android.os.Binder@16085f8})/@0x18aa3dd sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+48268:12-24 12:21:27.240  6803  6803 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+48269:12-24 12:21:27.243  6803  6803 I AndroidRuntime: Using default boot image
+48270:12-24 12:21:27.243  6803  6803 I AndroidRuntime: Leaving lock profiling enabled
+48284:12-24 12:21:27.329  6803  6803 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+48348:12-24 12:21:28.372  6803  6803 D AndroidRuntime: Shutting down VM
+48454:12-24 12:21:31.343  6831  6831 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+48455:12-24 12:21:31.346  6831  6831 I AndroidRuntime: Using default boot image
+48456:12-24 12:21:31.346  6831  6831 I AndroidRuntime: Leaving lock profiling enabled
+48469:12-24 12:21:31.429  6831  6831 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+48516:12-24 12:21:32.456  6831  6831 D AndroidRuntime: Shutting down VM
+48604:12-24 12:21:35.826  6856  6856 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+48605:12-24 12:21:35.830  6856  6856 I AndroidRuntime: Using default boot image
+48606:12-24 12:21:35.830  6856  6856 I AndroidRuntime: Leaving lock profiling enabled
+48620:12-24 12:21:35.919  6856  6856 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+48673:12-24 12:21:36.951  6856  6856 D AndroidRuntime: Shutting down VM
+48749:12-24 12:21:40.314  6880  6880 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+48750:12-24 12:21:40.318  6880  6880 I AndroidRuntime: Using default boot image
+48751:12-24 12:21:40.318  6880  6880 I AndroidRuntime: Leaving lock profiling enabled
+48764:12-24 12:21:40.400  6880  6880 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+48814:12-24 12:21:41.435  6880  6880 D AndroidRuntime: Shutting down VM
+48895:12-24 12:21:44.793  6906  6906 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+48896:12-24 12:21:44.797  6906  6906 I AndroidRuntime: Using default boot image
+48897:12-24 12:21:44.797  6906  6906 I AndroidRuntime: Leaving lock profiling enabled
+48910:12-24 12:21:44.878  6906  6906 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+48962:12-24 12:21:45.901  6906  6906 D AndroidRuntime: Shutting down VM
+49040:12-24 12:21:49.259  6931  6931 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+49041:12-24 12:21:49.263  6931  6931 I AndroidRuntime: Using default boot image
+49042:12-24 12:21:49.263  6931  6931 I AndroidRuntime: Leaving lock profiling enabled
+49055:12-24 12:21:49.346  6931  6931 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+49102:12-24 12:21:50.369  6931  6931 D AndroidRuntime: Shutting down VM
+49195:12-24 12:21:54.278  6965  6965 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+49196:12-24 12:21:54.282  6965  6965 I AndroidRuntime: Using default boot image
+49197:12-24 12:21:54.282  6965  6965 I AndroidRuntime: Leaving lock profiling enabled
+49210:12-24 12:21:54.366  6965  6965 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+49261:12-24 12:21:55.389  6965  6965 D AndroidRuntime: Shutting down VM
+49356:12-24 12:21:56.268   832   878 V WindowManagerShell: Transition requested: android.os.BinderProxy@5cf3136 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity } baseActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} numActivities=2 lastActiveTime=282953 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@ffa9837} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{99dc1a4 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+49358:12-24 12:21:56.269  2616  2616 I AnimalOS: shelters open: https://sharo.kravos.net/azili/
+49571:12-24 12:21:56.728   521   539 V WindowManager: Sent Transition #14 createdAt=12-24 12:21:56.264 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity } baseActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} numActivities=2 lastActiveTime=282953 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{2d91fb5 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+49573:12-24 12:21:56.728   521   539 V WindowManager:     info={id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{919d64a Task{8b70dcf #10 type=standard A=10150:com.android.chrome}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=10)/@0x20dd29f sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+49917:12-24 12:22:03.658   832   878 V WindowManagerShell: Transition requested: android.os.BinderProxy@7c829de TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity } baseActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} topActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} origActivity=null realActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} numActivities=1 lastActiveTime=283003 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@cafa7bf} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{8a0ce8c com.ludwize.animalcare.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+49918:12-24 12:22:03.658   521  2540 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+49919:12-24 12:22:03.661   832   878 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}
+49923:12-24 12:22:03.673   521  1400 D CoreBackPreview: Window{f45ae5b u0 Splash Screen net.kravos.sharo}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ba6d537, mPriority=0, mIsAnimationCallback=false}
+49925:12-24 12:22:03.702   521   539 V WindowManager: Sent Transition #15 createdAt=12-24 12:22:03.651 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity } baseActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} topActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} origActivity=null realActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} numActivities=1 lastActiveTime=283003 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{be8194e com.ludwize.animalcare.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+49945:12-24 12:22:03.703   521   539 V WindowManager:     info={id=15 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{919d64a Task{8b70dcf #10 type=standard A=10150:com.android.chrome}}} m=TO_BACK f=NONE leash=Surface(name=Task=10)/@0x20dd29f sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+49957:12-24 12:22:03.737   521   594 I ImeTracker: net.kravos.sharo:899a686a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+49959:12-24 12:22:03.737   521   594 I ImeTracker: net.kravos.sharo:899a686a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+49960:12-24 12:22:03.737   521  2705 W InputManager-JNI: Input channel object 'f45ae5b Splash Screen net.kravos.sharo (client)' was disposed without first being removed with the input manager!
+49961:12-24 12:22:03.738   521  2540 D CoreBackPreview: Window{f45ae5b u0 Splash Screen net.kravos.sharo EXITING}: Setting back callback null
+49964:12-24 12:22:03.739  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
+50101:12-24 12:22:14.388  7238  7238 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+50102:12-24 12:22:14.392  7238  7238 I AndroidRuntime: Using default boot image
+50103:12-24 12:22:14.392  7238  7238 I AndroidRuntime: Leaving lock profiling enabled
+50116:12-24 12:22:14.484  7238  7238 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+50171:12-24 12:22:15.517  7238  7238 D AndroidRuntime: Shutting down VM
+50243:12-24 12:22:16.385  2616  2616 I ActivityThread: Schedule relaunch activity: com.ludwize.animalcare.ui.MainActivity
+50245:12-24 12:22:16.391   521  1165 D CoreBackPreview: Window{dc29578 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback null
+50248:12-24 12:22:16.421   521  1165 I WindowManager: finishDrawing of relaunch: Window{dc29578 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} 35ms
+50275:12-24 12:22:22.583  7271  7271 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+50276:12-24 12:22:22.586  7271  7271 I AndroidRuntime: Using default boot image
+50277:12-24 12:22:22.586  7271  7271 I AndroidRuntime: Leaving lock profiling enabled
+50290:12-24 12:22:22.663  7271  7271 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+50398:12-24 12:22:23.704  7271  7271 D AndroidRuntime: Shutting down VM
+50455:12-24 12:22:24.645   521   539 V WindowManager:     info={id=16 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9dcba6f Task{bade6a5 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x7d226fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{4bacad1 token=android.os.Binder@16085f8})/@0x18aa3dd sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+50538:12-24 12:22:28.795  7306  7306 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+50539:12-24 12:22:28.799  7306  7306 I AndroidRuntime: Using default boot image
+50540:12-24 12:22:28.799  7306  7306 I AndroidRuntime: Leaving lock profiling enabled
+50603:12-24 12:22:28.883  7306  7306 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+50651:12-24 12:22:29.917  7306  7306 D AndroidRuntime: Shutting down VM
+50767:12-24 12:22:39.558  7359  7359 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+50768:12-24 12:22:39.561  7359  7359 I AndroidRuntime: Using default boot image
+50769:12-24 12:22:39.561  7359  7359 I AndroidRuntime: Leaving lock profiling enabled
+50782:12-24 12:22:39.641  7359  7359 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+50886:12-24 12:22:40.673  7359  7359 D AndroidRuntime: Shutting down VM
+50948:12-24 12:22:41.592   521   539 V WindowManager:     info={id=17 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9dcba6f Task{bade6a5 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x7d226fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{4bacad1 token=android.os.Binder@16085f8})/@0x18aa3dd sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+50992:12-24 12:22:45.736  7400  7400 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+50993:12-24 12:22:45.739  7400  7400 I AndroidRuntime: Using default boot image
+50994:12-24 12:22:45.739  7400  7400 I AndroidRuntime: Leaving lock profiling enabled
+51007:12-24 12:22:45.817  7400  7400 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+51059:12-24 12:22:46.856  7400  7400 D AndroidRuntime: Shutting down VM
+51157:12-24 12:22:47.771   521   539 V WindowManager:     info={id=18 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9dcba6f Task{bade6a5 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x7d226fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{4bacad1 token=android.os.Binder@16085f8})/@0x18aa3dd sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+52297:12-24 12:22:51.917  7449  7449 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+52298:12-24 12:22:51.919  7449  7449 I AndroidRuntime: Using default boot image
+52299:12-24 12:22:51.919  7449  7449 I AndroidRuntime: Leaving lock profiling enabled
+52312:12-24 12:22:51.994  7449  7449 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+52374:12-24 12:22:53.017  7449  7449 D AndroidRuntime: Shutting down VM
+52470:12-24 12:22:53.942   521   539 V WindowManager:     info={id=19 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9dcba6f Task{bade6a5 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x7d226fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{4bacad1 token=android.os.Binder@16085f8})/@0x18aa3dd sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+53024:12-24 12:23:00.521  7687  7687 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+53025:12-24 12:23:00.525  7687  7687 I AndroidRuntime: Using default boot image
+53026:12-24 12:23:00.525  7687  7687 I AndroidRuntime: Leaving lock profiling enabled
+53052:12-24 12:23:00.605  7687  7687 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+53129:12-24 12:23:01.638  7687  7687 D AndroidRuntime: Shutting down VM
+53218:12-24 12:23:04.983  7751  7751 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+53219:12-24 12:23:04.986  7751  7751 I AndroidRuntime: Using default boot image
+53220:12-24 12:23:04.986  7751  7751 I AndroidRuntime: Leaving lock profiling enabled
+53233:12-24 12:23:05.063  7751  7751 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+53319:12-24 12:23:06.095  7751  7751 D AndroidRuntime: Shutting down VM
+53401:12-24 12:23:18.565  7820  7820 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+53402:12-24 12:23:18.568  7820  7820 I AndroidRuntime: Using default boot image
+53403:12-24 12:23:18.568  7820  7820 I AndroidRuntime: Leaving lock profiling enabled
+53416:12-24 12:23:18.645  7820  7820 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+53471:12-24 12:23:19.678  7820  7820 D AndroidRuntime: Shutting down VM
+53677:12-24 12:23:20.610   521   539 V WindowManager:     info={id=20 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9dcba6f Task{bade6a5 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x7d226fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{4bacad1 token=android.os.Binder@16085f8})/@0x18aa3dd sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+53722:12-24 12:23:22.633  7852  7852 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+53723:12-24 12:23:22.636  7852  7852 I AndroidRuntime: Using default boot image
+53724:12-24 12:23:22.636  7852  7852 I AndroidRuntime: Leaving lock profiling enabled
+53737:12-24 12:23:22.713  7852  7852 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+53796:12-24 12:23:23.746  7852  7852 D AndroidRuntime: Shutting down VM
+53892:12-24 12:23:24.665   521   539 V WindowManager:     info={id=21 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9dcba6f Task{bade6a5 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x7d226fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{4bacad1 token=android.os.Binder@16085f8})/@0x18aa3dd sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+53946:12-24 12:23:28.704  7885  7885 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+53947:12-24 12:23:28.707  7885  7885 I AndroidRuntime: Using default boot image
+53948:12-24 12:23:28.707  7885  7885 I AndroidRuntime: Leaving lock profiling enabled
+53961:12-24 12:23:28.783  7885  7885 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+54070:12-24 12:23:29.825  7885  7885 D AndroidRuntime: Shutting down VM
+54108:12-24 12:23:34.888  7917  7917 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+54109:12-24 12:23:34.891  7917  7917 I AndroidRuntime: Using default boot image
+54110:12-24 12:23:34.891  7917  7917 I AndroidRuntime: Leaving lock profiling enabled
+54123:12-24 12:23:34.970  7917  7917 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+54182:12-24 12:23:36.008  7917  7917 D AndroidRuntime: Shutting down VM
+54270:12-24 12:23:36.936   521   539 V WindowManager:     info={id=22 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9dcba6f Task{bade6a5 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x7d226fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{4bacad1 token=android.os.Binder@16085f8})/@0x18aa3dd sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+56195:12-24 12:23:41.107  8050  8050 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+56196:12-24 12:23:41.112  8050  8050 I AndroidRuntime: Using default boot image
+56197:12-24 12:23:41.112  8050  8050 I AndroidRuntime: Leaving lock profiling enabled
+56211:12-24 12:23:41.213  8050  8050 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+56320:12-24 12:23:42.238  8050  8050 D AndroidRuntime: Shutting down VM
+56417:12-24 12:23:43.172   521   539 V WindowManager:     info={id=23 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9dcba6f Task{bade6a5 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x7d226fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{4bacad1 token=android.os.Binder@16085f8})/@0x18aa3dd sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+56452:12-24 12:23:45.211  8082  8082 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+56453:12-24 12:23:45.214  8082  8082 I AndroidRuntime: Using default boot image
+56454:12-24 12:23:45.214  8082  8082 I AndroidRuntime: Leaving lock profiling enabled
+56467:12-24 12:23:45.297  8082  8082 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+56527:12-24 12:23:46.331  8082  8082 D AndroidRuntime: Shutting down VM
+56613:12-24 12:23:50.220   521   946 D JobScheduler: executeRunCommand(): net.kravos.sharo/null/0 0 s=false f=true
+56614:12-24 12:23:50.234   521   946 D JobScheduler: executeRunCommand(): net.kravos.sharo/null/0 1 s=false f=true
+56615:12-24 12:23:50.247   521   946 D JobScheduler: executeRunCommand(): net.kravos.sharo/null/0 2 s=false f=true
+56616:12-24 12:23:50.260   521   946 D JobScheduler: executeRunCommand(): net.kravos.sharo/null/0 3 s=false f=true
+56617:12-24 12:23:50.272   521   946 D JobScheduler: executeRunCommand(): net.kravos.sharo/null/0 4 s=false f=true
+56618:12-24 12:23:50.284   521   946 D JobScheduler: executeRunCommand(): net.kravos.sharo/null/0 5 s=false f=true
+56619:12-24 12:23:50.296   521   946 D JobScheduler: executeRunCommand(): net.kravos.sharo/null/0 6 s=false f=true
+56664:12-24 12:23:56.358   521  1916 I ActivityManager: Force stopping net.kravos.sharo appid=10192 user=0: clear data
+56665:12-24 12:23:56.359   521  1916 I ActivityManager: Killing 2616:net.kravos.sharo/u0a192 (adj 0): stop net.kravos.sharo due to clear data
+56666:12-24 12:23:56.359   521  1916 I ActivityManager: Killing 4734:com.android.intentresolver/u0a92 (adj 999): depends on provider net.kravos.sharo/androidx.core.content.FileProvider in dying proc net.kravos.sharo (adj -10000)
+56673:12-24 12:23:56.360   521  1916 W ActivityTaskManager: Force removing ActivityRecord{5067e55 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity t8 f}}: app died, no saved state
+56674:12-24 12:23:56.362   832   878 V WindowManagerShell: Transition requested: android.os.BinderProxy@7f12b49 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} numActivities=0 lastActiveTime=290353 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@55dc4e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+56686:12-24 12:23:56.395   521   946 I WindowManager: WIN DEATH: Window{dc29578 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}
+56687:12-24 12:23:56.396   521  1290 I ImeTracker: net.kravos.sharo:c00a04ee: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+56688:12-24 12:23:56.396   521  1290 I ImeTracker: net.kravos.sharo:c00a04ee: onCancelled at PHASE_SERVER_SHOULD_HIDE
+56692:12-24 12:23:56.398   521   946 W InputManager-JNI: Input channel object 'dc29578 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity (client)' was disposed without first being removed with the input manager!
+56698:12-24 12:23:56.408   521   536 V ActivityManager: Got obituary of 2616:net.kravos.sharo
+56703:12-24 12:23:56.411   521   550 I ActivityManager: Force stopping net.kravos.sharo appid=10192 user=-1: clearApplicationUserData
+56705:12-24 12:23:56.411   521   550 I WindowManager:   Force removing ActivityRecord{5067e55 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity t8 f} isExiting}
+56706:12-24 12:23:56.411   521   550 W WindowManager: removeAppToken: Attempted to remove non-existing token: Token{a6ae037 ActivityRecord{5067e55 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity t8 f} isExiting}}
+56723:12-24 12:23:56.432   521   543 W WindowManager: Failed to deliver inset control state change to w=Window{dc29578 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity EXITING}
+56762:12-24 12:23:56.529  1046  1046 D CarrierSvcBindHelper: onHandleForceStop: [net.kravos.sharo]
+56823:12-24 12:23:56.623  1608  2454 D MediaProvider: Deleted 0 Android/media items belonging to net.kravos.sharo on /data/user/0/com.google.android.providers.media.module/databases/external.db
+56825:12-24 12:23:56.628  5421  5501 I Icing   : doRemovePackageData net.kravos.sharo
+56830:12-24 12:23:56.641   521  1101 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+56832:12-24 12:23:56.642  1608  2454 D MediaGrants: Removed 0 media_grants for 0 user for net.kravos.sharo. Reason: Package orphaned
+56839:12-24 12:23:56.704   521   551 I ActivityManager: Start proc 8225:net.kravos.sharo/u0a192 for next-top-activity {net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}
+56842:12-24 12:23:56.706   521   888 D CoreBackPreview: Window{30e0af8 u0 Splash Screen net.kravos.sharo}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b180937, mPriority=0, mIsAnimationCallback=false}
+56844:12-24 12:23:56.714   834   834 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for net.kravos.sharo for u0
+56849:12-24 12:23:56.758   521   543 W WindowManager: Failed to deliver inset control state change to w=Window{dc29578 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity EXITING}
+56871:12-24 12:23:56.758   521   539 V WindowManager: Sent Transition #24 createdAt=12-24 12:23:56.360 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity} numActivities=0 lastActiveTime=290353 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+56873:12-24 12:23:56.759   521   539 V WindowManager:     info={id=24 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{7c8ce6c Task{8dde95e #11 type=standard A=10192:net.kravos.sharo}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=11)/@0xf0ac179 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ba23c49 Task{e339936 #8 type=standard A=10192:net.kravos.sharo}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x30a684d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+56895:12-24 12:23:56.767   521   888 W WindowManager: Exception thrown during dispatchAppVisibility Window{dc29578 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity EXITING}
+56914:12-24 12:23:56.768   521   888 W WindowManager: Failed to deliver inset control state change to w=Window{dc29578 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity EXITING}
+56956:12-24 12:23:56.774  8225  8225 D nativeloader: Configuring clns-6 for other apk /data/app/~~yOijoC6hfDJEM337VRanvA==/net.kravos.sharo-mA3_oFWQB7ikyz-R2SCmkg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~yOijoC6hfDJEM337VRanvA==/net.kravos.sharo-mA3_oFWQB7ikyz-R2SCmkg==/lib/x86_64:/data/app/~~yOijoC6hfDJEM337VRanvA==/net.kravos.sharo-mA3_oFWQB7ikyz-R2SCmkg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/net.kravos.sharo
+56960:12-24 12:23:56.779  8225  8225 V GraphicsEnvironment: ANGLE GameManagerService for net.kravos.sharo: false
+56961:12-24 12:23:56.779  8225  8225 V GraphicsEnvironment: net.kravos.sharo is not listed in per-application setting
+56988:12-24 12:23:56.841   521  1826 D CoreBackPreview: Window{2add488 u0 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6727059, mPriority=0, mIsAnimationCallback=false}
+56993:12-24 12:23:57.134   521   539 I ActivityTaskManager: Displayed net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity for user 0: +502ms
+56994:12-24 12:23:57.135  8225  8225 D WM-WorkerWrapper: Starting work for com.ludwize.animalcare.remind.ReminderWorker
+56999:12-24 12:23:57.140  8225  8251 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ec252d1c-5a13-4224-a26f-0e60bc93f7de, tags={ com.ludwize.animalcare.remind.ReminderWorker } ]
+57007:12-24 12:23:57.152   521  1916 I ImeTracker: net.kravos.sharo:b81675b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+57008:12-24 12:23:57.152   521  1916 I ImeTracker: net.kravos.sharo:b81675b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+57010:12-24 12:23:57.153   521  1916 W InputManager-JNI: Input channel object '30e0af8 Splash Screen net.kravos.sharo (client)' was disposed without first being removed with the input manager!
+57011:12-24 12:23:57.154   521  1101 D CoreBackPreview: Window{30e0af8 u0 Splash Screen net.kravos.sharo EXITING}: Setting back callback null
+57014:12-24 12:23:57.155  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.kravos.sharo fieldId=0 fieldName=null extras=null}, false)
+57024:12-24 12:23:57.401   521   542 I ActivityTaskManager: Destroy timeout of remove-task, attempt to kill Task{e339936 #8 type=standard A=10192:net.kravos.sharo}
+57044:12-24 12:24:01.402   521   888 W ProcessStats: Tracking association SourceState{a491911 net.kravos.sharo/10192 BTop #12839} whose proc state 2 is better than process ProcessState{28ef452 com.google.android.gms.persistent/10131 pkg=com.google.android.gms} proc state 4 (551 skipped)
+57046:12-24 12:24:02.378  8225  8262 D ProfileInstaller: Installing profile for net.kravos.sharo
+57065:12-24 12:24:05.885  8278  8278 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+57066:12-24 12:24:05.889  8278  8278 I AndroidRuntime: Using default boot image
+57067:12-24 12:24:05.889  8278  8278 I AndroidRuntime: Leaving lock profiling enabled
+57080:12-24 12:24:05.969  8278  8278 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+57146:12-24 12:24:07.012  8278  8278 D AndroidRuntime: Shutting down VM
