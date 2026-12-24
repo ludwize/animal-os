@@ -71,6 +71,8 @@ PY
 }
 
 scroll() { adb shell input swipe $((W / 2)) $((H * 3 / 4)) $((W / 2)) $((H / 4)) 400; sleep 2; }
+# back to the top of a scrolled page (Settings keeps its scroll position between tabs)
+scroll_top() { for k in 1 2 3 4 5 6; do adb shell input swipe $((W / 2)) $((H / 4)) $((W / 2)) $((H * 3 / 4)) 200; done; sleep 2; }
 back() { adb shell input keyevent KEYCODE_BACK; sleep 2; }
 scroll_up() { adb shell input swipe $((W / 2)) $((H / 4)) $((W / 2)) $((H * 3 / 4)) 400; sleep 1; }
 # scroll down (small steps) until a text is on screen, without tapping it
@@ -202,6 +204,7 @@ sleep 2
 for i in 1 2 3 4 5 6; do scroll_up; done
 
 # --- English: switch the app language, check the main screens
+scroll_top
 tap_text "English"
 sleep 4
 shot 70-settings-en
@@ -239,6 +242,60 @@ tap_text "Settings"
 tap_text "Shelter or rescue centre"
 sleep 1
 
+# --- Spanish, Italian, French on a small phone screen (about 360 dp wide), so long words that break buttons show up
+adb shell wm size 720x1280
+adb shell wm density 320
+sleep 4
+PREV_ANIMALS="Animals"; PREV_SETTINGS="Settings"
+found_last() { ! tail -1 "$OUT/steps.txt" | grep -q "NOT FOUND"; }
+lang_pass() {
+  local code=$1 chip=$2 animals=$3 reminders=$4 cases=$5 settings=$6 share=$7 pdf=$8
+  # reopen Settings from the top so the language chips can be found
+  tap_text "$PREV_ANIMALS"
+  tap_text "$PREV_SETTINGS"
+  sleep 2
+  scroll_top
+  tap_find "$chip"
+  sleep 4
+  shot "a0-$code-settings"
+  scroll; shot "a1-$code-settings-scroll"
+  scroll; shot "a2-$code-settings-scroll"
+  tap_text "$animals"
+  sleep 2
+  shot "b0-$code-animals"
+  tap_text "Lola"
+  sleep 2
+  shot "b1-$code-lola"
+  tap_text "$share"
+  if found_last; then
+    shot "b4-$code-share-dialog"
+    tap_text "$pdf"
+    if found_last; then sleep 5; shot "b5-$code-pdf-share"; back; else back; fi
+  fi
+  scroll; shot "b2-$code-lola-scroll"
+  scroll; shot "b3-$code-lola-scroll"
+  back
+  tap_text "$reminders"
+  sleep 2
+  shot "c0-$code-reminders"
+  scroll; shot "c1-$code-reminders-scroll"
+  tap_text "$cases"
+  sleep 2
+  shot "d0-$code-cases"
+  tap_text "Povreda noge"
+  if found_last; then shot "d1-$code-case-detail"; back; fi
+  tap_text "$settings"
+  sleep 2
+  PREV_ANIMALS=$animals; PREV_SETTINGS=$settings
+  echo "language pass $code done" >> "$OUT/steps.txt"
+}
+lang_pass es "Español" "Animales" "Recordatorios" "Casos" "Ajustes" "Compartir historial" "Documento PDF"
+lang_pass it "Italiano" "Animali" "Promemoria" "Casi" "Impostazioni" "Condividi libretto" "Documento PDF"
+lang_pass fr "Français" "Animaux" "Rappels" "Dossiers" "Paramètres" "Partager le carnet" "Document PDF"
+adb shell wm size reset
+adb shell wm density reset
+sleep 3
+
 # --- notifications: the demo has an overdue reminder; run the WorkManager safety net once
 adb shell cmd jobscheduler run -f $PKG 0 >/dev/null 2>&1 || true
 for j in 1 2 3 4 5 6; do adb shell cmd jobscheduler run -f $PKG $j >/dev/null 2>&1 || true; done
@@ -263,10 +320,12 @@ PID=$(adb shell pidof $PKG | tr -d '\r')
 echo "pid=$PID" > "$OUT/status.txt"
 adb logcat -d > "$OUT/logcat.txt"
 grep -n -A 40 "FATAL EXCEPTION" "$OUT/logcat.txt" > "$OUT/crash.txt" || true
+grep -E "pdf ok|pdf failed" "$OUT/logcat.txt" > "$OUT/pdf-all.txt" || true
 grep -n -E "AnimalOS|AndroidRuntime|com.ludwize|net.kravos.sharo" "$OUT/logcat.txt" | tail -400 > "$OUT/app-log.txt" || true
 if [ -s "$OUT/crash.txt" ]; then echo "CRASH" >> "$OUT/status.txt"; fi
 rm -f "$OUT/logcat.txt" "$OUT/ui.xml" "$OUT/tap.txt"
 cat "$OUT/status.txt" "$OUT/steps.txt"
 echo "--- vet pdf:"; cat "$OUT/pdf.txt" 2>/dev/null
 echo "--- shelters link:"; cat "$OUT/shelters-open.txt" 2>/dev/null
+echo "--- vet pdf, all languages:"; cat "$OUT/pdf-all.txt" 2>/dev/null
 exit 0

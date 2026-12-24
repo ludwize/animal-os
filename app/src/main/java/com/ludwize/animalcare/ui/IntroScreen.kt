@@ -72,47 +72,50 @@ fun IntroScreen(onDone: () -> Unit) {
         }
     }
 
-    Screen(tr("Dobro došli u Sharo", "Welcome to Sharo"), PaddingValues()) {
+    Screen(tr("Dobro došli u Sharo", "Welcome to Sharo", "Te damos la bienvenida a Sharo", "Benvenuti in Sharo", "Bienvenue dans Sharo"), PaddingValues()) {
         Text(
             tr(
                 "Karton, terapije i podsetnici za tvoje životinje. Podaci ostaju na ovom telefonu. Podesi tri stvari da podsetnici stižu na vreme, i mesto za rezervnu kopiju.",
                 "Health record, treatments and reminders for your animals. Your data stays on this phone. Set up three things so reminders arrive on time, and a place for backups.",
+                "Historial, tratamientos y recordatorios para tus animales. Tus datos se quedan en este teléfono. Configura tres cosas para que los recordatorios lleguen a tiempo, y un lugar para las copias de seguridad.",
+                "Libretto, terapie e promemoria per i tuoi animali. I tuoi dati restano su questo telefono. Imposta tre cose perché i promemoria arrivino in tempo, e un posto per i backup.",
+                "Carnet de santé, traitements et rappels pour vos animaux. Vos données restent sur ce téléphone. Réglez trois choses pour que les rappels arrivent à l'heure, et un emplacement pour les sauvegardes.",
             ),
             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 8.dp),
         )
 
         IntroStep(
             Icons.Filled.Notifications, canNotify,
-            tr("Obaveštenja", "Notifications"),
-            tr("Bez njih podsetnik za lek ili vakcinu ne može da se pojavi.", "Without them a medicine or vaccine reminder can't show up."),
-            tr("Uključi", "Turn on"),
+            tr("Obaveštenja", "Notifications", "Notificaciones", "Notifiche", "Notifications"),
+            tr("Bez njih podsetnik za lek ili vakcinu ne može da se pojavi.", "Without them a medicine or vaccine reminder can't show up.", "Sin ellas no puede aparecer un recordatorio de medicamento o vacuna.", "Senza di esse non può comparire un promemoria per un farmaco o un vaccino.", "Sans elles, un rappel de médicament ou de vaccin ne peut pas s'afficher."),
+            tr("Uključi", "Turn on", "Activar", "Attiva", "Activer"),
         ) {
             if (Build.VERSION.SDK_INT >= 33) notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS) else openNotificationSettings(ctx)
         }
         IntroStep(
             Icons.Filled.Alarm, exact,
-            tr("Tačna vremena", "Exact times"),
-            tr("Da podsetnik za 8:00 stigne u 8:00, a ne par minuta kasnije. Uključi Sharo u listi \"Alarmi i podsetnici\".", "So an 8:00 reminder arrives at 8:00, not a few minutes later. Turn on Sharo in the \"Alarms & reminders\" list."),
-            tr("Dozvoli", "Allow"),
+            tr("Tačna vremena", "Exact times", "Horas exactas", "Orari esatti", "Heure exacte"),
+            tr("Da podsetnik za 8:00 stigne u 8:00, a ne par minuta kasnije. Uključi Sharo u listi \"Alarmi i podsetnici\".", "So an 8:00 reminder arrives at 8:00, not a few minutes later. Turn on Sharo in the \"Alarms & reminders\" list.", "Para que un recordatorio de las 8:00 llegue a las 8:00, no unos minutos después. Activa Sharo en la lista \"Alarmas y recordatorios\".", "Così un promemoria delle 8:00 arriva alle 8:00, non qualche minuto dopo. Attiva Sharo nell'elenco \"Sveglie e promemoria\".", "Pour qu'un rappel de 8:00 arrive à 8:00, et non quelques minutes plus tard. Activez Sharo dans la liste \"Alarmes et rappels\"."),
+            tr("Dozvoli", "Allow", "Permitir", "Consenti", "Autoriser"),
         ) { Scheduler.openExactAlarmSettings(ctx) }
         IntroStep(
             Icons.Filled.BatteryChargingFull, battery,
-            tr("Baterija", "Battery"),
-            tr("Neki telefoni (Xiaomi, Samsung, Huawei…) gase aplikacije da štede bateriju, pa podsetnik kasni. Za Sharo izaberi \"Bez ograničenja\" ili \"Ne optimizuj\".", "Some phones (Xiaomi, Samsung, Huawei…) stop apps to save battery, so reminders come late. For Sharo choose \"Unrestricted\" or \"Don't optimise\"."),
-            tr("Otvori", "Open"),
+            tr("Baterija", "Battery", "Batería", "Batteria", "Batterie"),
+            tr("Neki telefoni (Xiaomi, Samsung, Huawei…) gase aplikacije da štede bateriju, pa podsetnik kasni. Za Sharo izaberi \"Bez ograničenja\" ili \"Ne optimizuj\".", "Some phones (Xiaomi, Samsung, Huawei…) stop apps to save battery, so reminders come late. For Sharo choose \"Unrestricted\" or \"Don't optimise\".", "Algunos teléfonos (Xiaomi, Samsung, Huawei…) cierran apps para ahorrar batería y los recordatorios llegan tarde. Para Sharo elige \"Sin restricciones\" o \"No optimizar\".", "Alcuni telefoni (Xiaomi, Samsung, Huawei…) chiudono le app per risparmiare batteria, così i promemoria arrivano in ritardo. Per Sharo scegli \"Senza restrizioni\" o \"Non ottimizzare\".", "Certains téléphones (Xiaomi, Samsung, Huawei…) arrêtent les applis pour économiser la batterie, et les rappels arrivent en retard. Pour Sharo, choisissez \"Non restreinte\" ou \"Ne pas optimiser\"."),
+            tr("Otvori", "Open", "Abrir", "Apri", "Ouvrir"),
         ) { openBatterySettings(ctx) }
         IntroStep(
             Icons.Filled.CloudUpload, backupName != null,
-            tr("Rezervna kopija", "Backup"),
-            if (backupName != null) tr("Kopija se čuva u: $backupName", "Backups go to: $backupName")
-            else tr("Izaberi mesto, npr. Google Drive, da ne izgubiš podatke ako promeniš ili izgubiš telefon. Kopija se pravi sama na 12 h.", "Pick a place, e.g. Google Drive, so you don't lose your data if you change or lose your phone. A backup is made every 12 h."),
-            tr("Izaberi mesto", "Choose place"),
+            tr("Rezervna kopija", "Backup", "Copia de seguridad", "Backup", "Sauvegarde"),
+            if (backupName != null) tr("Kopija se čuva u: $backupName", "Backups go to: $backupName", "Las copias se guardan en: $backupName", "I backup vanno in: $backupName", "Les sauvegardes vont dans : $backupName")
+            else tr("Izaberi mesto, npr. Google Drive, da ne izgubiš podatke ako promeniš ili izgubiš telefon. Kopija se pravi sama na 12 h.", "Pick a place, e.g. Google Drive, so you don't lose your data if you change or lose your phone. A backup is made every 12 h.", "Elige un lugar, p. ej. Google Drive, para no perder tus datos si cambias o pierdes el teléfono. Se hace una copia cada 12 h.", "Scegli un posto, ad es. Google Drive, per non perdere i dati se cambi o perdi il telefono. Il backup viene fatto ogni 12 h.", "Choisissez un emplacement, par ex. Google Drive, pour ne pas perdre vos données si vous changez ou perdez de téléphone. Une sauvegarde est faite toutes les 12 h."),
+            tr("Izaberi mesto", "Choose place", "Elegir lugar", "Scegli posto", "Choisir l'emplacement"),
         ) { runCatching { createDoc.launch(Backup.FILE_NAME) } }
 
         Spacer(Modifier.height(12.dp))
-        Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text(tr("Počni", "Get started"), fontWeight = FontWeight.Bold) }
+        Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text(tr("Počni", "Get started", "Empezar", "Inizia", "Commencer"), fontWeight = FontWeight.Bold) }
         TextButton(onClick = onDone, modifier = Modifier.fillMaxWidth()) {
-            Text(tr("Preskoči, podesiću kasnije u Podešavanjima", "Skip, I'll do it later in Settings"), fontSize = 13.sp)
+            Text(tr("Preskoči, podesiću kasnije u Podešavanjima", "Skip, I'll do it later in Settings", "Omitir, lo haré luego en Ajustes", "Salta, lo farò dopo nelle Impostazioni", "Passer, je le ferai plus tard dans Paramètres"), fontSize = 13.sp)
         }
     }
 }

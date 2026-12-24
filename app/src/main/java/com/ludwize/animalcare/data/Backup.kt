@@ -35,7 +35,7 @@ object Backup {
     }
 
     suspend fun backupNow(ctx: Context): Result<Long> = withContext(Dispatchers.IO) {
-        val target = Prefs.backupUri ?: return@withContext Result.failure(IllegalStateException(tr("Nije izabrano mesto za rezervnu kopiju", "No backup location chosen")))
+        val target = Prefs.backupUri ?: return@withContext Result.failure(IllegalStateException(tr("Nije izabrano mesto za rezervnu kopiju", "No backup location chosen", "No se ha elegido dónde guardar la copia", "Nessuna posizione scelta per il backup", "Aucun emplacement de sauvegarde choisi")))
         runCatching {
             Store.flushBlocking()
             var bytes = 0L
@@ -85,7 +85,7 @@ object Backup {
                     }
                 }
             }
-            val db = Store.readFile(File(staging, "data.json")) ?: error(tr("U fajlu nema ispravne baze (data.json)", "The file has no valid data (data.json)"))
+            val db = Store.readFile(File(staging, "data.json")) ?: error(tr("U fajlu nema ispravne baze (data.json)", "The file has no valid data (data.json)", "El archivo no contiene datos válidos (data.json)", "Il file non contiene dati validi (data.json)", "Le fichier ne contient pas de données valides (data.json)"))
             Store.photosDir.listFiles()?.forEach { it.delete() }
             Store.filesDir.listFiles()?.forEach { it.delete() }
             File(staging, "photos").listFiles()?.forEach { it.copyTo(File(Store.photosDir, it.name), overwrite = true) }

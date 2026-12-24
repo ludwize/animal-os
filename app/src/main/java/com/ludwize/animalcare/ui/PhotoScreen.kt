@@ -49,18 +49,18 @@ fun PhotoScreen(path: String) {
             contentScale = ContentScale.Fit,
         )
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton({ nav.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Nazad", "Back"), tint = Color.White) }
+            IconButton({ nav.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Nazad", "Back", "Atrás", "Indietro", "Retour"), tint = Color.White) }
             Spacer(Modifier.weight(1f))
             if (owner != null) {
                 val isCover = owner.photos.firstOrNull() == file.name
                 IconButton({ if (!isCover) Store.saveAnimal(owner.copy(photos = listOf(file.name) + (owner.photos - file.name))) }) {
-                    Icon(if (isCover) Icons.Filled.Star else Icons.Filled.StarBorder, tr("Naslovna slika", "Cover photo"), tint = Color.White)
+                    Icon(if (isCover) Icons.Filled.Star else Icons.Filled.StarBorder, tr("Naslovna slika", "Cover photo", "Foto principal", "Foto principale", "Photo principale"), tint = Color.White)
                 }
-                IconButton({ confirmDelete = true }) { Icon(Icons.Filled.Delete, tr("Obriši sliku", "Delete photo"), tint = Color.White) }
+                IconButton({ confirmDelete = true }) { Icon(Icons.Filled.Delete, tr("Obriši sliku", "Delete photo", "Eliminar foto", "Elimina foto", "Supprimer la photo"), tint = Color.White) }
             }
         }
     }
-    if (confirmDelete && owner != null) Confirm(tr("Obrisati sliku?", "Delete photo?"), tr("Slika se briše iz profila ${owner.name}.", "The photo is removed from ${owner.name}'s profile."), onConfirm = {
+    if (confirmDelete && owner != null) Confirm(tr("Obrisati sliku?", "Delete photo?", "¿Eliminar la foto?", "Eliminare la foto?", "Supprimer la photo ?"), tr("Slika se briše iz profila ${owner.name}.", "The photo is removed from ${owner.name}'s profile.", "La foto se eliminará del perfil de ${owner.name}.", "La foto verrà rimossa dal profilo di ${owner.name}.", "La photo sera retirée du profil de ${owner.name}."), onConfirm = {
         Store.saveAnimal(owner.copy(photos = owner.photos - file.name))
         file.delete()
         nav.back()

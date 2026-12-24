@@ -31,7 +31,7 @@ import com.ludwize.animalcare.data.tr
 object Shelters {
     private const val BASE = "https://sharo.kravos.net/azili/"
 
-    /** Serbian page at /azili/, other languages at /azili/<code>/ (en now; es, it, fr can follow). */
+    /** Serbian page at /azili/, other languages at /azili/<code>/ (en now; es, it, fr get the English page until their own exists). */
     fun url(): String = if (L.isSr) BASE else BASE + "en/"
 
     fun open(ctx: Context) {
@@ -41,7 +41,7 @@ object Shelters {
             Log.i("AnimalOS", "shelters open: ${url()}")
         } catch (_: ActivityNotFoundException) {
             Log.i("AnimalOS", "shelters open: no browser")
-            Toast.makeText(ctx, tr("Nema pregledača na telefonu. Adresa: ", "No browser on this phone. Address: ") + url(), Toast.LENGTH_LONG).show()
+            Toast.makeText(ctx, tr("Nema pregledača na telefonu. Adresa: ", "No browser on this phone. Address: ", "No hay navegador en este teléfono. Dirección: ", "Nessun browser su questo telefono. Indirizzo: ", "Aucun navigateur sur ce téléphone. Adresse : ") + url(), Toast.LENGTH_LONG).show()
         }
     }
 }
@@ -54,10 +54,13 @@ fun SheltersCard() {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.VolunteerActivism, null, tint = MaterialTheme.colorScheme.primary)
             Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                Text(tr("Azili i udomljavanje", "Shelters and adoption"), fontWeight = FontWeight.SemiBold)
+                Text(tr("Azili i udomljavanje", "Shelters and adoption", "Refugios y adopción", "Rifugi e adozioni", "Refuges et adoption"), fontWeight = FontWeight.SemiBold)
                 Text(
                     tr("Udruženja u Srbiji koja spasavaju i udomljavaju pse i mačke. Otvara se u pregledaču.",
-                        "Associations in Serbia that rescue and rehome dogs and cats. Opens in your browser."),
+                        "Associations in Serbia that rescue and rehome dogs and cats. Opens in your browser.",
+                        "Asociaciones en Serbia que rescatan perros y gatos y les buscan hogar. Se abre en el navegador.",
+                        "Associazioni in Serbia che salvano cani e gatti e trovano loro una casa. Si apre nel browser.",
+                        "Associations en Serbie qui sauvent des chiens et des chats et leur trouvent un foyer. S'ouvre dans le navigateur."),
                     fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -73,7 +76,7 @@ fun SheltersLink(modifier: Modifier = Modifier) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.fillMaxWidth().padding(vertical = 8.dp)) {
         androidx.compose.material3.TextButton(onClick = { Shelters.open(ctx) }) {
             Icon(Icons.Filled.VolunteerActivism, null, Modifier.size(18.dp))
-            Text(tr("Azili i udomljavanje", "Shelters and adoption"), Modifier.padding(start = 8.dp))
+            Text(tr("Azili i udomljavanje", "Shelters and adoption", "Refugios y adopción", "Rifugi e adozioni", "Refuges et adoption"), Modifier.padding(start = 8.dp))
         }
     }
 }
