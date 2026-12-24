@@ -1,4 +1,4 @@
-12-24 13:12:01.269  3389  3529 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
-12-24 13:12:01.280   521   593 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
-12-24 13:12:01.280   521   593 D PackageManager: Clear ephemeral installer activity
-12-24 13:12:01.286  1683  4371 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10185; state: ENABLED
+12-24 13:31:36.309  3152  3395 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+12-24 13:31:36.310  1729  2865 W MDD     : MDDManager Failed to init shared file metadata.
+12-24 13:31:36.313   520  2607 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10094; state: DISABLED
+12-24 13:31:36.313   520  2607 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10094; state: DISABLED
