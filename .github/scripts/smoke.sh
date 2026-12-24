@@ -72,6 +72,17 @@ PY
 
 scroll() { adb shell input swipe $((W / 2)) $((H * 3 / 4)) $((W / 2)) $((H / 4)) 400; sleep 2; }
 back() { adb shell input keyevent KEYCODE_BACK; sleep 2; }
+scroll_up() { adb shell input swipe $((W / 2)) $((H / 4)) $((W / 2)) $((H * 3 / 4)) 400; sleep 1; }
+# scroll down (small steps) until a text is on screen, without tapping it
+see_until() {
+  for k in 1 2 3 4 5 6 7 8; do
+    adb shell rm -f /sdcard/ui.xml
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    if adb shell cat /sdcard/ui.xml 2>/dev/null | grep -q "text=\"$1\""; then echo "seen $1" >> "$OUT/steps.txt"; return; fi
+    adb shell input swipe $((W / 2)) $((H * 3 / 5)) $((W / 2)) $((H * 2 / 5)) 400; sleep 2
+  done
+  echo "NOT SEEN: $1" >> "$OUT/steps.txt"
+}
 # scroll down until an exact text is visible, then tap it
 tap_find() {
   for k in 1 2 3 4 5 6; do
@@ -174,7 +185,7 @@ shot 64-animals-bottom-shelters
 tap_text "Podešavanja"
 tap_text "Tamna"
 # shelters card near the bottom of Settings; tapping it opens the browser (or a toast if none)
-for i in 1 2 3 4 5; do scroll; done
+see_until "Azili i udomljavanje"
 shot 65-settings-shelters
 tap_text "Azili i udomljavanje" exact
 sleep 5
@@ -182,8 +193,8 @@ shot 66-shelters-opened
 adb shell dumpsys activity activities | grep -m3 -E "topResumedActivity|mResumedActivity" > "$OUT/shelters-open.txt" 2>&1 || true
 adb shell am start -W -n $PKG/com.ludwize.animalcare.ui.MainActivity >/dev/null 2>&1
 sleep 2
-tap_text "Životinje"
-tap_text "Podešavanja"
+# back to the top of Settings, where the language chips are
+for i in 1 2 3 4 5 6; do scroll_up; done
 
 # --- English: switch the app language, check the main screens
 tap_text "English"
@@ -206,7 +217,7 @@ shot 75-cases-en
 tap_text "Settings"
 sleep 2
 scroll; shot 76-settings-en-scroll
-for i in 1 2 3 4; do scroll; done
+see_until "Shelters and adoption"
 shot 76b-settings-en-shelters
 # owner mode hides the Cases tab (reopen Settings so the Mode chips are on screen)
 tap_text "Animals"
