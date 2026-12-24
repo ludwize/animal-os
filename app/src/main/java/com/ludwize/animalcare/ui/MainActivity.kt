@@ -48,6 +48,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         if (intent?.getBooleanExtra(EXTRA_DEMO, false) == true && Demo.isEmulator()) Demo.seedIfEmpty()
+        if (intent?.getBooleanExtra("demo_en", false) == true && Demo.isEmulator()) DemoEn.seedIfEmpty()
+        intent?.getStringExtra("demo_mode")?.let { m -> if (Demo.isEmulator()) runCatching { Prefs.setMode(AppMode.valueOf(m)) } }
         handleIntent(intent)
         setContent {
             val theme by Prefs.theme.collectAsState()
