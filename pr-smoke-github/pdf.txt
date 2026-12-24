@@ -1,4 +1,4 @@
-12-24 12:31:31.191  3307  3427 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
-12-24 12:31:31.193   829   892 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
-12-24 12:31:31.207  1519  1519 I EmojiSuperpacksManager: EmojiSuperpacksManager.triggerSync():374 triggerSync() : isBundled = false
-12-24 12:31:31.210   517   545 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 12:50:02.771  2654  2848 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+12-24 12:50:02.774  1410  3289 W .gms.persistent: Long monitor contention with owner netscheduler-queue-handler (3065) at void bytb.o(int)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4) waiters=0 in int bytb.r(byps) for 533ms
+12-24 12:50:02.780  1459  4602 I GmsDebugLogger: [101] +mlkit.ocr.common:1
+12-24 12:50:02.780   520  1896 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
