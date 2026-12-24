@@ -195,6 +195,7 @@ tap_text "Azili i udomljavanje" exact
 sleep 5
 shot 66-shelters-opened
 adb shell dumpsys activity activities | grep -m3 -E "topResumedActivity|mResumedActivity" > "$OUT/shelters-open.txt" 2>&1 || true
+adb logcat -d | grep -E "shelters open:|act=android.intent.action.VIEW" | tail -5 >> "$OUT/shelters-open.txt" 2>&1 || true
 adb shell am start -W -n $PKG/com.ludwize.animalcare.ui.MainActivity >/dev/null 2>&1
 sleep 2
 # back to the top of Settings, where the language chips are
@@ -267,4 +268,5 @@ if [ -s "$OUT/crash.txt" ]; then echo "CRASH" >> "$OUT/status.txt"; fi
 rm -f "$OUT/logcat.txt" "$OUT/ui.xml" "$OUT/tap.txt"
 cat "$OUT/status.txt" "$OUT/steps.txt"
 echo "--- vet pdf:"; cat "$OUT/pdf.txt" 2>/dev/null
+echo "--- shelters link:"; cat "$OUT/shelters-open.txt" 2>/dev/null
 exit 0

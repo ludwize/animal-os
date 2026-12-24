@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -37,7 +38,9 @@ object Shelters {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url())).addCategory(Intent.CATEGORY_BROWSABLE)
         try {
             ctx.startActivity(intent)
+            Log.i("AnimalOS", "shelters open: ${url()}")
         } catch (_: ActivityNotFoundException) {
+            Log.i("AnimalOS", "shelters open: no browser")
             Toast.makeText(ctx, tr("Nema pregledača na telefonu. Adresa: ", "No browser on this phone. Address: ") + url(), Toast.LENGTH_LONG).show()
         }
     }
