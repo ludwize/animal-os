@@ -109,9 +109,6 @@ tapped Casos
 shot d0-es-cases
 tapped Povreda noge
 shot d1-es-case-detail
-tapped Animales
-NOT FOUND: Refugios y adopción
-tapped Refugios y adopción
 tapped Ajustes
 language pass es done
 tapped Animales
@@ -137,9 +134,6 @@ tapped Casi
 shot d0-it-cases
 tapped Povreda noge
 shot d1-it-case-detail
-tapped Animali
-NOT FOUND: Rifugi e adozioni
-tapped Rifugi e adozioni
 tapped Impostazioni
 language pass it done
 tapped Animali
@@ -165,9 +159,6 @@ tapped Dossiers
 shot d0-fr-cases
 tapped Povreda noge
 shot d1-fr-case-detail
-tapped Animaux
-NOT FOUND: Refuges et adoption
-tapped Refuges et adoption
 tapped Paramètres
 language pass fr done
 shot 80-intro

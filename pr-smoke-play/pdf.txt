@@ -1,4 +1,4 @@
-12-24 12:51:24.685  3176  3309 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
-12-24 12:51:24.692   520   520 D ActivityManager: sync unfroze 1563 com.google.android.ext.services for 6
-12-24 12:51:24.699  1648  1648 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
-12-24 12:51:24.702   838   898 D EGL_emulation: app_time_stats: avg=2149.62ms min=2.28ms max=4296.97ms count=2
+12-24 13:09:41.479  3168  3292 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+12-24 13:09:41.485  2117  2606 I HttpGrpcBindableService: Responding with header information for URL 'https://gstatic.com/matchmaker/tclib_models/langid/v1/superpacks_manifest.zip'
+12-24 13:09:41.488  2117  3447 I HttpGrpcBindableService: [pfd-write] DOWNLOAD COMPLETE: Downloaded 399 bytes from URL [https://gstatic.com/matchmaker/tclib_models/langid/v1/superpacks_manifest.zip].
+12-24 13:09:41.492   524  2094 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
