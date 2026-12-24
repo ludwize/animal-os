@@ -168,8 +168,22 @@ tap_text "Lola"
 sleep 2
 shot 63-lola-light
 back
+# shelters link under the animal list
+for i in 1 2 3; do scroll; done
+shot 64-animals-bottom-shelters
 tap_text "Podešavanja"
 tap_text "Tamna"
+# shelters card near the bottom of Settings; tapping it opens the browser (or a toast if none)
+for i in 1 2 3 4 5; do scroll; done
+shot 65-settings-shelters
+tap_text "Azili i udomljavanje" exact
+sleep 5
+shot 66-shelters-opened
+adb shell dumpsys activity activities | grep -m3 -E "topResumedActivity|mResumedActivity" > "$OUT/shelters-open.txt" 2>&1 || true
+adb shell am start -W -n $PKG/com.ludwize.animalcare.ui.MainActivity >/dev/null 2>&1
+sleep 2
+tap_text "Životinje"
+tap_text "Podešavanja"
 
 # --- English: switch the app language, check the main screens
 tap_text "English"
@@ -192,6 +206,8 @@ shot 75-cases-en
 tap_text "Settings"
 sleep 2
 scroll; shot 76-settings-en-scroll
+for i in 1 2 3 4; do scroll; done
+shot 76b-settings-en-shelters
 # owner mode hides the Cases tab (reopen Settings so the Mode chips are on screen)
 tap_text "Animals"
 tap_text "Settings"

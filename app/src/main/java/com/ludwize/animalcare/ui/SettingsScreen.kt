@@ -163,6 +163,9 @@ fun SettingsScreen(pad: PaddingValues) {
             SelfUpdate.SettingsCard()
         }
 
+        SectionTitle(tr("Azili", "Shelters"))
+        SheltersCard()
+
         SectionTitle(tr("O aplikaciji", "About"))
         Card {
             InfoRow(tr("Verzija", "Version"), "${BuildConfig.VERSION_NAME} (build ${BuildConfig.BUILD_NUMBER})")
