@@ -1,4 +1,4 @@
-12-24 12:09:58.627  2645  2923 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
-12-24 12:09:58.630  1403  3554 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-24 12:09:58.633   523  1217 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
-12-24 12:09:58.633   523  1217 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
+12-24 12:18:05.253  2851  3025 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+12-24 12:18:05.253   520  1775 I ImeTracker: com.ludwize.animalcare:7fc71b80: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 12:18:05.254   520  1775 I ImeTracker: com.ludwize.animalcare:7fc71b80: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 12:18:05.254  1557  1557 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
