@@ -1,4 +1,4 @@
-12-23 14:39:22.020  3287  3331 I AnimalOS: pdf ok: Sharo-Lola.pdf, 72563 bytes
-12-23 14:39:22.021   834   895 D EGL_emulation: app_time_stats: avg=2265.19ms min=12.11ms max=4518.27ms count=2
-12-23 14:39:22.022  1639  2581 I AiAiAutofill: Connected AiAiAugmentedAutofillService.
-12-23 14:39:22.027   520  1704 I ImeTracker: com.ludwize.animalcare:53e047b0: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 12:31:31.358  2646  2769 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+12-24 12:31:31.359   520   520 D ActivityManager: sync unfroze 1506 com.google.android.ext.services for 6
+12-24 12:31:31.362  1696  1696 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
+12-24 12:31:31.364  1696  2958 I AiAiAutofill: Connected AiAiAugmentedAutofillService.
