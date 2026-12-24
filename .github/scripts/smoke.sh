@@ -223,6 +223,7 @@ sleep 2
 scroll; shot 76-settings-en-scroll
 see_until "Shelters and adoption"
 shot 76b-settings-en-shelters
+for i in 1 2 3 4 5 6; do scroll_up; done
 # owner mode hides the Cases tab (reopen Settings so the Mode chips are on screen)
 tap_text "Animals"
 tap_text "Settings"
