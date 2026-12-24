@@ -78,7 +78,11 @@ see_until() {
   for k in 1 2 3 4 5 6 7 8; do
     adb shell rm -f /sdcard/ui.xml
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-    if adb shell cat /sdcard/ui.xml 2>/dev/null | grep -q "text=\"$1\""; then echo "seen $1" >> "$OUT/steps.txt"; return; fi
+    if adb shell cat /sdcard/ui.xml 2>/dev/null | grep -q "text=\"$1\""; then
+      # the text may sit right above the bottom bar: two more small steps so the whole card shows
+      for j in 1 2; do adb shell input swipe $((W / 2)) $((H * 3 / 5)) $((W / 2)) $((H * 2 / 5)) 400; sleep 1; done
+      echo "seen $1" >> "$OUT/steps.txt"; return
+    fi
     adb shell input swipe $((W / 2)) $((H * 3 / 5)) $((W / 2)) $((H * 2 / 5)) 400; sleep 2
   done
   echo "NOT SEEN: $1" >> "$OUT/steps.txt"
