@@ -1,0 +1,1 @@
+    topResumedActivity=ActivityRecord{74dacb1 u0 com.ludwize.animalcare/.ui.MainActivity t8}
