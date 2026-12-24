@@ -1,4 +1,4 @@
-12-24 12:18:13.874  2616  2764 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
-12-24 12:18:13.877   521  1101 I ImeTracker: net.kravos.sharo:e9310685: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-24 12:18:13.877   521  1101 I ImeTracker: net.kravos.sharo:e9310685: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-24 12:18:13.878  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-24 12:31:11.954  2720  2903 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+12-24 12:31:11.957   522  1814 I ImeTracker: net.kravos.sharo:b9104960: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 12:31:11.957   522  1814 I ImeTracker: net.kravos.sharo:b9104960: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 12:31:11.957  1568  1568 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
