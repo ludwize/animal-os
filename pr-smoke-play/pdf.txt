@@ -1,4 +1,4 @@
-12-24 11:49:50.429  3126  3263 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
-12-24 11:49:50.431  1414  3778 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService finished executing. cause:5 result: 2 elapsed_millis: 173 uptime_millis: 173 exec_start_elapsed_seconds: 54 [CONTEXT service_id=218 ]
-12-24 11:49:50.439  1475  1613 I SP      : Sync for emoticon_content_description succeeded in 214 ms: no changes
-12-24 11:49:50.440  1475  1613 I SP      : GC for 'emoticon_content_description' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-24 12:02:25.571  3196  3292 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+12-24 12:02:25.577   520  2656 I ImeTracker: net.kravos.sharo:66d458e2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 12:02:25.577   520  2656 I ImeTracker: net.kravos.sharo:66d458e2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 12:02:25.577  1535  1535 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 

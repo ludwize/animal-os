@@ -80,12 +80,12 @@ seen Shelters and adoption
 shot 76b-settings-en-shelters
 tapped Animals
 tapped Settings
-tapped Owner (my pets)
+NOT FOUND: Owner (my pets)
 shot 77-owner-mode
 tapped Animals
 shot 78-animals-owner
 tapped Settings
-tapped Shelter or rescue centre
+NOT FOUND: Shelter or rescue centre
 shot 80-intro
 shot 81-intro-scroll
 tapped Get started
