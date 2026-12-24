@@ -1,4 +1,4 @@
-12-24 13:31:36.309  3152  3395 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
-12-24 13:31:36.310  1729  2865 W MDD     : MDDManager Failed to init shared file metadata.
-12-24 13:31:36.313   520  2607 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10094; state: DISABLED
-12-24 13:31:36.313   520  2607 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10094; state: DISABLED
+12-24 14:11:35.558  2931  3007 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+12-24 14:11:35.560   521   521 W Looper  : Slow dispatch took 122ms main h=android.os.Handler c=<recycled PooledLambda@5a7806b> m=1
+12-24 14:11:35.569  1662  1662 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
+12-24 14:11:35.569   521   534 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
