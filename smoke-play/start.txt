@@ -2,13 +2,13 @@ Starting: Intent { cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity (
 Status: ok
 LaunchState: COLD
 Activity: net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity
-TotalTime: 3970
-WaitTime: 3972
+TotalTime: 2721
+WaitTime: 2728
 Complete
 Starting: Intent { cmp=net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity
-TotalTime: 559
-WaitTime: 568
+TotalTime: 677
+WaitTime: 679
 Complete

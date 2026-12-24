@@ -56,8 +56,13 @@ tapped Životinje
 shot 62-animals-light
 tapped Lola
 shot 63-lola-light
+shot 64-animals-bottom-shelters
 tapped Podešavanja
 tapped Tamna
+seen Azili i udomljavanje
+shot 65-settings-shelters
+tapped Azili i udomljavanje
+shot 66-shelters-opened
 tapped English
 shot 70-settings-en
 tapped Animals
@@ -71,6 +76,8 @@ tapped Cases
 shot 75-cases-en
 tapped Settings
 shot 76-settings-en-scroll
+seen Shelters and adoption
+shot 76b-settings-en-shelters
 tapped Animals
 tapped Settings
 tapped Owner (my pets)

@@ -1,4 +1,4 @@
-12-23 14:39:22.993  3220  3338 I AnimalOS: pdf ok: Sharo-Lola.pdf, 72563 bytes
-12-23 14:39:22.993  1607  4643 I AiAiTextClassifier: [ResourceDownloaderImpl]: downloadResource(): Successfully downloaded superpack 'kg_collections_table', download version 21051103.
-12-23 14:39:23.008   520   536 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
-12-23 14:39:23.009   520   536 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
+12-24 12:31:36.395  3228  3344 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+12-24 12:31:36.403  1538  4503 I PeopleGalProvider: Gal directories started.
+12-24 12:31:36.404  1538  4503 I PeopleGalProvider: Method 1 completed.
+12-24 12:31:36.404  1538  4503 I PeopleGalProvider: Method 1 finished successfully.
