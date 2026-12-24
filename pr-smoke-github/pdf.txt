@@ -1,4 +1,4 @@
-12-24 11:50:08.501  2736  2894 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
-12-24 11:50:08.508   522  2033 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
-12-24 11:50:08.508   522  2033 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
-12-24 11:50:08.508   522  2033 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10092; state: DISABLED
+12-24 12:02:25.281  3167  3281 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+12-24 12:02:25.282  1980  5047 D TrafficStats: tagSocket(74) with statsTag=0xffffff01, statsUid=10130
+12-24 12:02:25.285  1411  4918 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-24 12:02:25.290  1634  2581 I AiAiAutofill: Connected AiAiAugmentedAutofillService.
