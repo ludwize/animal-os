@@ -249,7 +249,7 @@ sleep 4
 PREV_ANIMALS="Animals"; PREV_SETTINGS="Settings"
 found_last() { ! tail -1 "$OUT/steps.txt" | grep -q "NOT FOUND"; }
 lang_pass() {
-  local code=$1 chip=$2 animals=$3 reminders=$4 cases=$5 settings=$6 share=$7 pdf=$8
+  local code=$1 chip=$2 animals=$3 reminders=$4 cases=$5 settings=$6 share=$7 pdf=$8 shelters=$9
   # reopen Settings from the top so the language chips can be found
   tap_text "$PREV_ANIMALS"
   tap_text "$PREV_SETTINGS"
@@ -284,14 +284,22 @@ lang_pass() {
   shot "d0-$code-cases"
   tap_text "Povreda noge"
   if found_last; then shot "d1-$code-case-detail"; back; fi
+  # shelters link under the animal list opens the page in this language
+  tap_text "$animals"
+  sleep 2
+  tap_find "$shelters"
+  sleep 4
+  adb logcat -d | grep "shelters open:" | tail -1 | sed "s/^/$code: /" >> "$OUT/shelters-lang.txt"
+  adb shell am start -W -n $PKG/com.ludwize.animalcare.ui.MainActivity >/dev/null 2>&1
+  sleep 2
   tap_text "$settings"
   sleep 2
   PREV_ANIMALS=$animals; PREV_SETTINGS=$settings
   echo "language pass $code done" >> "$OUT/steps.txt"
 }
-lang_pass es "Español" "Animales" "Recordatorios" "Casos" "Ajustes" "Compartir historial" "Documento PDF"
-lang_pass it "Italiano" "Animali" "Promemoria" "Casi" "Impostazioni" "Condividi libretto" "Documento PDF"
-lang_pass fr "Français" "Animaux" "Rappels" "Dossiers" "Paramètres" "Partager le carnet" "Document PDF"
+lang_pass es "Español" "Animales" "Recordatorios" "Casos" "Ajustes" "Compartir historial" "Documento PDF" "Refugios y adopción"
+lang_pass it "Italiano" "Animali" "Promemoria" "Casi" "Impostazioni" "Condividi libretto" "Documento PDF" "Rifugi e adozioni"
+lang_pass fr "Français" "Animaux" "Rappels" "Dossiers" "Paramètres" "Partager le carnet" "Document PDF" "Refuges et adoption"
 adb shell wm size reset
 adb shell wm density reset
 sleep 3
@@ -326,6 +334,6 @@ if [ -s "$OUT/crash.txt" ]; then echo "CRASH" >> "$OUT/status.txt"; fi
 rm -f "$OUT/logcat.txt" "$OUT/ui.xml" "$OUT/tap.txt"
 cat "$OUT/status.txt" "$OUT/steps.txt"
 echo "--- vet pdf:"; cat "$OUT/pdf.txt" 2>/dev/null
-echo "--- shelters link:"; cat "$OUT/shelters-open.txt" 2>/dev/null
+echo "--- shelters link:"; cat "$OUT/shelters-open.txt" "$OUT/shelters-lang.txt" 2>/dev/null
 echo "--- vet pdf, all languages:"; cat "$OUT/pdf-all.txt" 2>/dev/null
 exit 0

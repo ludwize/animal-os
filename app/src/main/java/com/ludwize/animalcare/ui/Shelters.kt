@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ludwize.animalcare.data.AppLang
 import com.ludwize.animalcare.data.L
 import com.ludwize.animalcare.data.tr
 
@@ -31,8 +32,14 @@ import com.ludwize.animalcare.data.tr
 object Shelters {
     private const val BASE = "https://sharo.kravos.net/azili/"
 
-    /** Serbian page at /azili/, other languages at /azili/<code>/ (en now; es, it, fr get the English page until their own exists). */
-    fun url(): String = if (L.isSr) BASE else BASE + "en/"
+    /** Page in the app's language: Serbian at /azili/, the others at /azili/<code>/ (en, es, it, fr). */
+    fun url(): String = when (L.current) {
+        AppLang.SR -> BASE
+        AppLang.ES -> BASE + "es/"
+        AppLang.IT -> BASE + "it/"
+        AppLang.FR -> BASE + "fr/"
+        else -> BASE + "en/"
+    }
 
     fun open(ctx: Context) {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url())).addCategory(Intent.CATEGORY_BROWSABLE)
