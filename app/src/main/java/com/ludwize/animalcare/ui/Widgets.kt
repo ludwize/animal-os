@@ -120,8 +120,8 @@ fun ReminderRow(r: Reminder, db: Db, showAnimal: Boolean = true) {
     Card(onClick = { nav.go(Route.ReminderEdit(r.animalId, r.id)) }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { if (!r.done) Store.completeReminder(r.id) }, modifier = Modifier.size(36.dp)) {
-                if (r.done) Icon(Icons.Filled.CheckCircle, tr("Urađeno", "Done"), tint = K.Green)
-                else Icon(Icons.Outlined.RadioButtonUnchecked, tr("Označi kao urađeno", "Mark as done"), tint = if (overdue) K.Red else MaterialTheme.colorScheme.outline)
+                if (r.done) Icon(Icons.Filled.CheckCircle, tr("Urađeno", "Done", "Hecho", "Fatto", "Fait"), tint = K.Green)
+                else Icon(Icons.Outlined.RadioButtonUnchecked, tr("Označi kao urađeno", "Mark as done", "Marcar como hecho", "Segna come fatto", "Marquer comme fait"), tint = if (overdue) K.Red else MaterialTheme.colorScheme.outline)
             }
             Column(Modifier.weight(1f).padding(start = 8.dp)) {
                 Text(
@@ -131,7 +131,7 @@ fun ReminderRow(r: Reminder, db: Db, showAnimal: Boolean = true) {
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        if (r.done && r.doneAt != null) tr("Urađeno", "Done") + " ${Dates.relative(r.doneAt).replaceFirstChar { it.lowercase() }}" else Dates.relative(r.at),
+                        if (r.done && r.doneAt != null) tr("Urađeno", "Done", "Hecho", "Fatto", "Fait") + " ${Dates.relative(r.doneAt).replaceFirstChar { it.lowercase() }}" else Dates.relative(r.at),
                         fontSize = 13.sp, color = if (overdue) K.Red else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     if (r.repeat != Repeat.NONE && !r.done) {
@@ -160,7 +160,7 @@ fun WeightChart(points: List<Pair<Long, Double>>) {
             Text("${maxV.fmt()} kg", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
             val diff = points.last().second - points.first().second
             Text(
-                (if (diff > 0) "+" else "") + diff.fmt() + " kg ${tr("od", "since")} ${Dates.fmtDay(minD)}",
+                (if (diff > 0) "+" else "") + diff.fmt() + " kg ${tr("od", "since", "desde", "dal", "depuis le")} ${Dates.fmtDay(minD)}",
                 fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -191,37 +191,37 @@ fun shareRecord(ctx: Context, db: Db, a: Animal) {
     val sb = StringBuilder()
     sb.appendLine("${a.species.emoji} ${a.name}")
     sb.appendLine(animalSubtitle(a))
-    if (a.sex != com.ludwize.animalcare.data.Sex.UNKNOWN) sb.appendLine(tr("Pol", "Sex") + ": ${a.sex.label}" + if (a.neutered) tr(", sterilisan/a", ", neutered") else "")
-    a.birthDay?.let { sb.appendLine(tr("Rođen/a", "Born") + ": ${Dates.fmtDay(it)}") }
-    if (a.chip.isNotBlank()) sb.appendLine(tr("Čip", "Microchip") + ": ${a.chip}")
-    if (a.color.isNotBlank()) sb.appendLine(tr("Boja", "Colour") + ": ${a.color}")
-    if (a.notes.isNotBlank()) sb.appendLine(tr("Napomena", "Notes") + ": ${a.notes}")
+    if (a.sex != com.ludwize.animalcare.data.Sex.UNKNOWN) sb.appendLine(tr("Pol", "Sex", "Sexo", "Sesso", "Sexe") + ": ${a.sex.label}" + if (a.neutered) tr(", sterilisan/a", ", neutered", ", esterilizado/a", ", sterilizzato/a", ", stérilisé(e)") else "")
+    a.birthDay?.let { sb.appendLine(tr("Rođen/a", "Born", "Nacimiento", "Nascita", "Naissance") + ": ${Dates.fmtDay(it)}") }
+    if (a.chip.isNotBlank()) sb.appendLine(tr("Čip", "Microchip", "Microchip", "Microchip", "Puce électronique") + ": ${a.chip}")
+    if (a.color.isNotBlank()) sb.appendLine(tr("Boja", "Colour", "Color", "Colore", "Couleur") + ": ${a.color}")
+    if (a.notes.isNotBlank()) sb.appendLine(tr("Napomena", "Notes", "Notas", "Note", "Remarques") + ": ${a.notes}")
     val health = db.health.filter { it.animalId == a.id }.sortedByDescending { it.day }
     val lastWeight = health.firstOrNull { it.weightKg != null }
-    lastWeight?.let { sb.appendLine(tr("Težina", "Weight") + ": ${it.weightKg!!.fmt()} kg (${Dates.fmtDay(it.day)})") }
+    lastWeight?.let { sb.appendLine(tr("Težina", "Weight", "Peso", "Peso", "Poids") + ": ${it.weightKg!!.fmt()} kg (${Dates.fmtDay(it.day)})") }
     val treatments = db.treatments.filter { it.animalId == a.id && it.active }
     if (treatments.isNotEmpty()) {
-        sb.appendLine().appendLine(tr("TERAPIJE", "TREATMENTS"))
+        sb.appendLine().appendLine(tr("TERAPIJE", "TREATMENTS", "TRATAMIENTOS", "TERAPIE", "TRAITEMENTS"))
         treatments.forEach { t ->
             sb.appendLine("• ${t.name}${if (t.dose.isNotBlank()) " — ${t.dose}" else ""} (${t.times.sorted().joinToString { Dates.fmtTime(it) }}, ${t.repeat.label.lowercase()}" +
-                (t.endDay?.let { ", ${tr("do", "until")} ${Dates.fmtDay(it)}" } ?: "") + ")")
+                (t.endDay?.let { ", ${tr("do", "until", "hasta el", "fino al", "jusqu'au")} ${Dates.fmtDay(it)}" } ?: "") + ")")
         }
     }
     val records = health.filter { it.type != HealthType.WEIGHT }
     if (records.isNotEmpty()) {
-        sb.appendLine().appendLine(tr("ZDRAVSTVENI KARTON", "HEALTH RECORD"))
+        sb.appendLine().appendLine(tr("ZDRAVSTVENI KARTON", "HEALTH RECORD", "HISTORIAL CLÍNICO", "LIBRETTO SANITARIO", "CARNET DE SANTÉ"))
         records.forEach { h ->
             sb.append("• ${Dates.fmtDay(h.day)} — ${h.type.label}: ${h.title}")
             if (h.vet.isNotBlank()) sb.append(" (${h.vet})")
             sb.appendLine()
             if (h.notes.isNotBlank()) sb.appendLine("   ${h.notes}")
-            h.nextDueDay?.let { sb.appendLine("   " + tr("Sledeći termin", "Next due") + ": ${Dates.fmtDay(it)}") }
+            h.nextDueDay?.let { sb.appendLine("   " + tr("Sledeći termin", "Next due", "Próxima cita", "Prossima scadenza", "Prochaine échéance") + ": ${Dates.fmtDay(it)}") }
         }
     }
     val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-        .putExtra(Intent.EXTRA_SUBJECT, tr("Karton", "Record") + " — ${a.name}")
+        .putExtra(Intent.EXTRA_SUBJECT, tr("Karton", "Record", "Historial", "Libretto", "Carnet") + " — ${a.name}")
         .putExtra(Intent.EXTRA_TEXT, sb.toString().trim())
-    runCatching { ctx.startActivity(Intent.createChooser(send, tr("Podeli karton", "Share record")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    runCatching { ctx.startActivity(Intent.createChooser(send, tr("Podeli karton", "Share record", "Compartir historial", "Condividi libretto", "Partager le carnet")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
 }
 
 @Composable

@@ -36,8 +36,8 @@ object Scheduler {
     const val EXTRA_ID = "reminderId"
 
     fun createChannel(ctx: Context) {
-        val ch = NotificationChannel(CHANNEL, tr("Podsetnici", "Reminders"), NotificationManager.IMPORTANCE_HIGH).apply {
-            description = tr("Terapije, vakcine, kontrole", "Treatments, vaccines, checkups")
+        val ch = NotificationChannel(CHANNEL, tr("Podsetnici", "Reminders", "Recordatorios", "Promemoria", "Rappels"), NotificationManager.IMPORTANCE_HIGH).apply {
+            description = tr("Terapije, vakcine, kontrole", "Treatments, vaccines, checkups", "Tratamientos, vacunas, revisiones", "Terapie, vaccini, controlli", "Traitements, vaccins, contrôles")
         }
         ctx.getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
         WorkManager.getInstance(ctx).enqueueUniquePeriodicWork(
@@ -106,13 +106,13 @@ object Scheduler {
         val n = NotificationCompat.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(r.title)
-            .setContentText(r.notes.ifBlank { tr("Vreme je", "It's time") })
+            .setContentText(r.notes.ifBlank { tr("Vreme je", "It's time", "Es la hora", "È ora", "C'est l'heure") })
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setContentIntent(open)
             .setAutoCancel(true)
-            .addAction(0, tr("Urađeno", "Done"), action(ACTION_DONE))
-            .addAction(0, tr("Za 30 min", "In 30 min"), action(ACTION_SNOOZE))
+            .addAction(0, tr("Urađeno", "Done", "Hecho", "Fatto", "Fait"), action(ACTION_DONE))
+            .addAction(0, tr("Za 30 min", "In 30 min", "En 30 min", "Tra 30 min", "Dans 30 min"), action(ACTION_SNOOZE))
             .build()
         NotificationManagerCompat.from(ctx).notify(code, n)
     }

@@ -22,27 +22,27 @@ data class Db(
 data class Tombstone(val kind: String, val id: String, val at: Long)
 
 // Labels are in both UI languages (see Lang.kt); enums are stored by name, so labels can change freely.
-enum class Species(private val sr: String, private val en: String, val emoji: String) {
-    DOG("Pas", "Dog", "🐕"), CAT("Mačka", "Cat", "🐈"), BIRD("Ptica", "Bird", "🐦"), HEDGEHOG("Jež", "Hedgehog", "🦔"),
-    RABBIT("Zec", "Rabbit", "🐇"), REPTILE("Gmizavac", "Reptile", "🦎"), WILD_MAMMAL("Divlji sisar", "Wild mammal", "🦊"), OTHER("Drugo", "Other", "🐾");
-    val label: String get() = tr(sr, en)
+enum class Species(private val sr: String, private val en: String, private val es: String, private val it: String, private val fr: String, val emoji: String) {
+    DOG("Pas", "Dog", "Perro", "Cane", "Chien", "🐕"), CAT("Mačka", "Cat", "Gato", "Gatto", "Chat", "🐈"), BIRD("Ptica", "Bird", "Ave", "Uccello", "Oiseau", "🐦"), HEDGEHOG("Jež", "Hedgehog", "Erizo", "Riccio", "Hérisson", "🦔"),
+    RABBIT("Zec", "Rabbit", "Conejo", "Coniglio", "Lapin", "🐇"), REPTILE("Gmizavac", "Reptile", "Reptil", "Rettile", "Reptile", "🦎"), WILD_MAMMAL("Divlji sisar", "Wild mammal", "Mamífero salvaje", "Mammifero selvatico", "Mammifère sauvage", "🦊"), OTHER("Drugo", "Other", "Otro", "Altro", "Autre", "🐾");
+    val label: String get() = tr(sr, en, es, it, fr)
 }
 
-enum class Sex(private val sr: String, private val en: String) {
-    UNKNOWN("Nepoznato", "Unknown"), MALE("Mužjak", "Male"), FEMALE("Ženka", "Female");
-    val label: String get() = tr(sr, en)
+enum class Sex(private val sr: String, private val en: String, private val es: String, private val it: String, private val fr: String) {
+    UNKNOWN("Nepoznato", "Unknown", "Desconocido", "Sconosciuto", "Inconnu"), MALE("Mužjak", "Male", "Macho", "Maschio", "Mâle"), FEMALE("Ženka", "Female", "Hembra", "Femmina", "Femelle");
+    val label: String get() = tr(sr, en, es, it, fr)
 }
 
-enum class AnimalStatus(private val sr: String, private val en: String) {
-    HOME("Kod kuće", "At home"), IN_CARE("Na zbrinjavanju", "In care"), FOSTER("Privremeni smeštaj", "Foster"),
-    FOR_ADOPTION("Za udomljavanje", "For adoption"), ARCHIVED("Arhiva", "Archive");
-    val label: String get() = tr(sr, en)
+enum class AnimalStatus(private val sr: String, private val en: String, private val es: String, private val it: String, private val fr: String) {
+    HOME("Kod kuće", "At home", "En casa", "A casa", "À la maison"), IN_CARE("Na zbrinjavanju", "In care", "En cuidado", "In cura", "En soins"), FOSTER("Privremeni smeštaj", "Foster", "Casa de acogida", "Stallo", "Famille d'accueil"),
+    FOR_ADOPTION("Za udomljavanje", "For adoption", "En adopción", "In adozione", "À adopter"), ARCHIVED("Arhiva", "Archive", "Archivo", "Archivio", "Archives");
+    val label: String get() = tr(sr, en, es, it, fr)
 }
 
-enum class Origin(private val sr: String, private val en: String) {
-    UNKNOWN("Nepoznato", "Unknown"), ADOPTED("Udomljen", "Adopted"), FOUND("Pronađen", "Found"), SURRENDERED("Predat", "Surrendered"),
-    BOUGHT("Kupljen", "Bought"), BORN("Rođen kod nas", "Born here"), RESCUED("Spašen / povređen", "Rescued / injured");
-    val label: String get() = tr(sr, en)
+enum class Origin(private val sr: String, private val en: String, private val es: String, private val it: String, private val fr: String) {
+    UNKNOWN("Nepoznato", "Unknown", "Desconocido", "Sconosciuto", "Inconnu"), ADOPTED("Udomljen", "Adopted", "Adoptado", "Adottato", "Adopté"), FOUND("Pronađen", "Found", "Encontrado", "Trovato", "Trouvé"), SURRENDERED("Predat", "Surrendered", "Entregado", "Ceduto", "Cédé"),
+    BOUGHT("Kupljen", "Bought", "Comprado", "Acquistato", "Acheté"), BORN("Rođen kod nas", "Born here", "Nacido aquí", "Nato da noi", "Né chez nous"), RESCUED("Spašen / povređen", "Rescued / injured", "Rescatado / herido", "Soccorso / ferito", "Secouru / blessé");
+    val label: String get() = tr(sr, en, es, it, fr)
 }
 
 @Serializable
@@ -68,10 +68,10 @@ data class Animal(
     val updatedAt: Long = System.currentTimeMillis(),
 )
 
-enum class HealthType(private val sr: String, private val en: String) {
-    VACCINE("Vakcina", "Vaccine"), CHECKUP("Pregled", "Checkup"), DEWORM("Zaštita od parazita", "Parasite control"), LAB("Analiza / nalaz", "Lab / test result"),
-    SURGERY("Intervencija", "Procedure"), WEIGHT("Merenje težine", "Weight"), SYMPTOM("Simptom", "Symptom"), NOTE("Beleška", "Note");
-    val label: String get() = tr(sr, en)
+enum class HealthType(private val sr: String, private val en: String, private val es: String, private val it: String, private val fr: String) {
+    VACCINE("Vakcina", "Vaccine", "Vacuna", "Vaccino", "Vaccin"), CHECKUP("Pregled", "Checkup", "Consulta", "Visita", "Consultation"), DEWORM("Zaštita od parazita", "Parasite control", "Antiparasitario", "Antiparassitario", "Antiparasitaire"), LAB("Analiza / nalaz", "Lab / test result", "Análisis / resultado", "Analisi / referto", "Analyse / résultat"),
+    SURGERY("Intervencija", "Procedure", "Intervención", "Intervento", "Intervention"), WEIGHT("Merenje težine", "Weight", "Peso", "Peso", "Poids"), SYMPTOM("Simptom", "Symptom", "Síntoma", "Sintomo", "Symptôme"), NOTE("Beleška", "Note", "Nota", "Nota", "Note");
+    val label: String get() = tr(sr, en, es, it, fr)
 }
 
 @Serializable
@@ -109,10 +109,10 @@ data class Treatment(
     val updatedAt: Long = System.currentTimeMillis(),
 )
 
-enum class Repeat(private val sr: String, private val en: String) {
-    NONE("Jednom", "Once"), DAILY("Svaki dan", "Every day"), WEEKLY("Svake nedelje", "Every week"),
-    MONTHLY("Svakog meseca", "Every month"), YEARLY("Svake godine", "Every year");
-    val label: String get() = tr(sr, en)
+enum class Repeat(private val sr: String, private val en: String, private val es: String, private val it: String, private val fr: String) {
+    NONE("Jednom", "Once", "Una vez", "Una volta", "Une fois"), DAILY("Svaki dan", "Every day", "Cada día", "Ogni giorno", "Tous les jours"), WEEKLY("Svake nedelje", "Every week", "Cada semana", "Ogni settimana", "Toutes les semaines"),
+    MONTHLY("Svakog meseca", "Every month", "Cada mes", "Ogni mese", "Tous les mois"), YEARLY("Svake godine", "Every year", "Cada año", "Ogni anno", "Tous les ans");
+    val label: String get() = tr(sr, en, es, it, fr)
 }
 
 @Serializable
@@ -132,11 +132,11 @@ data class Reminder(
     val updatedAt: Long = System.currentTimeMillis(),
 )
 
-enum class Outcome(private val sr: String, private val en: String, val closed: Boolean) {
-    OPEN("U toku", "Ongoing", false), RECOVERED("Oporavljen", "Recovered", true), RELEASED("Pušten u prirodu", "Released", true),
-    ADOPTED("Udomljen", "Adopted", true), RETURNED("Vraćen vlasniku", "Returned to owner", true), TRANSFERRED("Prebačen u drugi centar", "Transferred", true),
-    DIED("Uginuo", "Died", true), EUTHANIZED("Eutanazija", "Euthanized", true);
-    val label: String get() = tr(sr, en)
+enum class Outcome(private val sr: String, private val en: String, private val es: String, private val it: String, private val fr: String, val closed: Boolean) {
+    OPEN("U toku", "Ongoing", "En curso", "In corso", "En cours", false), RECOVERED("Oporavljen", "Recovered", "Recuperado", "Guarito", "Rétabli", true), RELEASED("Pušten u prirodu", "Released", "Liberado", "Liberato", "Relâché", true),
+    ADOPTED("Udomljen", "Adopted", "Adoptado", "Adottato", "Adopté", true), RETURNED("Vraćen vlasniku", "Returned to owner", "Devuelto al propietario", "Restituito al proprietario", "Rendu au propriétaire", true), TRANSFERRED("Prebačen u drugi centar", "Transferred", "Trasladado", "Trasferito", "Transféré", true),
+    DIED("Uginuo", "Died", "Fallecido", "Deceduto", "Décédé", true), EUTHANIZED("Eutanazija", "Euthanized", "Eutanasia", "Eutanasia", "Euthanasie", true);
+    val label: String get() = tr(sr, en, es, it, fr)
 }
 
 @Serializable

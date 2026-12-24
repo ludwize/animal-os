@@ -14,6 +14,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.time.LocalDateTime
 import java.time.ZoneId
 
@@ -228,21 +229,28 @@ object Dates {
 
     private val months = listOf("jan", "feb", "mar", "apr", "maj", "jun", "jul", "avg", "sep", "okt", "nov", "dec")
     private val monthsEn = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+    /** "24. dec 2026." / "24 Dec 2026"; Spanish, Italian and French use the locale's short month ("24 dic 2026", "24 déc. 2026"). */
     fun fmtDay(epochDay: Long): String = LocalDate.ofEpochDay(epochDay).let {
-        if (L.isSr) "${it.dayOfMonth}. ${months[it.monthValue - 1]} ${it.year}." else "${it.dayOfMonth} ${monthsEn[it.monthValue - 1]} ${it.year}"
+        when (L.current) {
+            AppLang.SR -> "${it.dayOfMonth}. ${months[it.monthValue - 1]} ${it.year}."
+            AppLang.EN -> "${it.dayOfMonth} ${monthsEn[it.monthValue - 1]} ${it.year}"
+            else -> it.format(DateTimeFormatter.ofPattern("d MMM yyyy", L.locale))
+        }
     }
     fun fmtTime(minutes: Int) = "%02d:%02d".format(minutes / 60, minutes % 60)
-    fun fmtDateTime(millis: Long) = "${fmtDay(dayOf(millis))} ${tr("u", "at")} ${fmtTime(minutesOf(millis))}"
+    fun fmtDateTime(millis: Long) = "${fmtDay(dayOf(millis))} ${tr("u", "at", "a las", "alle", "à")} ${fmtTime(minutesOf(millis))}"
 
-    /** "3 god. 2 mes." style age */
+    /** "3 god. 2 mes." / "3 y 2 mo" style age; Spanish, Italian and French spell the words out ("3 años 2 meses"). */
     fun age(birthDay: Long?): String {
         if (birthDay == null) return ""
         val p = java.time.Period.between(LocalDate.ofEpochDay(birthDay), LocalDate.now())
+        val y = "${p.years} ${Words.year.of(p.years)}"
+        val m = "${p.months} ${Words.month.of(p.months)}"
         return when {
-            p.years > 0 && p.months > 0 -> tr("${p.years} god. ${p.months} mes.", "${p.years} y ${p.months} mo")
-            p.years > 0 -> tr("${p.years} god.", "${p.years} y")
-            p.months > 0 -> tr("${p.months} mes.", "${p.months} mo")
-            else -> tr("${p.days} dana", "${p.days} days")
+            p.years > 0 && p.months > 0 -> tr("${p.years} god. ${p.months} mes.", "${p.years} y ${p.months} mo", "$y $m", "$y $m", "$y $m")
+            p.years > 0 -> tr("${p.years} god.", "${p.years} y", y, y, y)
+            p.months > 0 -> tr("${p.months} mes.", "${p.months} mo", m, m, m)
+            else -> "${p.days} ${Words.day.of(p.days)}"
         }
     }
 
@@ -250,10 +258,10 @@ object Dates {
         val d = dayOf(millis) - today()
         val time = fmtTime(minutesOf(millis))
         return when (d) {
-            0L -> tr("Danas u $time", "Today at $time")
-            1L -> tr("Sutra u $time", "Tomorrow at $time")
-            -1L -> tr("Juče u $time", "Yesterday at $time")
-            in 2..6 -> tr("Za $d dana, $time", "In $d days, $time")
+            0L -> tr("Danas u $time", "Today at $time", "Hoy a las $time", "Oggi alle $time", "Aujourd'hui à $time")
+            1L -> tr("Sutra u $time", "Tomorrow at $time", "Mañana a las $time", "Domani alle $time", "Demain à $time")
+            -1L -> tr("Juče u $time", "Yesterday at $time", "Ayer a las $time", "Ieri alle $time", "Hier à $time")
+            in 2..6 -> tr("Za $d dana, $time", "In $d days, $time", "En $d días, $time", "Tra $d giorni, $time", "Dans $d jours, $time")
             else -> fmtDateTime(millis)
         }
     }

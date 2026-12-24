@@ -4,15 +4,15 @@ import android.content.Context
 import android.content.SharedPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 
-enum class ThemeMode(private val sr: String, private val en: String) {
-    DARK("Tamna", "Dark"), LIGHT("Svetla", "Light"), SYSTEM("Kao sistem", "System");
-    val label: String get() = tr(sr, en)
+enum class ThemeMode(private val sr: String, private val en: String, private val es: String, private val it: String, private val fr: String) {
+    DARK("Tamna", "Dark", "Oscuro", "Scuro", "Sombre"), LIGHT("Svetla", "Light", "Claro", "Chiaro", "Clair"), SYSTEM("Kao sistem", "System", "Sistema", "Sistema", "Système");
+    val label: String get() = tr(sr, en, es, it, fr)
 }
 
 /** OWNER hides shelter parts (cases tab, care statuses); SHELTER shows everything. Same data either way. */
-enum class AppMode(private val sr: String, private val en: String) {
-    OWNER("Vlasnik (moje životinje)", "Owner (my pets)"), SHELTER("Azil ili centar", "Shelter or rescue centre");
-    val label: String get() = tr(sr, en)
+enum class AppMode(private val sr: String, private val en: String, private val es: String, private val it: String, private val fr: String) {
+    OWNER("Vlasnik (moje životinje)", "Owner (my pets)", "Propietario (mis mascotas)", "Proprietario (i miei animali)", "Propriétaire (mes animaux)"), SHELTER("Azil ili centar", "Shelter or rescue centre", "Refugio o centro de rescate", "Rifugio o centro di recupero", "Refuge ou centre de sauvetage");
+    val label: String get() = tr(sr, en, es, it, fr)
 }
 
 object Prefs {

@@ -9,9 +9,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 
-enum class Tab(private val sr: String, private val en: String) {
-    ANIMALS("Životinje", "Animals"), REMINDERS("Podsetnici", "Reminders"), CASES("Slučajevi", "Cases"), SETTINGS("Podešavanja", "Settings");
-    val label: String get() = com.ludwize.animalcare.data.tr(sr, en)
+enum class Tab(private val sr: String, private val en: String, private val es: String, private val it: String, private val fr: String) {
+    ANIMALS("Životinje", "Animals", "Animales", "Animali", "Animaux"), REMINDERS("Podsetnici", "Reminders", "Recordatorios", "Promemoria", "Rappels"), CASES("Slučajevi", "Cases", "Casos", "Casi", "Dossiers"), SETTINGS("Podešavanja", "Settings", "Ajustes", "Impostazioni", "Paramètres");
+    val label: String get() = com.ludwize.animalcare.data.tr(sr, en, es, it, fr)
 }
 
 sealed class Route {
