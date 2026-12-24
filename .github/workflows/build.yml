@@ -159,6 +159,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/publish-log.sh ${{ matrix.flavor == 'github' && 'smoke' || 'smoke-play' }} smoke
 
+      # PR screenshots go to their own folder on ci-logs (pr-smoke-<flavor>), so they can be read
+      # through the REST contents API without touching main's smoke folders. Same-repo PRs only.
+      - name: Publish PR smoke results
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/publish-log.sh pr-smoke-${{ matrix.flavor }} smoke
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:

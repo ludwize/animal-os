@@ -72,6 +72,21 @@ PY
 
 scroll() { adb shell input swipe $((W / 2)) $((H * 3 / 4)) $((W / 2)) $((H / 4)) 400; sleep 2; }
 back() { adb shell input keyevent KEYCODE_BACK; sleep 2; }
+scroll_up() { adb shell input swipe $((W / 2)) $((H / 4)) $((W / 2)) $((H * 3 / 4)) 400; sleep 1; }
+# scroll down (small steps) until a text is on screen, without tapping it
+see_until() {
+  for k in 1 2 3 4 5 6 7 8; do
+    adb shell rm -f /sdcard/ui.xml
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    if adb shell cat /sdcard/ui.xml 2>/dev/null | grep -q "text=\"$1\""; then
+      # the text may sit right above the bottom bar: two more small steps so the whole card shows
+      for j in 1 2; do adb shell input swipe $((W / 2)) $((H * 3 / 5)) $((W / 2)) $((H * 2 / 5)) 400; sleep 1; done
+      echo "seen $1" >> "$OUT/steps.txt"; return
+    fi
+    adb shell input swipe $((W / 2)) $((H * 3 / 5)) $((W / 2)) $((H * 2 / 5)) 400; sleep 2
+  done
+  echo "NOT SEEN: $1" >> "$OUT/steps.txt"
+}
 # scroll down until an exact text is visible, then tap it
 tap_find() {
   for k in 1 2 3 4 5 6; do
@@ -168,8 +183,23 @@ tap_text "Lola"
 sleep 2
 shot 63-lola-light
 back
+# shelters link under the animal list
+for i in 1 2 3; do scroll; done
+shot 64-animals-bottom-shelters
 tap_text "Podešavanja"
 tap_text "Tamna"
+# shelters card near the bottom of Settings; tapping it opens the browser (or a toast if none)
+see_until "Azili i udomljavanje"
+shot 65-settings-shelters
+tap_text "Azili i udomljavanje" exact
+sleep 5
+shot 66-shelters-opened
+adb shell dumpsys activity activities | grep -m3 -E "topResumedActivity|mResumedActivity" > "$OUT/shelters-open.txt" 2>&1 || true
+adb logcat -d | grep -E "shelters open:|act=android.intent.action.VIEW" | tail -5 >> "$OUT/shelters-open.txt" 2>&1 || true
+adb shell am start -W -n $PKG/com.ludwize.animalcare.ui.MainActivity >/dev/null 2>&1
+sleep 2
+# back to the top of Settings, where the language chips are
+for i in 1 2 3 4 5 6; do scroll_up; done
 
 # --- English: switch the app language, check the main screens
 tap_text "English"
@@ -192,6 +222,9 @@ shot 75-cases-en
 tap_text "Settings"
 sleep 2
 scroll; shot 76-settings-en-scroll
+see_until "Shelters and adoption"
+shot 76b-settings-en-shelters
+for i in 1 2 3 4 5 6; do scroll_up; done
 # owner mode hides the Cases tab (reopen Settings so the Mode chips are on screen)
 tap_text "Animals"
 tap_text "Settings"
@@ -235,4 +268,5 @@ if [ -s "$OUT/crash.txt" ]; then echo "CRASH" >> "$OUT/status.txt"; fi
 rm -f "$OUT/logcat.txt" "$OUT/ui.xml" "$OUT/tap.txt"
 cat "$OUT/status.txt" "$OUT/steps.txt"
 echo "--- vet pdf:"; cat "$OUT/pdf.txt" 2>/dev/null
+echo "--- shelters link:"; cat "$OUT/shelters-open.txt" 2>/dev/null
 exit 0

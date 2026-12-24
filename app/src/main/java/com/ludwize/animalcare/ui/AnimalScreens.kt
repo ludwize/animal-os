@@ -96,6 +96,7 @@ fun AnimalsScreen(pad: PaddingValues) {
                 .sortedBy { it.name.lowercase() }
             if (list.isEmpty()) Empty(if (archived) tr("Arhiva je prazna", "The archive is empty") else tr("Nema rezultata", "No results"))
             list.forEach { a -> AnimalRow(a) }
+            if (!archived) SheltersLink()
         }
         ExtendedFloatingActionButton(
             onClick = { nav.go(Route.AnimalEdit(null)) },
