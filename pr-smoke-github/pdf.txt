@@ -1,4 +1,4 @@
-12-24 12:51:36.525  2789  2914 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
-12-24 12:51:36.528  1718  2213 W LocationOracle: No location returned by GMS core getLastLocation()
-12-24 12:51:36.529  1718  3845 I NetworkRecognitionRnr: Using pair HTTP connection
-12-24 12:51:36.530  1718  1718 E A       : onError
+12-24 13:09:33.490  3162  3358 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+12-24 13:09:33.498   525  2809 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
+12-24 13:09:33.498   525  2809 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
+12-24 13:09:33.498   525  2809 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10092; state: DISABLED
