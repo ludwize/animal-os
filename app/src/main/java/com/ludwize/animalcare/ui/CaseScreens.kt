@@ -91,7 +91,8 @@ fun CaseRow(c: CaseFile, db: Db, showAnimal: Boolean = true) {
                 val days = (c.closedDay ?: Dates.today()) - c.openedDay
                 Text(
                     listOfNotNull(if (showAnimal) animal?.name else null, Dates.fmtDay(c.openedDay), "$days ${Words.day.of(days.toInt())}").joinToString(" · "),
-                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
+                    // two lines: on a small screen "· 6 giorni" no longer fits next to the outcome pill
+                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 )
             }
             ColorPill(c.outcome.label, outcomeColor(c.outcome))
