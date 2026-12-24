@@ -67,7 +67,7 @@ Namespace / Kotlin paket ostaje `com.ludwize.animalcare`.
 ## Azili i udomljavanje (PR "Shelters link", Dec 24 2026)
 - ui/Shelters.kt: kartica u Podešavanjima (pre "O aplikaciji") i tihi link ispod liste životinja. Otvara https://sharo.kravos.net/azili/ (srpski) ili /azili/en/ u pregledaču preko ACTION_VIEW, bez INTERNET dozvole (Data safety se ne menja).
 - Bez dugmeta Doniraj, bez iznosa i plaćanja u aplikaciji; naziv "Azili i udomljavanje" / "Shelters and adoption" zbog Play pravila o donacijama. Stranica vodi na stranice samih udruženja.
-- Novi jezik stranice: folder azili/<kod>/ na sajtu i grana u Shelters.url().
+- Stranica se otvara na jeziku aplikacije: /azili/ (sr), /azili/en|es|it|fr/. Novi jezik: folder azili/<kod>/ na sajtu i grana u Shelters.url().
 ## Španski, italijanski, francuski (PR "Languages", Dec 24 2026)
 - Pet jezika: tr("srpski", "English", "español", "italiano", "français") (data/Lang.kt). tr nema kraći oblik, pa prevod koji fali ne prolazi build. Novi tekst uvek sa svih pet.
 - AppLang: SYSTEM, SR, EN, ES, IT, FR. "Kao sistem" bira jezik telefona ako je jedan od ovih (sr/hr/bs = srpski), inače engleski. locales_config ima es, it, fr.
