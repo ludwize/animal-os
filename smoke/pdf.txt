@@ -1,4 +1,4 @@
-12-24 13:31:48.580  2588  2819 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
-12-24 13:31:48.591   519  2192 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
-12-24 13:31:48.591   519  2192 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
-12-24 13:31:48.591   519  2192 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10092; state: DISABLED
+12-24 14:11:38.899  3037  3212 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+12-24 14:11:38.900   521   593 W InputManager-JNI: Input channel object '4991e20 com.ludwize.animalcare/com.ludwize.animalcare.ui.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 14:11:38.901  1577  1577 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
+12-24 14:11:38.904   521   521 D ActivityManager: sync unfroze 1521 com.google.android.ext.services for 6
