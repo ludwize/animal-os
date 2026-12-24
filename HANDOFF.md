@@ -75,3 +75,7 @@ Namespace / Kotlin paket ostaje `com.ludwize.animalcare`.
 - Datumi: srpski i engleski kao ranije; es/it/fr kratki mesec po jeziku ("24 dic 2026", "24 déc. 2026"). Decimale po jeziku (L.locale).
 - Smoke: posle engleskog prolazi es, it, fr na malom ekranu (720x1280, 320 dpi): podešavanja, Lola, PDF, podsetnici, slučajevi. Slike a*/b*/c*/d* u smoke artefaktu.
 - Veterinarski izrazi su mašinski prevod, treba da ih pogleda neko kome je jezik maternji (vidi opis PR-a).
+
+## Staro ime fajla kopije (PR "Sharo names", Dec 24 2026)
+- Instalacije podešene pre preimenovanja i dalje pišu u izabrani fajl "AnimalOS-backup.zip". Backup.renameLegacyFile ga pri sledećoj kopiji preimenuje u "Sharo-backup.zip" (DocumentsContract.renameDocument); ako skladište to ne dozvoli, piše dalje u stari fajl, a "Promeni mesto" bira novi. Vraćanje radi sa bilo kojim imenom.
+- github flavor: preuzeti APK se zove Sharo-<build>.apk. Log tag "AnimalOS" i tema Theme.AnimalOS ostaju (ne vide se).

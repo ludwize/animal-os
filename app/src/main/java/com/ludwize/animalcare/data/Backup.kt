@@ -3,6 +3,7 @@ package com.ludwize.animalcare.data
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.provider.DocumentsContract
 import android.util.Log
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
@@ -34,7 +35,30 @@ object Backup {
         Prefs.backupName = MediaFiles.displayName(ctx, uri) ?: FILE_NAME
     }
 
+    /**
+     * Installs set up before the rename still write to the file chosen then ("AnimalOS-backup.zip").
+     * Rename it in place to "Sharo-…" when the storage provider allows it (Drive and local storage do);
+     * otherwise keep writing to the old file, and "Change location" picks a new one. Restore accepts any name.
+     */
+    fun renameLegacyFile(ctx: Context) {
+        val old = Prefs.backupName ?: return
+        if (!old.startsWith("AnimalOS", ignoreCase = true) && !old.startsWith("Animal OS", ignoreCase = true)) return
+        val uri = Prefs.backupUri?.let(Uri::parse) ?: return
+        val newName = "Sharo" + old.substring(if (old[6] == ' ') 9 else 8)
+        runCatching {
+            val renamed = DocumentsContract.renameDocument(ctx.contentResolver, uri, newName) ?: uri
+            if (renamed != uri) {
+                runCatching { ctx.contentResolver.releasePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
+                takePermission(ctx, renamed)
+            } else {
+                Prefs.backupName = MediaFiles.displayName(ctx, uri) ?: newName
+            }
+            Log.i(TAG, "backup file renamed: $old -> ${Prefs.backupName}")
+        }.onFailure { Log.w(TAG, "backup file rename not possible: ${it.message}") }
+    }
+
     suspend fun backupNow(ctx: Context): Result<Long> = withContext(Dispatchers.IO) {
+        renameLegacyFile(ctx)
         val target = Prefs.backupUri ?: return@withContext Result.failure(IllegalStateException(tr("Nije izabrano mesto za rezervnu kopiju", "No backup location chosen", "No se ha elegido dónde guardar la copia", "Nessuna posizione scelta per il backup", "Aucun emplacement de sauvegarde choisi")))
         runCatching {
             Store.flushBlocking()

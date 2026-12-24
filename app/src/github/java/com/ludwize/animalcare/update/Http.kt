@@ -11,7 +11,7 @@ object Http {
         client = OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
-            .addInterceptor { chain -> chain.proceed(chain.request().newBuilder().header("User-Agent", "AnimalOS-Android").build()) }
+            .addInterceptor { chain -> chain.proceed(chain.request().newBuilder().header("User-Agent", "Sharo-Android").build()) }
             .build()
     }
     fun client(): OkHttpClient = client ?: OkHttpClient()
