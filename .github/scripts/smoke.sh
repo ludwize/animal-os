@@ -71,6 +71,8 @@ PY
 }
 
 scroll() { adb shell input swipe $((W / 2)) $((H * 3 / 4)) $((W / 2)) $((H / 4)) 400; sleep 2; }
+# back to the top of a scrolled page (Settings keeps its scroll position between tabs)
+scroll_top() { for k in 1 2 3 4 5 6; do adb shell input swipe $((W / 2)) $((H / 4)) $((W / 2)) $((H * 3 / 4)) 200; done; sleep 2; }
 back() { adb shell input keyevent KEYCODE_BACK; sleep 2; }
 scroll_up() { adb shell input swipe $((W / 2)) $((H / 4)) $((W / 2)) $((H * 3 / 4)) 400; sleep 1; }
 # scroll down (small steps) until a text is on screen, without tapping it
@@ -202,6 +204,7 @@ sleep 2
 for i in 1 2 3 4 5 6; do scroll_up; done
 
 # --- English: switch the app language, check the main screens
+scroll_top
 tap_text "English"
 sleep 4
 shot 70-settings-en
@@ -251,6 +254,7 @@ lang_pass() {
   tap_text "$PREV_ANIMALS"
   tap_text "$PREV_SETTINGS"
   sleep 2
+  scroll_top
   tap_find "$chip"
   sleep 4
   shot "a0-$code-settings"
