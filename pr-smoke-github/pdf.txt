@@ -1,4 +1,4 @@
-12-24 12:50:02.771  2654  2848 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
-12-24 12:50:02.774  1410  3289 W .gms.persistent: Long monitor contention with owner netscheduler-queue-handler (3065) at void bytb.o(int)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4) waiters=0 in int bytb.r(byps) for 533ms
-12-24 12:50:02.780  1459  4602 I GmsDebugLogger: [101] +mlkit.ocr.common:1
-12-24 12:50:02.780   520  1896 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
+12-24 12:51:36.525  2789  2914 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
+12-24 12:51:36.528  1718  2213 W LocationOracle: No location returned by GMS core getLastLocation()
+12-24 12:51:36.529  1718  3845 I NetworkRecognitionRnr: Using pair HTTP connection
+12-24 12:51:36.530  1718  1718 E A       : onError
