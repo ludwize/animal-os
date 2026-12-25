@@ -48,6 +48,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         if (intent?.getBooleanExtra(EXTRA_DEMO, false) == true && Demo.isEmulator()) Demo.seedIfEmpty()
+        intent?.getStringExtra("demo_lang")?.let { l -> if (Demo.isEmulator()) runCatching { DemoShots.seedIfEmpty(com.ludwize.animalcare.data.AppLang.valueOf(l)) } }
+        intent?.getStringExtra("demo_mode")?.let { m -> if (Demo.isEmulator()) runCatching { Prefs.setMode(com.ludwize.animalcare.data.AppMode.valueOf(m)) } }
         handleIntent(intent)
         setContent {
             val theme by Prefs.theme.collectAsState()

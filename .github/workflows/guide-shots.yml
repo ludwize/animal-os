@@ -1,0 +1,51 @@
+name: guide-shots
+
+# Screenshots for the how-to page on sharo.kravos.net (branch claude/guide-shots only, never merged).
+permissions:
+  contents: write
+
+on:
+  push:
+    branches: [claude/guide-shots]
+  workflow_dispatch:
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build play APK (debug-signed, screenshots only)
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assemblePlayRelease 2>&1 | tee build.log
+          mkdir -p out && cp app/build/outputs/apk/play/release/app-play-release.apk out/
+      - name: Publish build log on failure
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/publish-log.sh guide-shots-build build.log
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Take screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none
+          script: bash .github/scripts/guide-shots.sh
+      - name: Publish shots to ci-logs branch
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/publish-log.sh guide-shots shots
