@@ -100,9 +100,14 @@ run_lang() {
   tap_text "$SHARE"
   sleep 1
   shot 04-share-dialog
+  # fresh install state again, seeded straight into shelter mode (keeps the case data in this run)
   adb shell am force-stop $PKG
-  adb shell am start -W -n $PKG/com.ludwize.animalcare.ui.MainActivity --es demo_mode SHELTER > /dev/null 2>&1
-  sleep 6
+  adb shell pm clear $PKG > /dev/null
+  adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
+  adb shell appops set $PKG SCHEDULE_EXACT_ALARM allow >/dev/null 2>&1 || true
+  adb shell am start -W -n $PKG/com.ludwize.animalcare.ui.MainActivity --es demo_lang $L --es demo_mode SHELTER > /dev/null 2>&1
+  sleep 8
+  shot 05a-shelter-start
   tap_text "$CASES" exact
   tap_text "$CASE"
   sleep 2
