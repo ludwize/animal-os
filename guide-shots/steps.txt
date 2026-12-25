@@ -8,6 +8,7 @@ SR shot 03-max-scroll-4
 SR shot 03-max-scroll-5
 tapped Podeli karton
 SR shot 04-share-dialog
+SR shot 05a-shelter-start
 tapped Slučajevi
 tapped Povređena noga
 SR shot 05-case
@@ -21,6 +22,7 @@ EN shot 03-max-scroll-4
 EN shot 03-max-scroll-5
 tapped Share record
 EN shot 04-share-dialog
+EN shot 05a-shelter-start
 tapped Cases
 tapped Injured leg
 EN shot 05-case
@@ -34,6 +36,7 @@ ES shot 03-max-scroll-4
 ES shot 03-max-scroll-5
 tapped Compartir historial
 ES shot 04-share-dialog
+ES shot 05a-shelter-start
 tapped Casos
 tapped Pata herida
 ES shot 05-case
@@ -47,8 +50,9 @@ IT shot 03-max-scroll-4
 IT shot 03-max-scroll-5
 tapped Condividi libretto
 IT shot 04-share-dialog
+IT shot 05a-shelter-start
 tapped Casi
-NOT FOUND: Zampa ferita
+tapped Zampa ferita
 IT shot 05-case
 FR shot 01-animals
 tapped Max
@@ -60,6 +64,7 @@ FR shot 03-max-scroll-4
 FR shot 03-max-scroll-5
 tapped Partager le carnet
 FR shot 04-share-dialog
+FR shot 05a-shelter-start
 tapped Dossiers
-NOT FOUND: Patte blessée
+tapped Patte blessée
 FR shot 05-case
