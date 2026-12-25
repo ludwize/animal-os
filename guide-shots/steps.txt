@@ -1,0 +1,65 @@
+SR shot 01-animals
+tapped Max
+SR shot 02-max
+SR shot 03-max-scroll-1
+SR shot 03-max-scroll-2
+SR shot 03-max-scroll-3
+SR shot 03-max-scroll-4
+SR shot 03-max-scroll-5
+tapped Podeli karton
+SR shot 04-share-dialog
+tapped Slučajevi
+tapped Povređena noga
+SR shot 05-case
+EN shot 01-animals
+tapped Max
+EN shot 02-max
+EN shot 03-max-scroll-1
+EN shot 03-max-scroll-2
+EN shot 03-max-scroll-3
+EN shot 03-max-scroll-4
+EN shot 03-max-scroll-5
+tapped Share record
+EN shot 04-share-dialog
+tapped Cases
+tapped Injured leg
+EN shot 05-case
+ES shot 01-animals
+tapped Max
+ES shot 02-max
+ES shot 03-max-scroll-1
+ES shot 03-max-scroll-2
+ES shot 03-max-scroll-3
+ES shot 03-max-scroll-4
+ES shot 03-max-scroll-5
+tapped Compartir historial
+ES shot 04-share-dialog
+tapped Casos
+tapped Pata herida
+ES shot 05-case
+IT shot 01-animals
+tapped Max
+IT shot 02-max
+IT shot 03-max-scroll-1
+IT shot 03-max-scroll-2
+IT shot 03-max-scroll-3
+IT shot 03-max-scroll-4
+IT shot 03-max-scroll-5
+tapped Condividi libretto
+IT shot 04-share-dialog
+tapped Casi
+NOT FOUND: Zampa ferita
+IT shot 05-case
+FR shot 01-animals
+tapped Max
+FR shot 02-max
+FR shot 03-max-scroll-1
+FR shot 03-max-scroll-2
+FR shot 03-max-scroll-3
+FR shot 03-max-scroll-4
+FR shot 03-max-scroll-5
+tapped Partager le carnet
+FR shot 04-share-dialog
+tapped Dossiers
+NOT FOUND: Patte blessée
+FR shot 05-case
