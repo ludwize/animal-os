@@ -1,0 +1,7 @@
+OK animal-form (landscape was cur=640x320)
+OK animal-form after process was killed
+OK health-form (landscape was cur=640x320)
+OK treatment-form (landscape was cur=640x320)
+OK reminder-form (landscape was cur=640x320)
+OK case-form (landscape was cur=640x320)
+OK case-note (landscape was cur=640x320)
