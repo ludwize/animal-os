@@ -1,4 +1,4 @@
-12-29 15:57:39.766  2933  3158 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
-12-29 15:57:39.767  1649  2491 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:387)
-12-29 15:57:39.767  1649  2491 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner.scanDirectory(ModernMediaScanner.java:246)
-12-29 15:57:39.767  1649  2491 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.scanDirectory(MediaProvider.java:1939)
+12-29 16:05:46.467  2686  2836 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
+12-29 16:05:46.471   522  1824 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
+12-29 16:05:46.471   522  1824 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
+12-29 16:05:46.472   522  1824 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10092; state: DISABLED

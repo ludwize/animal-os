@@ -2,6 +2,13 @@ Starting: Intent { cmp=com.ludwize.animalcare/.ui.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.ludwize.animalcare/.ui.MainActivity
-TotalTime: 4793
-WaitTime: 4796
+TotalTime: 2337
+WaitTime: 2358
+Complete
+Starting: Intent { cmp=com.ludwize.animalcare/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.ludwize.animalcare/.ui.MainActivity
+TotalTime: 448
+WaitTime: 451
 Complete
