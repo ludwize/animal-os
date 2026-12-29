@@ -27,6 +27,9 @@ object Rules {
     /** Marks a reminder done. Repeating ones move to their next occurrence (and a done copy is kept as history). */
     fun complete(db: Db, id: String, now: Long): Db {
         val r = db.reminders.firstOrNull { it.id == id } ?: return db
+        if (r.done) return db
+        // A double tap: this repeating reminder was moved forward a moment ago, don't skip the next dose too.
+        if (r.repeat != Repeat.NONE && now - r.updatedAt < 1500 && db.reminders.any { it.done && it.doneAt == r.updatedAt }) return db
         val doneCopy = r.copy(id = if (r.repeat == Repeat.NONE) r.id else newId(), done = true, doneAt = now, updatedAt = now)
         val others = db.reminders.filterNot { it.id == id }
         if (r.repeat == Repeat.NONE) return db.copy(reminders = others + doneCopy)
@@ -38,6 +41,10 @@ object Rules {
         return db.copy(reminders = others + doneCopy + listOfNotNull(moved))
     }
 
+    /** True if a notification shown for the occurrence at [shownAt] still refers to an open one. */
+    fun stillOpen(db: Db, id: String, shownAt: Long?): Boolean =
+        db.reminders.any { it.id == id && !it.done && (shownAt == null || it.at == shownAt) }
+
     /** Moves only the current occurrence to [until]; later ones keep the original schedule. */
     fun postpone(db: Db, id: String, until: Long, now: Long): Db {
         val r = db.reminders.firstOrNull { it.id == id } ?: return db
@@ -45,20 +52,50 @@ object Rules {
         return db.copy(reminders = db.reminders.filterNot { it.id == id } + moved)
     }
 
-    /** Open reminders for a treatment, one per daily time. [history] is this treatment's done reminders. */
-    fun treatmentReminders(t: Treatment, animalName: String, history: List<Reminder>, now: Long): List<Reminder> {
+    private fun scheduled(r: Reminder) = r.baseAt ?: r.at
+
+    /**
+     * Open reminders for treatment [t] after saving it over [old]. [existing] are all its reminders.
+     * A dose already given does not come back and an overdue one does not disappear.
+     */
+    fun treatmentReminders(old: Treatment?, t: Treatment, animalName: String, existing: List<Reminder>, now: Long): List<Reminder> {
         if (!t.active) return emptyList()
         val title = "${t.name}${if (t.dose.isNotBlank()) " — ${t.dose}" else ""}" + if (animalName.isNotBlank()) " ($animalName)" else ""
-        return t.times.sorted().mapNotNull { minutes ->
-            var at = Dates.millisOf(t.startDay, minutes)
-            if (t.repeat == Repeat.NONE) {
-                // A one-time dose keeps its time even if it is past (it shows as overdue), unless already done.
-                if (history.any { (it.baseAt ?: it.at) == at }) return@mapNotNull null
-            } else {
-                while (at < now - 60_000) at = Dates.next(at, t.repeat)
+        val (done, open) = existing.partition { it.done }
+        val sameSchedule = old != null && old.active && old.repeat == t.repeat && old.startDay == t.startDay
+        val times = t.times.distinct().sorted()
+        val kept: Map<Int, Reminder> = if (!sameSchedule) emptyMap() else
+            times.mapNotNull { m -> open.firstOrNull { Dates.minutesOf(scheduled(it)) == m }?.let { m to it } }.toMap()
+        // A changed time of day takes over the day its old slot had reached (given today -> starts tomorrow).
+        val replaced = if (!sameSchedule) emptyList() else (open - kept.values.toSet()).sortedBy { Dates.minutesOf(scheduled(it)) }
+        val movedTo = times.filter { it !in kept && it !in old?.times.orEmpty() }.zip(replaced).toMap()
+        return times.mapNotNull { minutes ->
+            val keep = kept[minutes]
+            val at = if (keep != null) keep.at else {
+                val from = movedTo[minutes]
+                var at = Dates.millisOf(if (from != null) Dates.dayOf(scheduled(from)) else t.startDay, minutes)
+                val given = done.filter { Dates.minutesOf(scheduled(it)) == minutes }.maxOfOrNull { scheduled(it) }
+                if (t.repeat == Repeat.NONE) {
+                    // A one-time dose keeps its time even if it is past (it shows as overdue), unless already done.
+                    if (given != null && given >= at) return@mapNotNull null
+                } else {
+                    while ((from == null && at < now - 60_000) || (given != null && at <= given)) at = Dates.next(at, t.repeat)
+                }
+                at
             }
-            if (t.endDay != null && at > endOf(t.endDay)) null
-            else Reminder(animalId = t.animalId, title = title, at = at, repeat = t.repeat, sourceId = t.id)
+            when {
+                t.endDay != null && at > endOf(t.endDay) -> null
+                keep != null -> keep.copy(title = title)
+                else -> Reminder(animalId = t.animalId, title = title, at = at, repeat = t.repeat, sourceId = t.id)
+            }
         }
+    }
+
+    /** Open reminders of a health entry after saving it over [old]; editing anything but the due date keeps them as they are. */
+    fun healthReminders(old: HealthEntry?, e: HealthEntry, title: String, existing: List<Reminder>): List<Reminder> {
+        val open = existing.filterNot { it.done }
+        if (old != null && old.nextDueDay == e.nextDueDay) return open.map { it.copy(title = title) }
+        val due = e.nextDueDay ?: return emptyList()
+        return listOf(Reminder(id = open.firstOrNull()?.id ?: newId(), animalId = e.animalId, title = title, at = Dates.millisOf(due, 9 * 60), sourceId = e.id))
     }
 }

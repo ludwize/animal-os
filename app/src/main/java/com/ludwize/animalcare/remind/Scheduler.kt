@@ -35,6 +35,7 @@ object Scheduler {
     const val ACTION_DONE = "com.ludwize.animalcare.DONE"
     const val ACTION_SNOOZE = "com.ludwize.animalcare.SNOOZE"
     const val EXTRA_ID = "reminderId"
+    const val EXTRA_AT = "reminderAt"
 
     fun createChannel(ctx: Context) {
         val ch = NotificationChannel(CHANNEL, tr("Podsetnici", "Reminders", "Recordatorios", "Promemoria", "Rappels"), NotificationManager.IMPORTANCE_HIGH).apply {
@@ -106,7 +107,7 @@ object Scheduler {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         fun action(a: String) = PendingIntent.getBroadcast(
-            ctx, code + a.hashCode(), Intent(ctx, ActionReceiver::class.java).setAction(a).putExtra(EXTRA_ID, r.id),
+            ctx, code + a.hashCode(), Intent(ctx, ActionReceiver::class.java).setAction(a).putExtra(EXTRA_ID, r.id).putExtra(EXTRA_AT, r.at),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val n = NotificationCompat.Builder(ctx, CHANNEL)
@@ -133,7 +134,9 @@ class AlarmReceiver : BroadcastReceiver() {
 class ActionReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         val id = intent.getStringExtra(Scheduler.EXTRA_ID) ?: return
-        when (intent.action) {
+        val shownAt = if (intent.hasExtra(Scheduler.EXTRA_AT)) intent.getLongExtra(Scheduler.EXTRA_AT, 0) else null
+        // An old notification must not mark or move a later dose.
+        if (Rules.stillOpen(Store.db.value, id, shownAt)) when (intent.action) {
             Scheduler.ACTION_DONE -> Store.completeReminder(id)
             Scheduler.ACTION_SNOOZE -> Store.snoozeReminder(id, 30)
         }

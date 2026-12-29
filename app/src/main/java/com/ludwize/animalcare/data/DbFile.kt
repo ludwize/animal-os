@@ -57,6 +57,30 @@ object DbFile {
         }
     }
 
+    /**
+     * Puts the files from [from] into [into], then call [prune]. Nothing that was there is deleted here,
+     * and each file appears whole or not at all, so a failure half way loses nothing.
+     */
+    fun addFiles(from: File, into: File) {
+        into.mkdirs()
+        from.listFiles()?.filter { it.isFile }?.forEach { f ->
+            val target = File(into, f.name)
+            if (target.isFile && target.length() == f.length()) return@forEach
+            val tmp = File(into, f.name + ".tmp")
+            try {
+                replace(target) { out -> f.inputStream().use { it.copyTo(out) } }
+            } finally {
+                tmp.delete()
+            }
+        }
+    }
+
+    /** Deletes files in [dir] that [from] does not have. */
+    fun prune(dir: File, from: File) {
+        val keep = from.list()?.toSet().orEmpty()
+        dir.listFiles()?.filter { it.isFile && it.name !in keep }?.forEach { it.delete() }
+    }
+
     fun unzip(input: InputStream, into: File) {
         ZipInputStream(input).use { zip ->
             while (true) {

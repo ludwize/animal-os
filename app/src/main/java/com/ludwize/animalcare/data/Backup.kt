@@ -59,6 +59,11 @@ object Backup {
         val target = Prefs.backupUri ?: return@withContext Result.failure(IllegalStateException(tr("Nije izabrano mesto za rezervnu kopiju", "No backup location chosen", "No se ha elegido dónde guardar la copia", "Nessuna posizione scelta per il backup", "Aucun emplacement de sauvegarde choisi")))
         runCatching {
             Store.flushBlocking()
+            // With no animals there is nothing to save, and writing would wipe a copy made earlier (new phone).
+            if (Store.db.value.animals.isEmpty() && hasContent(ctx, Uri.parse(target))) {
+                Prefs.dataProblem = true // automatic backup waits for a restore or a manual backup
+                error(tr("Ovaj fajl već sadrži kopiju i nije prepisan. Vratite podatke: Podešavanja > Vrati iz kopije.", "This file already holds a backup and was not overwritten. Get your data back in Settings > Restore.", "Este archivo ya contiene una copia y no se ha sobrescrito. Recupera tus datos en Ajustes > Restaurar.", "Questo file contiene già un backup e non è stato sovrascritto. Recupera i dati in Impostazioni > Ripristina.", "Ce fichier contient déjà une sauvegarde et n'a pas été écrasé. Récupérez vos données dans Paramètres > Restaurer."))
+            }
             // Build the whole zip first: a failure here must not touch the existing backup.
             val staged = File(ctx.cacheDir, FILE_NAME)
             staged.outputStream().use { DbFile.writeZip(it, Store.db.value, Store.photosDir, Store.filesDir) }
@@ -75,18 +80,25 @@ object Backup {
         }
     }
 
+    /** If the file can't be read, assume it holds something. */
+    private fun hasContent(ctx: Context, uri: Uri): Boolean =
+        runCatching { ctx.contentResolver.openInputStream(uri)!!.use { it.read() != -1 } }.getOrDefault(true)
+
     /** Restores from a backup zip. Validates data.json before touching anything. */
     suspend fun restore(ctx: Context, uri: Uri): Result<Db> = withContext(Dispatchers.IO) {
         runCatching {
             val staging = File(ctx.cacheDir, "restore").apply { deleteRecursively(); mkdirs() }
             ctx.contentResolver.openInputStream(uri)!!.use { DbFile.unzip(it, staging) }
             val db = DbFile.read(File(staging, "data.json")) ?: error(tr("U fajlu nema ispravne baze (data.json)", "The file has no valid data (data.json)", "El archivo no contiene datos válidos (data.json)", "Il file non contiene dati validi (data.json)", "Le fichier ne contient pas de données valides (data.json)"))
-            Store.photosDir.listFiles()?.forEach { it.delete() }
-            Store.filesDir.listFiles()?.forEach { it.delete() }
-            File(staging, "photos").listFiles()?.forEach { it.copyTo(File(Store.photosDir, it.name), overwrite = true) }
-            File(staging, "files").listFiles()?.forEach { it.copyTo(File(Store.filesDir, it.name), overwrite = true) }
-            staging.deleteRecursively()
+            val photos = File(staging, "photos")
+            val files = File(staging, "files")
+            // Add the new files, save the data, and only then drop what the backup doesn't have.
+            DbFile.addFiles(photos, Store.photosDir)
+            DbFile.addFiles(files, Store.filesDir)
             Store.replace(db)
+            DbFile.prune(Store.photosDir, photos)
+            DbFile.prune(Store.filesDir, files)
+            staging.deleteRecursively()
             db
         }.onFailure { Log.e(TAG, "restore failed", it) }
     }

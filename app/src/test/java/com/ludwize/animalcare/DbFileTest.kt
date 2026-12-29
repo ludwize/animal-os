@@ -53,4 +53,16 @@ class DbFileTest {
         file.writeText("""{"version":1,"reminders":[{"id":"r","animalId":"a","title":"t","at":1}]}""")
         assertEquals(null, DbFile.read(file)!!.reminders.single().baseAt)
     }
+
+    @Test fun failedRestoreKeepsExistingFiles() {
+        val have = tmp.newFolder("have").also { File(it, "old.jpg").writeText("old") }
+        val from = tmp.newFolder("from").also { File(it, "new.jpg").writeText("new") }
+        File(have, "new.jpg/blocker").apply { parentFile!!.mkdirs(); writeText("x") } // makes the copy fail
+        assertTrue(runCatching { DbFile.addFiles(from, have) }.isFailure)
+        assertEquals("old", File(have, "old.jpg").readText())
+        File(have, "new.jpg").deleteRecursively()
+        DbFile.addFiles(from, have)
+        DbFile.prune(have, from)
+        assertEquals(listOf("new.jpg"), have.list()!!.toList())
+    }
 }

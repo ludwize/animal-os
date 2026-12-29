@@ -2,6 +2,7 @@ package com.ludwize.animalcare.data
 
 import android.content.Context
 import android.util.Log
+import androidx.core.app.NotificationManagerCompat
 import com.ludwize.animalcare.remind.Scheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -46,11 +47,29 @@ object Store {
     }
 
     /** Replaces the whole db (used by restore). */
-    fun replace(newDb: Db) { _db.value = newDb; Prefs.dataProblem = false; persist() }
+    @Synchronized
+    fun replace(newDb: Db) {
+        DbFile.write(file, newDb) // throws, so restore keeps the old files if the data can't be saved
+        cancelStaleNotifications(_db.value, newDb)
+        _db.value = newDb
+        Prefs.dataProblem = false
+        Prefs.lastChangeAt = System.currentTimeMillis()
+        io.launch { Scheduler.reschedule(appCtx) }
+    }
 
     private fun update(block: (Db) -> Db) {
-        synchronized(this) { _db.value = block(_db.value) }
+        val before: Db
+        val after: Db
+        synchronized(this) { before = _db.value; after = block(before); _db.value = after }
+        cancelStaleNotifications(before, after)
         persist()
+    }
+
+    /** A reminder that was done, moved or removed must not leave its notification (and its buttons) behind. */
+    private fun cancelStaleNotifications(before: Db, after: Db) {
+        val open = after.reminders.filterNot { it.done }.associate { it.id to it.at }
+        before.reminders.filter { !it.done && open[it.id] != it.at }
+            .forEach { NotificationManagerCompat.from(appCtx).cancel(it.id.hashCode()) }
     }
 
     private fun persist() {
@@ -105,18 +124,11 @@ object Store {
     fun saveHealth(e: HealthEntry) = update { db ->
         val n = e.copy(updatedAt = System.currentTimeMillis())
         val animalName = db.animals.firstOrNull { it.id == e.animalId }?.name.orEmpty()
+        val old = db.health.firstOrNull { it.id == e.id }
+        val title = "${e.type.label}: ${e.title}".trim() + if (animalName.isNotBlank()) " ($animalName)" else ""
+        val rems = Rules.healthReminders(old, e, title, db.reminders.filter { it.sourceId == e.id })
         val others = db.reminders.filterNot { it.sourceId == e.id && !it.done }
-        val rem = e.nextDueDay?.let { due ->
-            val existing = db.reminders.firstOrNull { it.sourceId == e.id && !it.done }
-            Reminder(
-                id = existing?.id ?: newId(),
-                animalId = e.animalId,
-                title = "${e.type.label}: ${e.title}".trim() + if (animalName.isNotBlank()) " ($animalName)" else "",
-                at = Dates.millisOf(due, 9 * 60),
-                sourceId = e.id,
-            )
-        }
-        db.copy(health = db.health.filterNot { it.id == e.id } + n, reminders = others + listOfNotNull(rem))
+        db.copy(health = db.health.filterNot { it.id == e.id } + n, reminders = others + rems)
     }
 
     fun deleteHealth(id: String) {
@@ -135,8 +147,8 @@ object Store {
         val n = t.copy(updatedAt = System.currentTimeMillis())
         val animalName = db.animals.firstOrNull { it.id == t.animalId }?.name.orEmpty()
         val keep = db.reminders.filterNot { it.sourceId == t.id && !it.done }
-        val history = db.reminders.filter { it.sourceId == t.id && it.done }
-        val rems = Rules.treatmentReminders(t, animalName, history, System.currentTimeMillis())
+        val old = db.treatments.firstOrNull { it.id == t.id }
+        val rems = Rules.treatmentReminders(old, t, animalName, db.reminders.filter { it.sourceId == t.id }, System.currentTimeMillis())
         db.copy(treatments = db.treatments.filterNot { it.id == t.id } + n, reminders = keep + rems)
     }
 
