@@ -1,4 +1,4 @@
-12-29 15:57:36.087  3074  3321 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
-12-29 15:57:36.088  1640  2317 I SP.AiAi : Scheduling: download stopped, 0 started, 0 paused, 1 scheduled, 3 pending: manifests:spelling_correction-22110320 * {W:b:I:l, bg}, kg_collections_table:collections_table_main_21980965fbd997111d89f86c16e9e090 @ {W:b:u:l, bg}, actions-ranking-table:table_5f787033cc44fc7a8804e0030b2bf848 @ {W:b:u:l, bg}
-12-29 15:57:36.088  1640  2317 I SP.AiAi : Download stopped: kg_collections_table:collections_table_main_21980965fbd997111d89f86c16e9e090, succeeded, size: 613
-12-29 15:57:36.088  1640  1640 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
+12-29 16:05:45.599  3231  3370 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
+12-29 16:05:45.607  1451  2827 W Icing   : No valid account for uploading user actions
+12-29 16:05:45.608   516   516 D ActivityManager: sync unfroze 1542 com.google.android.ext.services for 6
+12-29 16:05:45.611   334  4655 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10143 0}

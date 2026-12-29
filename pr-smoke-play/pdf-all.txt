@@ -1,0 +1,4 @@
+12-29 16:05:45.599  3231  3370 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
+12-29 16:12:20.366  3231  3370 I AnimalOS: pdf ok: Sharo-Lola.pdf, 77726 bytes
+12-29 16:14:12.267  3231  3370 I AnimalOS: pdf ok: Sharo-Lola.pdf, 75701 bytes
+12-29 16:16:03.983  3231  3370 I AnimalOS: pdf ok: Sharo-Lola.pdf, 80471 bytes
