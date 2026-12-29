@@ -1,4 +1,4 @@
-12-29 18:49:22.701  7472  7589 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
-12-29 18:49:22.705   520  2569 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
-12-29 18:49:22.705   520  2569 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
-12-29 18:49:22.705   520  2569 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10092; state: DISABLED
+12-29 19:11:11.607  7420  7543 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
+12-29 19:11:11.608   525  1911 W InputManager-JNI: Input channel object '1d93537 net.kravos.sharo/com.ludwize.animalcare.ui.MainActivity (client)' was disposed without first being removed with the input manager!
+12-29 19:11:11.612   525  2092 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
+12-29 19:11:11.612   525  2092 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
