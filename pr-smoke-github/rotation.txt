@@ -1,0 +1,7 @@
+FAIL animal-form: text lost after rotation (landscape was cur=640x320)
+FAIL animal-form: text lost after process was killed
+FAIL health-form: text lost after rotation (landscape was cur=640x320)
+FAIL treatment-form: text lost after rotation (landscape was cur=640x320)
+FAIL reminder-form: text lost after rotation (landscape was cur=640x320)
+FAIL case-form: text lost after rotation (landscape was cur=640x320)
+FAIL case-note: text lost after rotation (landscape was cur=640x320)

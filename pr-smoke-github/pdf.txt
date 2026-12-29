@@ -1,4 +1,4 @@
-12-29 18:47:02.776  3244  3425 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
-12-29 18:47:02.780   831   831 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-29 18:47:02.786   521  2834 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
-12-29 18:47:02.787   521  2834 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
+12-29 18:49:05.746  7386  7414 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
+12-29 18:49:05.748   518   886 I ImeTracker: com.ludwize.animalcare:f549bdb2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-29 18:49:05.748   518   886 I ImeTracker: com.ludwize.animalcare:f549bdb2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-29 18:49:05.749  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
