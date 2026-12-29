@@ -1,4 +1,4 @@
-12-24 13:43:15.322  2481  2683 I AnimalOS: pdf ok: Sharo-Lola.pdf, 73730 bytes
-12-24 13:43:15.325   521  1389 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10091; state: DISABLED
-12-24 13:43:15.325   521  1389 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10091; state: DISABLED
-12-24 13:43:15.326   521  1389 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10091; state: DISABLED
+12-29 15:57:36.087  3074  3321 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
+12-29 15:57:36.088  1640  2317 I SP.AiAi : Scheduling: download stopped, 0 started, 0 paused, 1 scheduled, 3 pending: manifests:spelling_correction-22110320 * {W:b:I:l, bg}, kg_collections_table:collections_table_main_21980965fbd997111d89f86c16e9e090 @ {W:b:u:l, bg}, actions-ranking-table:table_5f787033cc44fc7a8804e0030b2bf848 @ {W:b:u:l, bg}
+12-29 15:57:36.088  1640  2317 I SP.AiAi : Download stopped: kg_collections_table:collections_table_main_21980965fbd997111d89f86c16e9e090, succeeded, size: 613
+12-29 15:57:36.088  1640  1640 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
