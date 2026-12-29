@@ -1,5 +1,6 @@
 package com.ludwize.animalcare.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.ludwize.animalcare.data.tr
 import android.content.Context
 import android.content.Intent
@@ -56,7 +57,7 @@ class MediaPick(val gallery: () -> Unit, val camera: () -> Unit, val document: (
 fun rememberMediaPick(onUris: (List<Uri>) -> Unit): MediaPick {
     val ctx = LocalContext.current
     val cb by rememberUpdatedState(onUris)
-    var camUri by remember { mutableStateOf<Uri?>(null) }
+    var camUri by rememberSaveable { mutableStateOf<Uri?>(null) }
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { if (it.isNotEmpty()) cb(it) }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> val u = camUri; if (ok && u != null) cb(listOf(u)) }
     val doc = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { if (it.isNotEmpty()) cb(it) }

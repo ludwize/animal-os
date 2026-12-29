@@ -1,5 +1,6 @@
 package com.ludwize.animalcare.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.ludwize.animalcare.data.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -35,7 +36,7 @@ fun PhotoScreen(path: String) {
     val owner = db.animals.firstOrNull { file.name in it.photos }
     var scale by remember { mutableStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
-    var confirmDelete by remember { mutableStateOf(false) }
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val tf = rememberTransformableState { zoom, pan, _ ->
         scale = (scale * zoom).coerceIn(1f, 6f)
         offset = if (scale == 1f) Offset.Zero else offset + pan

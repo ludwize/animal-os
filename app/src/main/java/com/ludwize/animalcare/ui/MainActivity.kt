@@ -1,5 +1,7 @@
 package com.ludwize.animalcare.ui
 
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.DisposableEffect
 import com.ludwize.animalcare.data.AppMode
 import android.Manifest
 import android.content.Intent
@@ -48,13 +50,20 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         if (intent?.getBooleanExtra(EXTRA_DEMO, false) == true && Demo.isEmulator()) Demo.seedIfEmpty()
-        handleIntent(intent)
+        // A recreated activity gets its screen back; the intent that first opened it must not override that.
+        val saved = savedInstanceState?.getString(STATE_NAV)
+        if (saved != null) nav.restore(saved) else handleIntent(intent)
         setContent {
             val theme by Prefs.theme.collectAsState()
             AppTheme(theme) {
                 CompositionLocalProvider(LocalNav provides nav) { Root(nav) }
             }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_NAV, nav.save())
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -78,11 +87,17 @@ class MainActivity : ComponentActivity() {
     companion object {
         const val EXTRA_TAB = "tab"
         const val EXTRA_DEMO = "demo"
+        private const val STATE_NAV = "nav"
     }
 }
 
 @Composable
 private fun Root(nav: Navigator) {
+    val screens = rememberSaveableStateHolder()
+    DisposableEffect(screens) {
+        nav.onDrop = screens::removeState
+        onDispose { nav.onDrop = {} }
+    }
     // Existing installs that already have animals skip the intro (they set things up before it existed).
     var intro by remember { mutableStateOf(!Prefs.introDone && Store.db.value.animals.isEmpty()) }
     if (!intro && !Prefs.introDone) Prefs.introDone = true
@@ -130,7 +145,7 @@ private fun Root(nav: Navigator) {
         },
     ) { pad ->
         val p = if (top == null) pad else PaddingValues()
-        Box(Modifier.fillMaxSize()) { CompositionLocalProvider(LocalEntry provides entry) {
+        Box(Modifier.fillMaxSize()) { screens.SaveableStateProvider(nav.screenKey()) {
             when (top) {
                 null -> when (nav.tab.value) {
                     Tab.ANIMALS -> AnimalsScreen(p)

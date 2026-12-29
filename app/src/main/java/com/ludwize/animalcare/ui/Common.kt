@@ -1,5 +1,6 @@
 package com.ludwize.animalcare.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.ludwize.animalcare.data.tr
 import com.ludwize.animalcare.data.L
 import androidx.compose.foundation.background
@@ -163,7 +164,7 @@ fun Label(text: String) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DateField(label: String, day: Long?, onChange: (Long?) -> Unit, clearable: Boolean = true) {
-    var open by remember { mutableStateOf(false) }
+    var open by rememberSaveable { mutableStateOf(false) }
     PickerRow(label, day?.let { Dates.fmtDay(it) } ?: tr("Nije izabrano", "Not set", "Sin fecha", "Nessuna data", "Aucune date"), Icons.Filled.CalendarMonth, { open = true },
         if (clearable && day != null) ({ onChange(null) }) else null)
     if (open) {
@@ -179,7 +180,7 @@ fun DateField(label: String, day: Long?, onChange: (Long?) -> Unit, clearable: B
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TimeField(label: String, minutes: Int, onChange: (Int) -> Unit, onRemove: (() -> Unit)? = null) {
-    var open by remember { mutableStateOf(false) }
+    var open by rememberSaveable { mutableStateOf(false) }
     PickerRow(label, Dates.fmtTime(minutes), Icons.Filled.Schedule, { open = true }, onRemove)
     if (open) {
         val st = rememberTimePickerState(minutes / 60, minutes % 60, is24Hour = true)

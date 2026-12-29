@@ -1,5 +1,6 @@
 package com.ludwize.animalcare.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import android.app.Activity
 import com.ludwize.animalcare.data.AppLang
 import com.ludwize.animalcare.data.Money
@@ -53,7 +54,7 @@ fun SettingsScreen(pad: PaddingValues) {
     var auto by remember { mutableStateOf(Prefs.autoBackup) }
     var busy by remember { mutableStateOf<String?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
-    var restoreUri by remember { mutableStateOf<Uri?>(null) }
+    var restoreUri by rememberSaveable { mutableStateOf<Uri?>(null) }
     var canNotify by remember { mutableStateOf(Scheduler.canNotify(ctx)) }
     var exact by remember { mutableStateOf(Scheduler.canExact(ctx)) }
     var lang by remember { mutableStateOf(Prefs.lang) }

@@ -1,5 +1,6 @@
 package com.ludwize.animalcare.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.ludwize.animalcare.data.Prefs
 import com.ludwize.animalcare.data.tr
 import com.ludwize.animalcare.data.Words
@@ -49,8 +50,8 @@ import kotlinx.coroutines.launch
 fun AnimalsScreen(pad: PaddingValues) {
     val nav = LocalNav.current
     val db by Store.db.collectAsState()
-    var query by remember { mutableStateOf("") }
-    var archived by remember { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var archived by rememberSaveable { mutableStateOf(false) }
     Box(Modifier.fillMaxSize()) {
         Screen("Sharo", pad) {
             SelfUpdate.Banner { nav.tab(Tab.SETTINGS) }
@@ -145,9 +146,9 @@ fun AnimalDetailScreen(id: String, pad: PaddingValues) {
     val db by Store.db.collectAsState()
     val a = db.animals.firstOrNull { it.id == id }
     if (a == null) { LaunchedEffect(Unit) { nav.back() }; return }
-    var confirmDelete by remember { mutableStateOf(false) }
-    var showShare by remember { mutableStateOf(false) }
-    var showAllHealth by remember { mutableStateOf(false) }
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    var showShare by rememberSaveable { mutableStateOf(false) }
+    var showAllHealth by rememberSaveable { mutableStateOf(false) }
     var importing by remember { mutableStateOf(false) }
     val pick = rememberMediaPick { uris ->
         importing = true
@@ -335,8 +336,8 @@ fun AddTile(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String
 fun AnimalEditScreen(id: String?, pad: PaddingValues) {
     val nav = LocalNav.current
     val existing = remember(id) { id?.let { Store.animal(it) } }
-    var a by rememberKept("a") { existing ?: Animal(name = "") }
-    var confirmLeave by remember { mutableStateOf(false) }
+    var a by rememberKept { existing ?: Animal(name = "") }
+    var confirmLeave by rememberSaveable { mutableStateOf(false) }
     val dirty = a != (existing ?: Animal(id = a.id, name = "", createdAt = a.createdAt, updatedAt = a.updatedAt))
     androidx.activity.compose.BackHandler(enabled = dirty) { confirmLeave = true }
 
