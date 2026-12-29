@@ -57,7 +57,7 @@ jobs:
         run: |
           chmod +x gradlew
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace assembleGithubRelease assemblePlayRelease bundlePlayRelease 2>&1 | tee build.log
+          ./gradlew --no-daemon --stacktrace testGithubDebugUnitTest assembleGithubRelease assemblePlayRelease bundlePlayRelease 2>&1 | tee build.log
 
       - name: Publish build log on failure
         if: failure() && github.event_name != 'pull_request'

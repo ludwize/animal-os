@@ -9,8 +9,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.time.LocalDate
@@ -28,7 +26,6 @@ object Store {
     private val _db = MutableStateFlow(Db())
     val db: StateFlow<Db> = _db
     private val io = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val writeLock = Mutex()
 
     private val file get() = File(appCtx.filesDir, "data.json")
     val photosDir get() = File(appCtx.filesDir, "photos").apply { mkdirs() }
@@ -36,17 +33,20 @@ object Store {
 
     fun init(ctx: Context) {
         appCtx = ctx.applicationContext
-        _db.value = readFile(file) ?: Db()
+        val loaded = DbFile.load(file)
+        _db.value = loaded.db
+        if (loaded.damaged) {
+            Log.e(TAG, "data.json unreadable, previous version ${if (loaded.lost) "missing" else "loaded"}")
+            // With nothing to fall back on, automatic backup must not overwrite the good copy.
+            if (loaded.lost) {
+                Prefs.dataProblem = true
+                Prefs.lastBackupError = tr("Podaci na telefonu nisu mogli da se pročitaju. Vratite ih iz rezervne kopije.", "The data on this phone could not be read. Restore it from your backup.", "No se han podido leer los datos del teléfono. Restáuralos desde tu copia.", "Impossibile leggere i dati sul telefono. Ripristinali dal backup.", "Impossible de lire les données du téléphone. Restaurez-les depuis votre sauvegarde.")
+            }
+        }
     }
 
-    fun readFile(f: File): Db? = runCatching {
-        if (f.exists()) JsonFmt.decodeFromString(Db.serializer(), f.readText()) else null
-    }.onFailure { Log.e(TAG, "data.json read failed", it) }.getOrNull()
-
     /** Replaces the whole db (used by restore). */
-    fun replace(newDb: Db) { _db.value = newDb; persist() }
-
-    fun reload() { _db.value = readFile(file) ?: Db() }
+    fun replace(newDb: Db) { _db.value = newDb; Prefs.dataProblem = false; persist() }
 
     private fun update(block: (Db) -> Db) {
         synchronized(this) { _db.value = block(_db.value) }
@@ -54,23 +54,19 @@ object Store {
     }
 
     private fun persist() {
-        val snapshot = _db.value
         io.launch {
-            writeLock.withLock {
-                runCatching {
-                    val tmp = File(file.parentFile, "data.json.tmp")
-                    tmp.writeText(JsonFmt.encodeToString(Db.serializer(), snapshot))
-                    if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file) }
-                    Prefs.lastChangeAt = System.currentTimeMillis()
-                }.onFailure { Log.e(TAG, "save failed", it) }
-            }
+            flushBlocking()
             Scheduler.reschedule(appCtx)
         }
     }
 
     /** Synchronous save used by receivers before the process may die. */
+    @Synchronized
     fun flushBlocking() {
-        runCatching { file.writeText(JsonFmt.encodeToString(Db.serializer(), _db.value)) }
+        runCatching {
+            DbFile.write(file, _db.value)
+            Prefs.lastChangeAt = System.currentTimeMillis()
+        }.onFailure { Log.e(TAG, "save failed", it) }
     }
 
     private fun tomb(db: Db, kind: String, ids: Collection<String>) =
@@ -139,17 +135,8 @@ object Store {
         val n = t.copy(updatedAt = System.currentTimeMillis())
         val animalName = db.animals.firstOrNull { it.id == t.animalId }?.name.orEmpty()
         val keep = db.reminders.filterNot { it.sourceId == t.id && !it.done }
-        val now = System.currentTimeMillis()
-        val rems = if (!t.active) emptyList() else t.times.sorted().mapNotNull { minutes ->
-            var at = Dates.millisOf(t.startDay, minutes)
-            while (at < now - 60_000) at = Dates.next(at, t.repeat)
-            if (t.endDay != null && at > Dates.millisOf(t.endDay, 23 * 60 + 59)) null
-            else Reminder(
-                animalId = t.animalId,
-                title = "${t.name}${if (t.dose.isNotBlank()) " — ${t.dose}" else ""}" + if (animalName.isNotBlank()) " ($animalName)" else "",
-                at = at, repeat = t.repeat, sourceId = t.id,
-            )
-        }
+        val history = db.reminders.filter { it.sourceId == t.id && it.done }
+        val rems = Rules.treatmentReminders(t, animalName, history, System.currentTimeMillis())
         db.copy(treatments = db.treatments.filterNot { it.id == t.id } + n, reminders = keep + rems)
     }
 
@@ -163,37 +150,25 @@ object Store {
 
     // ---------- reminders ----------
     fun saveReminder(r: Reminder) = update { db ->
-        db.copy(reminders = db.reminders.filterNot { it.id == r.id } + r.copy(updatedAt = System.currentTimeMillis(), notifiedAt = null))
+        // A postponed reminder keeps its original schedule unless the time itself was edited.
+        val baseAt = db.reminders.firstOrNull { it.id == r.id }?.takeIf { it.at == r.at }?.baseAt
+        db.copy(reminders = db.reminders.filterNot { it.id == r.id } + r.copy(baseAt = baseAt, updatedAt = System.currentTimeMillis(), notifiedAt = null))
     }
 
     fun deleteReminder(id: String) = update { db ->
         db.copy(reminders = db.reminders.filterNot { it.id == id }, tombstones = tomb(db, "reminder", listOf(id)))
     }
 
-    /** Marks a reminder done. Repeating ones move to their next occurrence (and a done copy is kept as history). */
-    fun completeReminder(id: String) = update { db ->
-        val r = db.reminders.firstOrNull { it.id == id } ?: return@update db
-        val now = System.currentTimeMillis()
-        val doneCopy = r.copy(id = if (r.repeat == Repeat.NONE) r.id else newId(), done = true, doneAt = now, updatedAt = now)
-        if (r.repeat == Repeat.NONE) return@update db.copy(reminders = db.reminders.filterNot { it.id == id } + doneCopy)
-        var next = Dates.next(r.at, r.repeat)
-        while (next < now) next = Dates.next(next, r.repeat)
-        val treatmentEnd = db.treatments.firstOrNull { it.id == r.sourceId }?.endDay
-        val moved = if (treatmentEnd != null && next > Dates.millisOf(treatmentEnd, 23 * 60 + 59)) null
-        else r.copy(at = next, notifiedAt = null, updatedAt = now)
-        db.copy(reminders = db.reminders.filterNot { it.id == id } + doneCopy + listOfNotNull(moved))
-    }
+    fun completeReminder(id: String) = update { Rules.complete(it, id, System.currentTimeMillis()) }
 
-    fun snoozeReminder(id: String, minutes: Int) = update { db ->
-        val r = db.reminders.firstOrNull { it.id == id } ?: return@update db
-        db.copy(reminders = db.reminders.filterNot { it.id == id } +
-            r.copy(at = System.currentTimeMillis() + minutes * 60_000L, notifiedAt = null, updatedAt = System.currentTimeMillis()))
-    }
+    fun postponeReminder(id: String, until: Long) = update { Rules.postpone(it, id, until, System.currentTimeMillis()) }
 
-    fun markNotified(ids: Collection<String>) {
-        if (ids.isEmpty()) return
-        val now = System.currentTimeMillis()
-        update { db -> db.copy(reminders = db.reminders.map { if (it.id in ids) it.copy(notifiedAt = now) else it }) }
+    fun snoozeReminder(id: String, minutes: Int) = postponeReminder(id, System.currentTimeMillis() + minutes * 60_000L)
+
+    /** [notified]: reminder id to the time it was notified for. */
+    fun markNotified(notified: Map<String, Long>) {
+        if (notified.isEmpty()) return
+        update { db -> db.copy(reminders = db.reminders.map { r -> notified[r.id]?.let { r.copy(notifiedAt = it) } ?: r }) }
     }
 
     // ---------- cases ----------

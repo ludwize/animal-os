@@ -14,9 +14,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.TimeUnit
-import java.util.zip.ZipEntry
-import java.util.zip.ZipInputStream
-import java.util.zip.ZipOutputStream
 
 /**
  * Backup = one zip (data.json + photos/ + files/) written through the Storage Access Framework.
@@ -62,20 +59,13 @@ object Backup {
         val target = Prefs.backupUri ?: return@withContext Result.failure(IllegalStateException(tr("Nije izabrano mesto za rezervnu kopiju", "No backup location chosen", "No se ha elegido dónde guardar la copia", "Nessuna posizione scelta per il backup", "Aucun emplacement de sauvegarde choisi")))
         runCatching {
             Store.flushBlocking()
-            var bytes = 0L
-            ctx.contentResolver.openOutputStream(Uri.parse(target), "wt")!!.use { os ->
-                val counting = object : java.io.FilterOutputStream(os) {
-                    override fun write(b: ByteArray, off: Int, len: Int) { out.write(b, off, len); bytes += len }
-                    override fun write(b: Int) { out.write(b); bytes++ }
-                }
-                ZipOutputStream(counting).use { zip ->
-                    zip.putNextEntry(ZipEntry("data.json"))
-                    zip.write(JsonFmt.encodeToString(Db.serializer(), Store.db.value).toByteArray())
-                    zip.closeEntry()
-                    addDir(zip, Store.photosDir, "photos/")
-                    addDir(zip, Store.filesDir, "files/")
-                }
-            }
+            // Build the whole zip first: a failure here must not touch the existing backup.
+            val staged = File(ctx.cacheDir, FILE_NAME)
+            staged.outputStream().use { DbFile.writeZip(it, Store.db.value, Store.photosDir, Store.filesDir) }
+            val bytes = staged.length()
+            ctx.contentResolver.openOutputStream(Uri.parse(target), "wt")!!.use { os -> staged.inputStream().use { it.copyTo(os) } }
+            staged.delete()
+            Prefs.dataProblem = false
             Prefs.lastBackupAt = System.currentTimeMillis()
             Prefs.lastBackupError = null
             bytes
@@ -85,31 +75,12 @@ object Backup {
         }
     }
 
-    private fun addDir(zip: ZipOutputStream, dir: File, prefix: String) {
-        dir.listFiles()?.filter { it.isFile }?.forEach { f ->
-            zip.putNextEntry(ZipEntry(prefix + f.name))
-            f.inputStream().use { it.copyTo(zip) }
-            zip.closeEntry()
-        }
-    }
-
     /** Restores from a backup zip. Validates data.json before touching anything. */
     suspend fun restore(ctx: Context, uri: Uri): Result<Db> = withContext(Dispatchers.IO) {
         runCatching {
             val staging = File(ctx.cacheDir, "restore").apply { deleteRecursively(); mkdirs() }
-            ctx.contentResolver.openInputStream(uri)!!.use { inp ->
-                ZipInputStream(inp).use { zip ->
-                    while (true) {
-                        val e = zip.nextEntry ?: break
-                        val name = e.name
-                        if (e.isDirectory || name.contains("..")) continue
-                        val out = File(staging, name)
-                        out.parentFile?.mkdirs()
-                        out.outputStream().use { zip.copyTo(it) }
-                    }
-                }
-            }
-            val db = Store.readFile(File(staging, "data.json")) ?: error(tr("U fajlu nema ispravne baze (data.json)", "The file has no valid data (data.json)", "El archivo no contiene datos válidos (data.json)", "Il file non contiene dati validi (data.json)", "Le fichier ne contient pas de données valides (data.json)"))
+            ctx.contentResolver.openInputStream(uri)!!.use { DbFile.unzip(it, staging) }
+            val db = DbFile.read(File(staging, "data.json")) ?: error(tr("U fajlu nema ispravne baze (data.json)", "The file has no valid data (data.json)", "El archivo no contiene datos válidos (data.json)", "Il file non contiene dati validi (data.json)", "Le fichier ne contient pas de données valides (data.json)"))
             Store.photosDir.listFiles()?.forEach { it.delete() }
             Store.filesDir.listFiles()?.forEach { it.delete() }
             File(staging, "photos").listFiles()?.forEach { it.copyTo(File(Store.photosDir, it.name), overwrite = true) }
@@ -135,6 +106,8 @@ class BackupWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx
     override suspend fun doWork(): Result {
         if (Prefs.backupUri == null || !Prefs.autoBackup) return Result.success()
         if (Prefs.lastChangeAt <= Prefs.lastBackupAt) return Result.success()
+        // Never replace the existing copy on our own with an empty or unreadable database.
+        if (Prefs.dataProblem || Store.db.value.animals.isEmpty()) return Result.success()
         return if (Backup.backupNow(applicationContext).isSuccess) Result.success() else Result.retry()
     }
 }
