@@ -100,6 +100,59 @@ tap_find() {
 
 shot 01-animals
 
+# --- rotation: an open form and what was typed must survive the activity being recreated
+ROT_FAIL=0
+: > "$OUT/rotation.txt"
+ui_has() {
+  adb shell rm -f /sdcard/ui.xml
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb shell cat /sdcard/ui.xml 2>/dev/null | grep -qE "text=\"[^\"]*$1"
+}
+display_size() { adb shell dumpsys window displays | grep -m1 -oE 'cur=[0-9]+x[0-9]+' | tr -d '\r'; }
+rotate() { adb shell settings put system user_rotation $1; sleep 4; }
+fresh_app() {
+  adb shell am force-stop $PKG
+  adb shell am start -W -n $PKG/com.ludwize.animalcare.ui.MainActivity >/dev/null 2>&1
+  sleep 4
+}
+# rot_check <name> <typed text>: turn the phone to landscape and back, the text must still be in the open form
+rot_check() {
+  if ! ui_has "$2"; then echo "FAIL $1: text was not typed, test could not run" >> "$OUT/rotation.txt"; ROT_FAIL=1; return; fi
+  rotate 1
+  local land=$(display_size)
+  shot "r-$1-landscape"
+  rotate 0
+  shot "r-$1-portrait"
+  if ui_has "$2"; then echo "OK $1 (landscape was $land)" >> "$OUT/rotation.txt"
+  else echo "FAIL $1: text lost after rotation (landscape was $land)" >> "$OUT/rotation.txt"; ROT_FAIL=1; fi
+}
+type_in_first_field() { tap_text "@edit:0"; adb shell input text "$1"; sleep 2; }
+adb shell settings put system accelerometer_rotation 0
+rotate 0
+
+fresh_app; tap_text "Dodaj životinju"; type_in_first_field RotA; rot_check animal-form RotA
+
+# same form, now with the whole process killed in the background (Android does that when memory is low)
+adb shell input keyevent KEYCODE_HOME; sleep 3
+adb shell am kill $PKG; sleep 2
+if [ -z "$(adb shell pidof $PKG | tr -d '\r')" ]; then
+  adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.ludwize.animalcare.ui.MainActivity >/dev/null 2>&1
+  sleep 5
+  shot r-process-killed
+  if ui_has RotA; then echo "OK animal-form after process was killed" >> "$OUT/rotation.txt"
+  else echo "FAIL animal-form: text lost after process was killed" >> "$OUT/rotation.txt"; ROT_FAIL=1; fi
+else
+  echo "SKIPPED process kill: process still alive after am kill" >> "$OUT/rotation.txt"
+fi
+
+fresh_app; tap_text "Lola"; tap_find "Besnilo"; type_in_first_field RotB; rot_check health-form RotB
+fresh_app; tap_text "Lola"; tap_find "Apoquel — 1/2 tablete"; type_in_first_field RotC; rot_check treatment-form RotC
+fresh_app; tap_text "Podsetnici"; tap_text "Novi podsetnik"; type_in_first_field RotD; rot_check reminder-form RotD
+fresh_app; tap_text "Slučajevi"; tap_text "Novi slučaj"; type_in_first_field RotE; rot_check case-form RotE
+fresh_app; tap_text "Slučajevi"; tap_text "Povreda noge"; type_in_first_field RotF; rot_check case-note RotF
+rotate 0
+fresh_app
+
 # --- animal detail
 tap_text "Lola"
 sleep 2
@@ -336,4 +389,6 @@ cat "$OUT/status.txt" "$OUT/steps.txt"
 echo "--- vet pdf:"; cat "$OUT/pdf.txt" 2>/dev/null
 echo "--- shelters link:"; cat "$OUT/shelters-open.txt" "$OUT/shelters-lang.txt" 2>/dev/null
 echo "--- vet pdf, all languages:"; cat "$OUT/pdf-all.txt" 2>/dev/null
+echo "--- rotation:"; cat "$OUT/rotation.txt"
+if [ "$ROT_FAIL" != 0 ]; then echo "::error::typed input was lost when the screen rotated"; exit 1; fi
 exit 0
