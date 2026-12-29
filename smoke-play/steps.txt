@@ -1,4 +1,39 @@
 shot 01-animals
+tapped Dodaj životinju (FAB position)
+tapped @edit:0
+shot r-animal-form-landscape
+shot r-animal-form-portrait
+shot r-process-killed
+tapped Lola
+NOT FOUND: Besnilo
+NOT FOUND: Besnilo
+tapped Besnilo
+tapped @edit:0
+shot r-health-form-landscape
+shot r-health-form-portrait
+tapped Lola
+NOT FOUND: Apoquel — 1/2 tablete
+NOT FOUND: Apoquel — 1/2 tablete
+NOT FOUND: Apoquel — 1/2 tablete
+tapped Apoquel — 1/2 tablete
+tapped @edit:0
+shot r-treatment-form-landscape
+shot r-treatment-form-portrait
+tapped Podsetnici
+tapped Novi podsetnik (FAB position)
+tapped @edit:0
+shot r-reminder-form-landscape
+shot r-reminder-form-portrait
+tapped Slučajevi
+tapped Novi slučaj (FAB position)
+tapped @edit:0
+shot r-case-form-landscape
+shot r-case-form-portrait
+tapped Slučajevi
+tapped Povreda noge
+tapped @edit:0
+shot r-case-note-landscape
+shot r-case-note-portrait
 tapped Lola
 shot 10-lola
 tapped Podeli karton
@@ -10,7 +45,6 @@ NOT FOUND: Besnilo
 tapped Besnilo
 shot 20-health-edit
 shot 21-health-edit-scroll
-NOT FOUND: Apoquel — 1/2 tablete
 NOT FOUND: Apoquel — 1/2 tablete
 tapped Apoquel — 1/2 tablete
 shot 22-treatment-edit
