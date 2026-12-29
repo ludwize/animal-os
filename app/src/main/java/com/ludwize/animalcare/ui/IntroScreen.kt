@@ -53,9 +53,10 @@ fun IntroScreen(onDone: () -> Unit) {
     var exact by remember { mutableStateOf(Scheduler.canExact(ctx)) }
     var battery by remember { mutableStateOf(ignoresBatteryLimits(ctx)) }
     var backupName by remember { mutableStateOf(Prefs.backupName) }
+    var backupError by remember { mutableStateOf(Prefs.lastBackupError) }
     fun refresh() {
         canNotify = Scheduler.canNotify(ctx); exact = Scheduler.canExact(ctx)
-        battery = ignoresBatteryLimits(ctx); backupName = Prefs.backupName
+        battery = ignoresBatteryLimits(ctx); backupName = Prefs.backupName; backupError = Prefs.lastBackupError
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh() }
 
@@ -105,9 +106,10 @@ fun IntroScreen(onDone: () -> Unit) {
             tr("Otvori", "Open", "Abrir", "Apri", "Ouvrir"),
         ) { openBatterySettings(ctx) }
         IntroStep(
-            Icons.Filled.CloudUpload, backupName != null,
+            Icons.Filled.CloudUpload, backupName != null && backupError == null,
             tr("Rezervna kopija", "Backup", "Copia de seguridad", "Backup", "Sauvegarde"),
-            if (backupName != null) tr("Kopija se čuva u: $backupName", "Backups go to: $backupName", "Las copias se guardan en: $backupName", "I backup vanno in: $backupName", "Les sauvegardes vont dans : $backupName")
+            if (backupName != null && backupError != null) backupError!!
+            else if (backupName != null) tr("Kopija se čuva u: $backupName", "Backups go to: $backupName", "Las copias se guardan en: $backupName", "I backup vanno in: $backupName", "Les sauvegardes vont dans : $backupName")
             else tr("Izaberi mesto, npr. Google Drive, da ne izgubiš podatke ako promeniš ili izgubiš telefon. Kopija se pravi sama na 12 h.", "Pick a place, e.g. Google Drive, so you don't lose your data if you change or lose your phone. A backup is made every 12 h.", "Elige un lugar, p. ej. Google Drive, para no perder tus datos si cambias o pierdes el teléfono. Se hace una copia cada 12 h.", "Scegli un posto, ad es. Google Drive, per non perdere i dati se cambi o perdi il telefono. Il backup viene fatto ogni 12 h.", "Choisissez un emplacement, par ex. Google Drive, pour ne pas perdre vos données si vous changez ou perdez de téléphone. Une sauvegarde est faite toutes les 12 h."),
             tr("Izaberi mesto", "Choose place", "Elegir lugar", "Scegli posto", "Choisir l'emplacement"),
         ) { runCatching { createDoc.launch(Backup.FILE_NAME) } }

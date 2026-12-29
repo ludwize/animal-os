@@ -22,6 +22,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.ludwize.animalcare.R
 import com.ludwize.animalcare.data.Reminder
+import com.ludwize.animalcare.data.Rules
 import com.ludwize.animalcare.data.Store
 import com.ludwize.animalcare.data.TAG
 import com.ludwize.animalcare.ui.MainActivity
@@ -34,6 +35,7 @@ object Scheduler {
     const val ACTION_DONE = "com.ludwize.animalcare.DONE"
     const val ACTION_SNOOZE = "com.ludwize.animalcare.SNOOZE"
     const val EXTRA_ID = "reminderId"
+    const val EXTRA_AT = "reminderAt"
 
     fun createChannel(ctx: Context) {
         val ch = NotificationChannel(CHANNEL, tr("Podsetnici", "Reminders", "Recordatorios", "Promemoria", "Rappels"), NotificationManager.IMPORTANCE_HIGH).apply {
@@ -46,10 +48,10 @@ object Scheduler {
         )
     }
 
-    private fun pending(r: Reminder) = !r.done && (r.notifiedAt == null || r.notifiedAt < r.at)
-
     fun reschedule(ctx: Context) {
-        val next = Store.db.value.reminders.filter(::pending).minByOrNull { it.at }
+        // While notifications are blocked, overdue ones wait for the 15-min check instead of re-arming at once.
+        val after = if (canNotify(ctx)) Long.MIN_VALUE else System.currentTimeMillis()
+        val next = Rules.upcoming(Store.db.value).map { it.second }.filter { it > after }.minOrNull()
         val am = ctx.getSystemService(AlarmManager::class.java)
         val pi = PendingIntent.getBroadcast(
             ctx, 1, Intent(ctx, AlarmReceiver::class.java).setAction(ACTION_FIRE),
@@ -57,7 +59,7 @@ object Scheduler {
         )
         am.cancel(pi)
         if (next == null) return
-        val at = maxOf(next.at, System.currentTimeMillis() + 1000)
+        val at = maxOf(next, System.currentTimeMillis() + 1000)
         runCatching {
             if (canExact(ctx)) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
             else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
@@ -82,14 +84,19 @@ object Scheduler {
     /** Posts notifications for everything that is due and not yet notified. */
     fun fireDue(ctx: Context) {
         val now = System.currentTimeMillis()
-        val due = Store.db.value.reminders.filter { pending(it) && it.at <= now + 30_000 }
-        if (due.isNotEmpty() && canNotify(ctx)) due.forEach { notify(ctx, it) }
-        Store.markNotified(due.map { it.id })
-        if (due.isEmpty()) reschedule(ctx)
+        val due = if (canNotify(ctx)) Rules.upcoming(Store.db.value).filter { it.second <= now + 30_000 } else emptyList()
+        if (due.isEmpty()) return reschedule(ctx)
+        due.forEach { notify(ctx, it.first) }
+        Store.markNotified(due.associate { it.first.id to maxOf(now, it.second) })
+        Store.flushBlocking()
     }
 
-    fun canNotify(ctx: Context) = Build.VERSION.SDK_INT < 33 ||
-        ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+    fun canNotify(ctx: Context): Boolean {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return false
+        val nm = NotificationManagerCompat.from(ctx)
+        return nm.areNotificationsEnabled() && nm.getNotificationChannelCompat(CHANNEL)?.importance != NotificationManager.IMPORTANCE_NONE
+    }
 
     @android.annotation.SuppressLint("MissingPermission")
     private fun notify(ctx: Context, r: Reminder) {
@@ -100,7 +107,7 @@ object Scheduler {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         fun action(a: String) = PendingIntent.getBroadcast(
-            ctx, code + a.hashCode(), Intent(ctx, ActionReceiver::class.java).setAction(a).putExtra(EXTRA_ID, r.id),
+            ctx, code + a.hashCode(), Intent(ctx, ActionReceiver::class.java).setAction(a).putExtra(EXTRA_ID, r.id).putExtra(EXTRA_AT, r.at),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val n = NotificationCompat.Builder(ctx, CHANNEL)
@@ -127,10 +134,13 @@ class AlarmReceiver : BroadcastReceiver() {
 class ActionReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         val id = intent.getStringExtra(Scheduler.EXTRA_ID) ?: return
-        when (intent.action) {
+        val shownAt = if (intent.hasExtra(Scheduler.EXTRA_AT)) intent.getLongExtra(Scheduler.EXTRA_AT, 0) else null
+        // An old notification must not mark or move a later dose.
+        if (Rules.stillOpen(Store.db.value, id, shownAt)) when (intent.action) {
             Scheduler.ACTION_DONE -> Store.completeReminder(id)
             Scheduler.ACTION_SNOOZE -> Store.snoozeReminder(id, 30)
         }
+        Store.flushBlocking()
         NotificationManagerCompat.from(ctx).cancel(id.hashCode())
     }
 }

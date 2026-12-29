@@ -79,3 +79,9 @@ Namespace / Kotlin paket ostaje `com.ludwize.animalcare`.
 ## Staro ime fajla kopije (PR "Sharo names", Dec 24 2026)
 - Instalacije podešene pre preimenovanja i dalje pišu u izabrani fajl "AnimalOS-backup.zip". Backup.renameLegacyFile ga pri sledećoj kopiji preimenuje u "Sharo-backup.zip" (DocumentsContract.renameDocument); ako skladište to ne dozvoli, piše dalje u stari fajl, a "Promeni mesto" bira novi. Vraćanje radi sa bilo kojim imenom.
 - github flavor: preuzeti APK se zove Sharo-<build>.apk. Log tag "AnimalOS" i tema Theme.AnimalOS ostaju (ne vide se).
+
+## Podsetnici i čuvanje podataka (Dec 29 2026)
+- Pravila podsetnika su u data/Rules.kt, čitanje/pisanje u data/DbFile.kt; testovi u app/src/test (CI: testGithubDebugUnitTest).
+- Reminder.baseAt: zakazano vreme odloženog podsetnika, da odlaganje ne pomera kasnije termine.
+- data.json.bak = prethodna verzija; nečitljiv data.json se čuva kao data.json.unreadable-<ms>. Automatska kopija ne piše praznu bazu.
+- Ograničenje: zip kopija na Drive-u se i dalje piše preko istog fajla (SAF daje pristup samo tom fajlu); zip se prvo ceo napravi u kešu.

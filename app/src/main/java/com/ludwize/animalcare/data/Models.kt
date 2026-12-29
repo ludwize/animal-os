@@ -126,6 +126,8 @@ data class Reminder(
     val done: Boolean = false,
     val doneAt: Long? = null,
     val notifiedAt: Long? = null,
+    /** scheduled time of a postponed reminder (`at` then holds the postponed time); null when not postponed */
+    val baseAt: Long? = null,
     /** id of HealthEntry / Treatment this reminder was generated from */
     val sourceId: String? = null,
     val notes: String = "",

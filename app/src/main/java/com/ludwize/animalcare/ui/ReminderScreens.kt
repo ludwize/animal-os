@@ -116,7 +116,7 @@ fun ReminderEditScreen(animalId: String?, id: String?, pad: PaddingValues) {
                 SmallButton(tr("Urađeno", "Done", "Hecho", "Fatto", "Fait"), Icons.Filled.Check) { Store.completeReminder(existing.id); nav.back() }
                 SmallButton(tr("Za 1 h", "In 1 h", "En 1 h", "Tra 1 h", "Dans 1 h"), Icons.Filled.Snooze) { Store.snoozeReminder(existing.id, 60); nav.back() }
                 SmallButton(tr("Sutra", "Tomorrow", "Mañana", "Domani", "Demain")) {
-                    Store.saveReminder(existing.copy(at = Dates.millisOf(Dates.dayOf(existing.at).coerceAtLeast(Dates.today()) + 1, Dates.minutesOf(existing.at))))
+                    Store.postponeReminder(existing.id, Dates.millisOf(Dates.dayOf(existing.at).coerceAtLeast(Dates.today()) + 1, Dates.minutesOf(existing.baseAt ?: existing.at)))
                     nav.back()
                 }
             }

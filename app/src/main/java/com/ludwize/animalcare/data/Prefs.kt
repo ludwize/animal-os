@@ -50,6 +50,10 @@ object Prefs {
     var lastBackupError: String?
         get() = sp.getString("lastBackupError", null)
         set(v) = sp.edit().putString("lastBackupError", v).apply()
+    /** data.json was unreadable with no previous version: hold automatic backup until restore or a manual backup */
+    var dataProblem: Boolean
+        get() = sp.getBoolean("dataProblem", false)
+        set(v) = sp.edit().putBoolean("dataProblem", v).apply()
     var lastChangeAt: Long
         get() = sp.getLong("lastChangeAt", 0)
         set(v) = sp.edit().putLong("lastChangeAt", v).apply()
