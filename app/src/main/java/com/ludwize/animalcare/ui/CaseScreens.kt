@@ -1,5 +1,6 @@
 package com.ludwize.animalcare.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.ludwize.animalcare.data.tr
 import com.ludwize.animalcare.data.Words
 import androidx.activity.compose.BackHandler
@@ -33,7 +34,7 @@ import com.ludwize.animalcare.data.Store
 fun CasesScreen(pad: PaddingValues) {
     val nav = LocalNav.current
     val db by Store.db.collectAsState()
-    var filter by remember { mutableStateOf(0) }
+    var filter by rememberSaveable { mutableStateOf(0) }
     Box(Modifier.fillMaxSize()) {
         Screen(tr("Slučajevi", "Cases", "Casos", "Casi", "Dossiers"), pad) {
             if (db.cases.isEmpty()) {
@@ -107,9 +108,9 @@ fun CaseDetailScreen(id: String, pad: PaddingValues) {
     val c = db.cases.firstOrNull { it.id == id }
     if (c == null) { LaunchedEffect(Unit) { nav.back() }; return }
     val animal = db.animals.firstOrNull { it.id == c.animalId }
-    var note by remember { mutableStateOf("") }
-    var confirmDelete by remember { mutableStateOf(false) }
-    var deleteEvent by remember { mutableStateOf<CaseEvent?>(null) }
+    var note by rememberSaveable { mutableStateOf("") }
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    var deleteEventId by rememberSaveable { mutableStateOf<String?>(null) }
 
     Screen(c.title, pad, onBack = { nav.back() }, actions = {
         IconButton({ nav.go(Route.CaseEdit(c.animalId, c.id)) }) { Icon(Icons.Filled.Edit, tr("Izmeni", "Edit", "Editar", "Modifica", "Modifier")) }
@@ -159,12 +160,12 @@ fun CaseDetailScreen(id: String, pad: PaddingValues) {
                     Text(Dates.fmtDateTime(ev.at), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(ev.text, fontSize = 15.sp)
                 }
-                IconButton({ deleteEvent = ev }, Modifier.size(32.dp)) { Icon(Icons.Filled.Close, tr("Obriši upis", "Delete entry", "Eliminar anotación", "Elimina annotazione", "Supprimer l'entrée"), Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+                IconButton({ deleteEventId = ev.id }, Modifier.size(32.dp)) { Icon(Icons.Filled.Close, tr("Obriši upis", "Delete entry", "Eliminar anotación", "Elimina annotazione", "Supprimer l'entrée"), Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
         }
     }
-    deleteEvent?.let { ev ->
-        Confirm(tr("Obrisati upis?", "Delete entry?", "¿Eliminar la anotación?", "Eliminare l'annotazione?", "Supprimer l'entrée ?"), ev.text, onConfirm = { Store.saveCase(c.copy(events = c.events.filterNot { it.id == ev.id })) }, onDismiss = { deleteEvent = null })
+    c.events.firstOrNull { it.id == deleteEventId }?.let { ev ->
+        Confirm(tr("Obrisati upis?", "Delete entry?", "¿Eliminar la anotación?", "Eliminare l'annotazione?", "Supprimer l'entrée ?"), ev.text, onConfirm = { Store.saveCase(c.copy(events = c.events.filterNot { it.id == ev.id })) }, onDismiss = { deleteEventId = null })
     }
     if (confirmDelete) Confirm(tr("Obrisati slučaj?", "Delete case?", "¿Eliminar el caso?", "Eliminare il caso?", "Supprimer le dossier ?"), tr("${c.title} i ceo njegov tok.", "${c.title} and its whole log.", "${c.title} y toda su evolución.", "${c.title} e tutto il suo decorso.", "${c.title} et tout son suivi."), onConfirm = { Store.deleteCase(c.id); nav.back() }, onDismiss = { confirmDelete = false })
 }
@@ -174,9 +175,9 @@ fun CaseEditScreen(animalId: String, id: String?, pad: PaddingValues) {
     val nav = LocalNav.current
     val db by Store.db.collectAsState()
     val existing = remember(id) { id?.let { i -> Store.db.value.cases.firstOrNull { it.id == i } } }
-    var c by rememberKept("c") { existing ?: CaseFile(animalId = animalId, title = "", openedDay = Dates.today()) }
-    var archiveAnimal by rememberKept("arch") { true }
-    var confirmLeave by remember { mutableStateOf(false) }
+    var c by rememberKept { existing ?: CaseFile(animalId = animalId, title = "", openedDay = Dates.today()) }
+    var archiveAnimal by rememberSaveable { mutableStateOf(true) }
+    var confirmLeave by rememberSaveable { mutableStateOf(false) }
     val dirty = if (existing == null) c.title.isNotBlank() else c != existing
     BackHandler(enabled = dirty) { confirmLeave = true }
     val animal = db.animals.firstOrNull { it.id == c.animalId }

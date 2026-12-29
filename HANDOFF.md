@@ -22,7 +22,7 @@ Namespace / Kotlin paket ostaje `com.ludwize.animalcare`.
 - Podsetnici: grupe Kasni/Danas/Sutra/7 dana/Kasnije/Urađeno, notifikacije sa Urađeno / Za 30 min, AlarmManager exact (USE_EXACT_ALARM) + WorkManager 15 min.
 - Slučajevi: prijem → tok (događaji) → ishod, opcija arhiviranja životinje pri zatvaranju, statistika ishoda.
 - Podešavanja: tema, backup/restore, status obaveštenja, self-update sa GitHub Releases.
-- Forme čuvaju nacrt dok se otvara drugi ekran (Navigator.Entry bag / rememberKept).
+- Forme čuvaju nacrt dok se otvara drugi ekran, pri rotaciji i ponovnom pravljenju aktivnosti: Navigator se upisuje u saved state, unos u formama ide kroz rememberKept / rememberSaveable (SaveableStateHolder po ekranu). Novo polje u formi: nikad obično `remember`. Smoke proverava rotaciju i obara build ako se unos izgubi.
 
 ## Varijante (flavors)
 - `github`: APK za ručnu instalaciju, sa self-update iz GitHub Releases (INTERNET + REQUEST_INSTALL_PACKAGES samo ovde, `app/src/github`).

@@ -1,5 +1,6 @@
 package com.ludwize.animalcare.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.ludwize.animalcare.data.tr
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.horizontalScroll
@@ -32,7 +33,7 @@ fun RemindersScreen(pad: PaddingValues) {
     val nav = LocalNav.current
     val ctx = LocalContext.current
     val db by Store.db.collectAsState()
-    var showDone by remember { mutableStateOf(false) }
+    var showDone by rememberSaveable { mutableStateOf(false) }
     Box(Modifier.fillMaxSize()) {
         Screen(tr("Podsetnici", "Reminders", "Recordatorios", "Promemoria", "Rappels"), pad) {
             if (!Scheduler.canNotify(ctx)) Card(onClick = { openNotificationSettings(ctx) }) {
@@ -97,10 +98,10 @@ fun ReminderEditScreen(animalId: String?, id: String?, pad: PaddingValues) {
     val firstAnimal = remember { animalId ?: Store.db.value.animals.filter { it.status != com.ludwize.animalcare.data.AnimalStatus.ARCHIVED }.minByOrNull { it.name.lowercase() }?.id ?: Store.db.value.animals.firstOrNull()?.id }
     if (existing == null && firstAnimal == null) { LaunchedEffect(Unit) { nav.replace(Route.AnimalEdit(null)) }; return }
     val defaultAt = remember { Dates.millisOf(Dates.today() + 1, 9 * 60) }
-    var r by rememberKept("r") { existing ?: Reminder(animalId = firstAnimal!!, title = "", at = defaultAt) }
-    var confirmDelete by remember { mutableStateOf(false) }
+    var r by rememberKept { existing ?: Reminder(animalId = firstAnimal!!, title = "", at = defaultAt) }
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val dirty = if (existing == null) r.title.isNotBlank() else r != existing
-    var confirmLeave by remember { mutableStateOf(false) }
+    var confirmLeave by rememberSaveable { mutableStateOf(false) }
     BackHandler(enabled = dirty) { confirmLeave = true }
 
     fun save() { Store.saveReminder(r.copy(title = r.title.trim(), done = false, doneAt = null)); nav.back() }

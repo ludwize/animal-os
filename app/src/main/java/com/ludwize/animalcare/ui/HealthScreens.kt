@@ -1,5 +1,7 @@
 package com.ludwize.animalcare.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.listSaver
 import com.ludwize.animalcare.data.tr
 import com.ludwize.animalcare.data.L
 import com.ludwize.animalcare.data.Money
@@ -46,14 +48,14 @@ fun HealthEditScreen(animalId: String, id: String?, pad: PaddingValues) {
     val scope = rememberCoroutineScope()
     val existing = remember(id) { id?.let { i -> Store.db.value.health.firstOrNull { it.id == i } } }
     val animal = remember(animalId) { Store.animal(animalId) }
-    var e by rememberKept("e") { existing ?: HealthEntry(animalId = animalId, type = HealthType.CHECKUP, day = Dates.today(), title = "") }
-    var weight by rememberKept("w") { existing?.weightKg?.fmt() ?: "" }
-    var cost by rememberKept("c") { existing?.cost?.fmt() ?: "" }
-    var confirmDelete by remember { mutableStateOf(false) }
-    var confirmLeave by remember { mutableStateOf(false) }
+    var e by rememberKept { existing ?: HealthEntry(animalId = animalId, type = HealthType.CHECKUP, day = Dates.today(), title = "") }
+    var weight by rememberSaveable { mutableStateOf(existing?.weightKg?.fmt() ?: "") }
+    var cost by rememberSaveable { mutableStateOf(existing?.cost?.fmt() ?: "") }
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    var confirmLeave by rememberSaveable { mutableStateOf(false) }
     var importing by remember { mutableStateOf(false) }
     // attachments imported during this edit; deleted again if the edit is discarded
-    val added by rememberKept("added") { mutableStateListOf<String>() }
+    val added = rememberSaveable(saver = listSaver({ it.toList() }, { it.toMutableStateList() })) { mutableStateListOf<String>() }
 
     val pick = rememberMediaPick { uris ->
         importing = true
@@ -152,9 +154,9 @@ private fun sizeLabel(f: File): String {
 fun TreatmentEditScreen(animalId: String, id: String?, pad: PaddingValues) {
     val nav = LocalNav.current
     val existing = remember(id) { id?.let { i -> Store.db.value.treatments.firstOrNull { it.id == i } } }
-    var t by rememberKept("t") { existing ?: Treatment(animalId = animalId, name = "", startDay = Dates.today()) }
-    var confirmDelete by remember { mutableStateOf(false) }
-    var confirmLeave by remember { mutableStateOf(false) }
+    var t by rememberKept { existing ?: Treatment(animalId = animalId, name = "", startDay = Dates.today()) }
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    var confirmLeave by rememberSaveable { mutableStateOf(false) }
     val dirty = existing == null && t.name.isNotBlank() || existing != null && t != existing
     BackHandler(enabled = dirty) { confirmLeave = true }
 
