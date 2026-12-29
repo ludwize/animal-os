@@ -1,4 +1,4 @@
-12-29 16:05:46.467  2686  2836 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
-12-29 16:12:34.425  2686  2836 I AnimalOS: pdf ok: Sharo-Lola.pdf, 77726 bytes
-12-29 16:14:27.253  2686  2836 I AnimalOS: pdf ok: Sharo-Lola.pdf, 75701 bytes
-12-29 16:16:19.775  2686  2836 I AnimalOS: pdf ok: Sharo-Lola.pdf, 80471 bytes
+12-29 18:47:02.776  3244  3425 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
+12-29 18:53:50.639  3244  3425 I AnimalOS: pdf ok: Sharo-Lola.pdf, 77726 bytes
+12-29 18:55:43.328  3244  3425 I AnimalOS: pdf ok: Sharo-Lola.pdf, 75701 bytes
+12-29 18:57:36.097  3244  3425 I AnimalOS: pdf ok: Sharo-Lola.pdf, 80471 bytes

@@ -1,4 +1,4 @@
-12-29 16:05:46.467  2686  2836 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
-12-29 16:05:46.471   522  1824 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
-12-29 16:05:46.471   522  1824 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
-12-29 16:05:46.472   522  1824 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10092; state: DISABLED
+12-29 18:47:02.776  3244  3425 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
+12-29 18:47:02.780   831   831 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-29 18:47:02.786   521  2834 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
+12-29 18:47:02.787   521  2834 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
