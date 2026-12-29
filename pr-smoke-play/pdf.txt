@@ -1,4 +1,4 @@
-12-29 18:46:58.031  3328  3459 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
-12-29 18:46:58.031  4263  4879 I Bugle   : SubscriptionUtilsAsOfLMR1: getActiveSubscriptionInfo(): empty sub info for subscription{id:-1}
-12-29 18:46:58.031  4263  4879 I Bugle   : SubscriptionUtilsAsOfLMR1: getActiveSubscriptionInfo(): empty sub info for subscription{id:-1}
-12-29 18:46:58.031  4263  4879 W Bugle   : SubscriptionUtilsAsOfLMR1: getSelfRawNumber: subInfo is null for subscription{id:-1}
+12-29 18:49:22.701  7472  7589 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
+12-29 18:49:22.705   520  2569 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
+12-29 18:49:22.705   520  2569 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
+12-29 18:49:22.705   520  2569 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10092; state: DISABLED
