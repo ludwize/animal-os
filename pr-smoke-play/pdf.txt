@@ -1,4 +1,4 @@
-12-29 16:05:45.599  3231  3370 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
-12-29 16:05:45.607  1451  2827 W Icing   : No valid account for uploading user actions
-12-29 16:05:45.608   516   516 D ActivityManager: sync unfroze 1542 com.google.android.ext.services for 6
-12-29 16:05:45.611   334  4655 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10143 0}
+12-29 18:46:58.031  3328  3459 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
+12-29 18:46:58.031  4263  4879 I Bugle   : SubscriptionUtilsAsOfLMR1: getActiveSubscriptionInfo(): empty sub info for subscription{id:-1}
+12-29 18:46:58.031  4263  4879 I Bugle   : SubscriptionUtilsAsOfLMR1: getActiveSubscriptionInfo(): empty sub info for subscription{id:-1}
+12-29 18:46:58.031  4263  4879 W Bugle   : SubscriptionUtilsAsOfLMR1: getSelfRawNumber: subInfo is null for subscription{id:-1}
