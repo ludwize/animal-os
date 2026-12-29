@@ -1,4 +1,4 @@
-12-29 18:49:05.746  7386  7414 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
-12-29 18:49:05.748   518   886 I ImeTracker: com.ludwize.animalcare:f549bdb2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-29 18:49:05.748   518   886 I ImeTracker: com.ludwize.animalcare:f549bdb2: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-29 18:49:05.749  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-29 19:11:21.493  7524  7553 I AnimalOS: pdf ok: Sharo-Lola.pdf, 74430 bytes
+12-29 19:11:21.495   521   906 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
+12-29 19:11:21.495   521   906 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
+12-29 19:11:21.495   521   906 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10092; state: DISABLED
