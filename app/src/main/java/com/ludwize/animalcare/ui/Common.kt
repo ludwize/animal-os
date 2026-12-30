@@ -269,4 +269,5 @@ fun InfoRow(label: String, value: String) {
 }
 
 fun String.toDoubleOrNullLoose(): Double? = trim().replace(',', '.').toDoubleOrNull()
-fun Double.fmt(): String = if (this % 1.0 == 0.0) toInt().toString() else "%.2f".format(L.locale, this).trimEnd('0').trimEnd('.', ',')
+/** Up to three decimals: a weight in kg keeps its grams (0.345 is not 0.35). */
+fun Double.fmt(): String = if (this % 1.0 == 0.0) toInt().toString() else "%.3f".format(L.locale, this).trimEnd('0').trimEnd('.', ',')
