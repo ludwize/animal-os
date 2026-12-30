@@ -1,4 +1,4 @@
-    topResumedActivity=ActivityRecord{52f0384 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t22}
-12-30 15:02:00.920   519  2849 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://sharo.kravos.net/... cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-30 15:02:00.921  9044  9044 I AnimalOS: shelters open: https://sharo.kravos.net/azili/
-12-30 15:02:01.042   519  2849 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://sharo.kravos.net/... flg=0x10800000 cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10150 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+    topResumedActivity=ActivityRecord{988d98d u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t22}
+12-30 16:16:54.804   521  2362 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://sharo.kravos.net/... cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-30 16:16:54.805  9155  9155 I AnimalOS: shelters open: https://sharo.kravos.net/azili/
+12-30 16:16:54.853   521  2362 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://sharo.kravos.net/... flg=0x10800000 cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10150 (BAL_ALLOW_VISIBLE_WINDOW) result code=0

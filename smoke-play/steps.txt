@@ -233,5 +233,5 @@ tapped Paramètres
 language pass fr done
 shot 80-intro
 shot 81-intro-scroll
-NOT FOUND: Get started
+tapped Get started
 shot 82-after-intro
