@@ -140,11 +140,15 @@ fun Avatar(animal: Animal?, size: Dp = 56.dp) {
 
 @Composable
 fun Field(label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier, singleLine: Boolean = true, number: Boolean = false, minLines: Int = 1) {
-    OutlinedTextField(
-        value, onChange, modifier.fillMaxWidth().padding(vertical = 4.dp), label = { Text(label) }, singleLine = singleLine, minLines = minLines,
-        keyboardOptions = if (number) KeyboardOptions(keyboardType = KeyboardType.Decimal) else KeyboardOptions.Default,
-        shape = RoundedCornerShape(14.dp),
-    )
+    // a phone turned sideways: the keyboard shows its own text box, see ShortScreenKeyboard
+    val done = if (singleLine) null else tr("Gotovo", "Done", "Listo", "Fine", "OK")
+    ShortScreenKeyboard(hint = label, done = done) {
+        OutlinedTextField(
+            value, onChange, modifier.fillMaxWidth().padding(vertical = 4.dp), label = { Text(label) }, singleLine = singleLine, minLines = minLines,
+            keyboardOptions = if (number) KeyboardOptions(keyboardType = KeyboardType.Decimal) else KeyboardOptions.Default,
+            shape = RoundedCornerShape(14.dp),
+        )
+    }
 }
 
 @OptIn(ExperimentalLayoutApi::class)

@@ -151,6 +151,44 @@ fresh_app; tap_text "Podsetnici"; tap_text "Novi podsetnik"; type_in_first_field
 fresh_app; tap_text "Slučajevi"; tap_text "Novi slučaj"; type_in_first_field RotE; rot_check case-form RotE
 fresh_app; tap_text "Slučajevi"; tap_text "Povreda noge"; type_in_first_field RotF; rot_check case-note RotF
 rotate 0
+
+# --- landscape typing: with the keyboard open you must see what you type. The keyboard has to use its
+# full-screen editor, because a tall keyboard leaves nothing of the form visible. Phone-sized screen.
+LAND_FAIL=0
+: > "$OUT/landscape.txt"
+adb shell settings put secure show_ime_with_hard_keyboard 1
+adb shell wm size 1080x2400
+adb shell wm density 440
+sleep 3
+ime_state() { adb shell dumpsys input_method | grep -iE "fullscreen|mInputShown|hintText|imeOptions=" | tr -d '\r' | sort -u; }
+# land_check <name> <typed text>: a field was just tapped in landscape
+land_check() {
+  sleep 4
+  shot "l-$1-empty"
+  # type a marker
+  adb shell input text "$2"; sleep 2
+  shot "l-$1-typed"
+  { echo "== $1"; ime_state; } >> "$OUT/landscape.txt"
+  if ime_state | grep -qiE "fullscreen[A-Za-z]*=true"; then echo "OK $1: full-screen editor" >> "$OUT/landscape.txt"
+  else echo "FAIL $1: keyboard is not in its full-screen editor" >> "$OUT/landscape.txt"; LAND_FAIL=1; fi
+  back   # closes the keyboard
+  shot "l-$1-closed"
+  if ui_has "$2"; then echo "OK $1: text is in the form" >> "$OUT/landscape.txt"
+  else echo "FAIL $1: typed text did not reach the form" >> "$OUT/landscape.txt"; LAND_FAIL=1; fi
+}
+fresh_app; rotate 1; tap_text "Dodaj životinju"; tap_text "@edit:0"; land_check animal-name LandA
+fresh_app; rotate 1; tap_text "Podsetnici"; tap_text "Novi podsetnik"; tap_text "@edit:0"; land_check reminder-title LandB
+fresh_app; rotate 1; tap_text "Slučajevi"; tap_text "Povreda noge"; tap_text "@edit:0"; land_check case-note LandC
+rotate 0
+# portrait keeps the normal keyboard
+fresh_app; tap_text "Dodaj životinju"; tap_text "@edit:0"; sleep 4
+shot l-portrait
+{ echo "== portrait"; ime_state; } >> "$OUT/landscape.txt"
+if ime_state | grep -qiE "fullscreen[A-Za-z]*=true"; then echo "FAIL portrait: full-screen editor in portrait" >> "$OUT/landscape.txt"; LAND_FAIL=1; fi
+adb shell settings put secure show_ime_with_hard_keyboard 0
+adb shell wm size reset
+adb shell wm density reset
+sleep 3
 fresh_app
 
 # --- animal detail
@@ -390,5 +428,7 @@ echo "--- vet pdf:"; cat "$OUT/pdf.txt" 2>/dev/null
 echo "--- shelters link:"; cat "$OUT/shelters-open.txt" "$OUT/shelters-lang.txt" 2>/dev/null
 echo "--- vet pdf, all languages:"; cat "$OUT/pdf-all.txt" 2>/dev/null
 echo "--- rotation:"; cat "$OUT/rotation.txt"
+echo "--- landscape typing:"; cat "$OUT/landscape.txt"
+if [ "$LAND_FAIL" != 0 ]; then echo "::error::typed text is not visible / not saved while typing in landscape"; exit 1; fi
 if [ "$ROT_FAIL" != 0 ]; then echo "::error::typed input was lost when the screen rotated"; exit 1; fi
 exit 0
