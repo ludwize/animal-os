@@ -1,0 +1,25 @@
+== animal-name (screen 1920x1080)
+OK animal-name: typing line shows LandA| at bounds="[171,8][1641,94]"
+OK animal-name: 'LandA|' ends at y=94, inside the top 174
+OK animal-name: 'Sačuvaj' ends at y=89, inside the top 174
+OK animal-name-middle: typing line shows LandX|A at bounds="[171,8][1641,94]"
+OK animal-name: Sačuvaj is whole (76 px in the typing bar, 76 px normally)
+OK animal-name: text is in the form
+== reminder-title (screen 1920x1080)
+OK reminder-title: typing line shows LandB| at bounds="[455,8][1641,94]"
+OK reminder-title: 'LandB|' ends at y=94, inside the top 174
+OK reminder-title: 'Sačuvaj' ends at y=89, inside the top 174
+OK reminder-title: Sačuvaj is whole (76 px in the typing bar, 76 px normally)
+OK reminder-title: text is in the form
+== case-note (screen 1920x1080)
+OK case-note: typing line shows LandC| at bounds="[619,8][1627,94]"
+OK case-note: 'LandC|' ends at y=94, inside the top 174
+OK case-note: text is in the form
+== tall-animal (screen 1920x1080)
+OK tall-animal: typing line shows LandD| at bounds="[228,11][1551,125]"
+OK tall-animal: 'LandD|' ends at y=125, inside the top 174
+OK tall-animal: 'Sačuvaj' ends at y=119, inside the top 174
+OK tall-animal: Sačuvaj is whole (101 px in the typing bar, 101 px normally)
+OK tall-animal: text is in the form
+== portrait (screen 1080x1920)
+OK portrait: normal top bar
