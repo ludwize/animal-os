@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -76,7 +77,8 @@ fun TypingBar(field: Typing, actions: @Composable RowScope.() -> Unit) {
                 val v = field.value()
                 Text(field.label.removeSuffix(" *") + ": ", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 200.dp))
                 Text(typingLine(v.text, v.selection.end), fontSize = 16.sp, maxLines = 1, softWrap = false, modifier = Modifier.weight(1f))
-                actions()
+                // the buttons keep their own height (centred in the bar): squeezed into it they cut off the letters' tails
+                Row(Modifier.wrapContentHeight(unbounded = true), verticalAlignment = Alignment.CenterVertically) { actions() }
             }
         }
     }

@@ -176,6 +176,8 @@ in_strip() {
   if [ -n "$y" ] && [ "$y" -le $STRIP ]; then say "OK $1: '$2' ends at y=$y, inside the top $STRIP"
   else fail "$1: '$2' ends at y=${y:-not found}, not inside the top $STRIP"; fi
 }
+# visible height of the Save button's text: less than in the normal top bar means its letters are cut off
+save_height() { texts | grep -F 'text="Sačuvaj"' | head -1 | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | grep -oE '[0-9]+' | tr '\n' ' ' | awk '{print $4-$2}'; }
 # W and H drive the taps and swipes of the helpers: follow the current screen
 resize() { local s=$(display_size); s=${s#cur=}; W=${s%x*}; H=${s#*x}; }
 turn() { rotate $1; resize; }
@@ -197,7 +199,8 @@ land_check() {
   keyboard_open || fail "$1: keyboard did not open"
   line_check "$1" "$2$CURSOR"
   in_strip "$1" "$2$CURSOR"
-  if [ "$1" != case-note ]; then in_strip "$1" "Sačuvaj"; fi
+  local in_bar=""
+  if [ "$1" != case-note ]; then in_strip "$1" "Sačuvaj"; in_bar=$(save_height); fi
   if [ "$1" = animal-name ]; then
     # move the cursor a letter back and type: the line follows the cursor
     adb shell input keyevent KEYCODE_DPAD_LEFT; sleep 2; adb shell input text X; sleep 2
@@ -207,6 +210,11 @@ land_check() {
   back   # closes the keyboard
   shot "l-$1-closed"
   if on_screen "$CURSOR"; then fail "$1: typing line still there with the keyboard closed"; fi
+  if [ -n "$in_bar" ]; then
+    local normal=$(save_height)
+    if [ "$in_bar" -ge "$normal" ]; then say "OK $1: Sačuvaj is whole (${in_bar} px in the typing bar, ${normal} px normally)"
+    else fail "$1: Sačuvaj is cut off (${in_bar} px in the typing bar, ${normal} px normally)"; fi
+  fi
   if ui_has "${2:0:3}"; then say "OK $1: text is in the form"; else fail "$1: typed text did not reach the form"; fi
   turn 0
 }
