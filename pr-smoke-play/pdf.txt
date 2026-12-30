@@ -1,4 +1,4 @@
-12-30 12:23:02.737  8374  8488 I AnimalOS: pdf ok: Sharo-Lola.pdf, 72480 bytes
-12-30 12:23:02.738   828   902 D EGL_emulation: app_time_stats: avg=2717.54ms min=2717.54ms max=2717.54ms count=1
-12-30 12:23:02.738   519   540 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
-12-30 12:23:02.740   519  2163 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
+12-30 12:49:58.653  8738  8863 I AnimalOS: pdf ok: Sharo-Lola.pdf, 72480 bytes
+12-30 12:49:58.655   518  2101 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10092; state: DISABLED
+12-30 12:49:58.655   518  2101 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10092; state: DISABLED
+12-30 12:49:58.655   518  2101 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10092; state: DISABLED
