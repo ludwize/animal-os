@@ -56,10 +56,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val theme by Prefs.theme.collectAsState()
             AppTheme(theme) {
-                CompositionLocalProvider(LocalNav provides nav) {
-                    // also covers text fields that are not ours, e.g. typing a date in the date picker
-                    ShortScreenKeyboard { Root(nav) }
-                }
+                CompositionLocalProvider(LocalNav provides nav) { Root(nav) }
             }
         }
     }

@@ -152,11 +152,12 @@ fresh_app; tap_text "Slučajevi"; tap_text "Novi slučaj"; type_in_first_field R
 fresh_app; tap_text "Slučajevi"; tap_text "Povreda noge"; type_in_first_field RotF; rot_check case-note RotF
 rotate 0
 
-# --- landscape typing: with the keyboard open you must see what you type. The keyboard has to use its
-# full-screen editor, because a tall keyboard leaves nothing of the form visible. Phone-sized screen.
+# --- landscape typing: with the keyboard open you must see what you type. A tall keyboard leaves only a
+# strip under the status bar, so the app repeats the typed line there. Phone-sized screen.
 LAND_FAIL=0
 : > "$OUT/landscape.txt"
 START_W=$W; START_H=$H
+CURSOR=$'\u258f'
 adb shell settings put secure show_ime_with_hard_keyboard 1
 adb shell wm size 1080x2400
 adb shell wm density 440
@@ -164,23 +165,33 @@ sleep 3
 # W and H drive the taps and swipes of the helpers: follow the current screen
 resize() { local s=$(display_size); s=${s#cur=}; W=${s%x*}; H=${s#*x}; }
 turn() { rotate $1; resize; }
-ime_state() { adb shell dumpsys input_method | grep -E "mIsFullscreen=|mInFullscreenMode=|mInputShown=|hintText=[^n]" | tr -d '\r' | sort -u; }
-full_screen() { ime_state | grep -qE "mIsFullscreen=true|mInFullscreenMode=true"; }
-keyboard_open() { ime_state | grep -q "mInputShown=true"; }
+keyboard_open() { adb shell dumpsys input_method | grep -q "mInputShown=true"; }
+say() { echo "$*" >> "$OUT/landscape.txt"; }
+fail() { say "FAIL $*"; LAND_FAIL=1; }
+# line_check <name> <expected text before and after the cursor>: the typing line is on screen
+line_check() {
+  if ui_has "$2"; then say "OK $1: typing line shows $2 at $(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -F "$2" | grep -oE 'bounds="[^"]*"' | head -1)"
+  else fail "$1: no typing line with $2"; fi
+}
 # land_check <name> <typed text>: a field was just tapped in landscape
 land_check() {
   sleep 4
+  say "== $1 (screen ${W}x${H})"
   shot "l-$1-empty"
   adb shell input text "$2"; sleep 2
   shot "l-$1-typed"
-  { echo "== $1 (screen ${W}x${H})"; ime_state; } >> "$OUT/landscape.txt"
-  if ! keyboard_open; then echo "FAIL $1: keyboard did not open" >> "$OUT/landscape.txt"; LAND_FAIL=1
-  elif full_screen; then echo "OK $1: full-screen editor" >> "$OUT/landscape.txt"
-  else echo "FAIL $1: keyboard is not in its full-screen editor" >> "$OUT/landscape.txt"; LAND_FAIL=1; fi
+  keyboard_open || fail "$1: keyboard did not open"
+  line_check "$1" "$2$CURSOR"
+  if [ "$1" = animal-name ]; then
+    # move the cursor two letters back and type: the line follows the cursor
+    adb shell input keyevent KEYCODE_DPAD_LEFT KEYCODE_DPAD_LEFT; adb shell input text X; sleep 2
+    shot "l-$1-middle"
+    line_check "$1-middle" "${2:0:-2}X$CURSOR${2: -2}"
+  fi
   back   # closes the keyboard
   shot "l-$1-closed"
-  if ui_has "$2"; then echo "OK $1: text is in the form" >> "$OUT/landscape.txt"
-  else echo "FAIL $1: typed text did not reach the form" >> "$OUT/landscape.txt"; LAND_FAIL=1; fi
+  if ui_has "$CURSOR"; then fail "$1: typing line still there with the keyboard closed"; fi
+  if ui_has "${2:0:3}"; then say "OK $1: text is in the form"; else fail "$1: typed text did not reach the form"; fi
   turn 0
 }
 # Each form is opened upright and then the phone is turned; the open form stays.
@@ -188,13 +199,16 @@ resize
 fresh_app; tap_text "Dodaj životinju"; sleep 2; turn 1; tap_text "@edit:0"; land_check animal-name LandA
 fresh_app; tap_text "Podsetnici"; tap_text "Novi podsetnik"; sleep 2; turn 1; tap_text "@edit:0"; land_check reminder-title LandB
 fresh_app; tap_text "Slučajevi"; tap_text "Povreda noge"; turn 1; tap_find "@edit:0"; land_check case-note LandC
-# portrait keeps the normal keyboard
+# a much bigger keyboard compared to the screen (higher density): only a strip is left above it
+fresh_app; tap_text "Dodaj životinju"; sleep 2; turn 1; adb shell wm density 600; sleep 5; tap_text "@edit:0"; land_check tall-animal LandD
+adb shell wm density 440; sleep 3; resize
+# portrait keeps the normal top bar
 fresh_app; tap_text "Dodaj životinju"; sleep 2; tap_text "@edit:0"; sleep 4
+adb shell input text LandP; sleep 2
 shot l-portrait
-{ echo "== portrait (screen ${W}x${H})"; ime_state; } >> "$OUT/landscape.txt"
-if ! keyboard_open; then echo "FAIL portrait: keyboard did not open" >> "$OUT/landscape.txt"; LAND_FAIL=1
-elif full_screen; then echo "FAIL portrait: full-screen editor in portrait" >> "$OUT/landscape.txt"; LAND_FAIL=1
-else echo "OK portrait: normal keyboard" >> "$OUT/landscape.txt"; fi
+say "== portrait (screen ${W}x${H})"
+keyboard_open || fail "portrait: keyboard did not open"
+if ui_has "$CURSOR"; then fail "portrait: typing line shown"; else say "OK portrait: normal top bar"; fi
 adb shell settings put secure show_ime_with_hard_keyboard 0
 adb shell wm size reset
 adb shell wm density reset
