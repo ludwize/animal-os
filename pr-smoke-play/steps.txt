@@ -14,7 +14,6 @@ shot r-health-form-portrait
 tapped Lola
 NOT FOUND: Apoquel — 1/2 tablete
 NOT FOUND: Apoquel — 1/2 tablete
-NOT FOUND: Apoquel — 1/2 tablete
 tapped Apoquel — 1/2 tablete
 tapped @edit:0
 shot r-treatment-form-landscape
