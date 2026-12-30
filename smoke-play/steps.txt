@@ -34,6 +34,33 @@ tapped Povreda noge
 tapped @edit:0
 shot r-case-note-landscape
 shot r-case-note-portrait
+tapped Dodaj životinju (FAB position)
+tapped @edit:0
+shot l-animal-name-empty
+shot l-animal-name-typed
+shot l-animal-name-middle
+shot l-animal-name-closed
+tapped Podsetnici
+tapped Novi podsetnik (FAB position)
+tapped @edit:0
+shot l-reminder-title-empty
+shot l-reminder-title-typed
+shot l-reminder-title-closed
+tapped Slučajevi
+tapped Povreda noge
+NOT FOUND: @edit:0
+tapped @edit:0
+shot l-case-note-empty
+shot l-case-note-typed
+shot l-case-note-closed
+tapped Dodaj životinju (FAB position)
+tapped @edit:0
+shot l-tall-animal-empty
+shot l-tall-animal-typed
+shot l-tall-animal-closed
+tapped Dodaj životinju (FAB position)
+tapped @edit:0
+shot l-portrait
 tapped Lola
 shot 10-lola
 tapped Podeli karton
@@ -206,5 +233,5 @@ tapped Paramètres
 language pass fr done
 shot 80-intro
 shot 81-intro-scroll
-tapped Get started
+NOT FOUND: Get started
 shot 82-after-intro

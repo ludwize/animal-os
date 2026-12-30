@@ -1,3 +1,3 @@
-es: 12-29 19:45:45.570  7282  7282 I AnimalOS: shelters open: https://sharo.kravos.net/azili/es/
-it: 12-29 19:47:38.142  7282  7282 I AnimalOS: shelters open: https://sharo.kravos.net/azili/it/
-fr: 12-29 19:49:30.663  7282  7282 I AnimalOS: shelters open: https://sharo.kravos.net/azili/fr/
+es: 12-30 15:05:45.118  9044  9044 I AnimalOS: shelters open: https://sharo.kravos.net/azili/es/
+it: 12-30 15:07:38.237  9044  9044 I AnimalOS: shelters open: https://sharo.kravos.net/azili/it/
+fr: 12-30 15:09:31.047  9044  9044 I AnimalOS: shelters open: https://sharo.kravos.net/azili/fr/
