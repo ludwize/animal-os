@@ -151,6 +151,94 @@ fresh_app; tap_text "Podsetnici"; tap_text "Novi podsetnik"; type_in_first_field
 fresh_app; tap_text "Slučajevi"; tap_text "Novi slučaj"; type_in_first_field RotE; rot_check case-form RotE
 fresh_app; tap_text "Slučajevi"; tap_text "Povreda noge"; type_in_first_field RotF; rot_check case-note RotF
 rotate 0
+
+# --- landscape typing: with the keyboard open you must see what you type. A tall keyboard leaves only a
+# strip at the top, so the app shows the typed line there. The screen is set up like a phone where only the
+# top 174 of 1080 pixels stay free above the keyboard (the emulator's keyboard is lower than that, so the
+# limit is checked on the positions of the texts).
+LAND_FAIL=0
+: > "$OUT/landscape.txt"
+START_W=$W; START_H=$H
+CURSOR='|'
+# the texts on screen, one per line (ui_has takes a regular expression, where the cursor means "or")
+texts() { adb shell rm -f /sdcard/ui.xml; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -E 'text="[^"]+"'; }
+on_screen() { texts | grep -oE 'text="[^"]+"' | grep -qF -- "$1"; }
+adb shell settings put secure show_ime_with_hard_keyboard 1
+adb shell wm size 1080x2400
+adb shell wm density 450
+adb shell settings put system font_scale 1.3
+sleep 3
+STRIP=174
+# bottom edge of the first text on screen that contains $1
+bottom() { texts | grep -F -- "$1" | head -1 | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | grep -oE '[0-9]+\]"' | grep -oE '[0-9]+'; }
+in_strip() {
+  local y=$(bottom "$2")
+  if [ -n "$y" ] && [ "$y" -le $STRIP ]; then say "OK $1: '$2' ends at y=$y, inside the top $STRIP"
+  else fail "$1: '$2' ends at y=${y:-not found}, not inside the top $STRIP"; fi
+}
+# visible height of the Save button's text: less than in the normal top bar means its letters are cut off
+save_height() { texts | grep -F 'text="Sačuvaj"' | head -1 | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | grep -oE '[0-9]+' | tr '\n' ' ' | awk '{print $4-$2}'; }
+# W and H drive the taps and swipes of the helpers: follow the current screen
+resize() { local s=$(display_size); s=${s#cur=}; W=${s%x*}; H=${s#*x}; }
+turn() { rotate $1; resize; }
+keyboard_open() { adb shell dumpsys input_method | grep -q "mInputShown=true"; }
+say() { echo "$*" >> "$OUT/landscape.txt"; }
+fail() { say "FAIL $*"; LAND_FAIL=1; }
+# line_check <name> <expected text before and after the cursor>: the typing line is on screen
+line_check() {
+  if on_screen "$2"; then say "OK $1: typing line shows $2 at $(texts | grep -F -- "$2" | grep -oE 'bounds="[^"]*"' | head -1)"
+  else fail "$1: no typing line with $2"; fi
+}
+# land_check <name> <typed text>: a field was just tapped in landscape
+land_check() {
+  sleep 4
+  say "== $1 (screen ${W}x${H})"
+  shot "l-$1-empty"
+  adb shell input text "$2"; sleep 2
+  shot "l-$1-typed"
+  keyboard_open || fail "$1: keyboard did not open"
+  line_check "$1" "$2$CURSOR"
+  in_strip "$1" "$2$CURSOR"
+  local in_bar=""
+  if [ "$1" != case-note ]; then in_strip "$1" "Sačuvaj"; in_bar=$(save_height); fi
+  if [ "$1" = animal-name ]; then
+    # move the cursor a letter back and type: the line follows the cursor
+    adb shell input keyevent KEYCODE_DPAD_LEFT; sleep 2; adb shell input text X; sleep 2
+    shot "l-$1-middle"
+    line_check "$1-middle" "${2:0:-1}X$CURSOR${2: -1}"
+  fi
+  back   # closes the keyboard
+  shot "l-$1-closed"
+  if on_screen "$CURSOR"; then fail "$1: typing line still there with the keyboard closed"; fi
+  if [ -n "$in_bar" ]; then
+    local normal=$(save_height)
+    if [ "$in_bar" -ge "$normal" ]; then say "OK $1: Sačuvaj is whole (${in_bar} px in the typing bar, ${normal} px normally)"
+    else fail "$1: Sačuvaj is cut off (${in_bar} px in the typing bar, ${normal} px normally)"; fi
+  fi
+  if ui_has "${2:0:3}"; then say "OK $1: text is in the form"; else fail "$1: typed text did not reach the form"; fi
+  turn 0
+}
+# Each form is opened upright and then the phone is turned; the open form stays.
+resize
+fresh_app; tap_text "Dodaj životinju"; sleep 2; turn 1; tap_text "@edit:0"; land_check animal-name LandA
+fresh_app; tap_text "Podsetnici"; tap_text "Novi podsetnik"; sleep 2; turn 1; tap_text "@edit:0"; land_check reminder-title LandB
+fresh_app; tap_text "Slučajevi"; tap_text "Povreda noge"; turn 1; tap_find "@edit:0"; land_check case-note LandC
+# a much bigger keyboard compared to the screen (higher density): only a strip is left above it
+fresh_app; tap_text "Dodaj životinju"; sleep 2; turn 1; adb shell wm density 600; sleep 5; tap_text "@edit:0"; land_check tall-animal LandD
+adb shell wm density 450; sleep 3; resize
+# portrait keeps the normal top bar
+fresh_app; tap_text "Dodaj životinju"; sleep 2; tap_text "@edit:0"; sleep 4
+adb shell input text LandP; sleep 2
+shot l-portrait
+say "== portrait (screen ${W}x${H})"
+keyboard_open || fail "portrait: keyboard did not open"
+if on_screen "$CURSOR"; then fail "portrait: typing line shown"; else say "OK portrait: normal top bar"; fi
+adb shell settings put secure show_ime_with_hard_keyboard 0
+adb shell wm size reset
+adb shell wm density reset
+adb shell settings put system font_scale 1.0
+W=$START_W; H=$START_H
+sleep 3
 fresh_app
 
 # --- animal detail
@@ -390,5 +478,7 @@ echo "--- vet pdf:"; cat "$OUT/pdf.txt" 2>/dev/null
 echo "--- shelters link:"; cat "$OUT/shelters-open.txt" "$OUT/shelters-lang.txt" 2>/dev/null
 echo "--- vet pdf, all languages:"; cat "$OUT/pdf-all.txt" 2>/dev/null
 echo "--- rotation:"; cat "$OUT/rotation.txt"
+echo "--- landscape typing:"; cat "$OUT/landscape.txt"
+if [ "$LAND_FAIL" != 0 ]; then echo "::error::typed text is not visible / not saved while typing in landscape"; exit 1; fi
 if [ "$ROT_FAIL" != 0 ]; then echo "::error::typed input was lost when the screen rotated"; exit 1; fi
 exit 0

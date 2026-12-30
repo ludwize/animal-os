@@ -31,6 +31,16 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -70,6 +80,7 @@ import java.time.Instant
 import java.time.ZoneOffset
 
 /** Top bar + scrollable content used by every screen. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun Screen(
     title: String,
@@ -79,7 +90,13 @@ fun Screen(
     scroll: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(Modifier.fillMaxSize().padding(bottom = pad.calculateBottomPadding())) {
+    val typing = remember { mutableStateOf<Typing?>(null) }
+    val short = LocalConfiguration.current.screenHeightDp < SHORT_SCREEN_DP
+    val keyboard = WindowInsets.isImeVisible
+    val field = typing.value.takeIf { short && keyboard }
+    Box(Modifier.fillMaxSize()) {
+    // while the typing bar covers the form, screen readers should not find what is under it
+    Column(Modifier.fillMaxSize().padding(bottom = pad.calculateBottomPadding()).then(if (field != null) Modifier.clearAndSetSemantics {} else Modifier)) {
         Row(
             Modifier.fillMaxWidth().statusBarsPadding().padding(start = if (onBack != null) 4.dp else 20.dp, end = 8.dp, top = 8.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -89,10 +106,15 @@ fun Screen(
             actions()
         }
         val m = Modifier.fillMaxSize().imePadding()
-        Column(if (scroll) m.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp) else m.padding(horizontal = 16.dp)) {
-            content()
-            if (scroll) Spacer(Modifier.height(96.dp))
+        CompositionLocalProvider(LocalTyping provides typing) {
+            Column(if (scroll) m.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp) else m.padding(horizontal = 16.dp)) {
+                content()
+                if (scroll) Spacer(Modifier.height(96.dp))
+            }
         }
+    }
+    // phone turned sideways, keyboard open: what is typed, where it can't be covered (see TypingLine.kt)
+    if (field != null) TypingBar(field, actions)
     }
 }
 
@@ -140,8 +162,27 @@ fun Avatar(animal: Animal?, size: Dp = 56.dp) {
 
 @Composable
 fun Field(label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier, singleLine: Boolean = true, number: Boolean = false, minLines: Int = 1) {
+    // the cursor position is kept here (as OutlinedTextField does for a String), for the typing line
+    var state by remember { mutableStateOf(TextFieldValue(value)) }
+    val shown = state.copy(text = value)
+    SideEffect { if (shown.selection != state.selection || shown.composition != state.composition) state = shown }
+    var lastText by remember(value) { mutableStateOf(value) }
+    val typing = LocalTyping.current
+    val current by rememberUpdatedState(shown)
+    val me = remember(label) { Typing(label) { current } }
+    DisposableEffect(me) { onDispose { if (typing?.value === me) typing.value = null } }
     OutlinedTextField(
-        value, onChange, modifier.fillMaxWidth().padding(vertical = 4.dp), label = { Text(label) }, singleLine = singleLine, minLines = minLines,
+        shown,
+        {
+            state = it
+            val changed = lastText != it.text
+            lastText = it.text
+            if (changed) onChange(it.text)
+        },
+        modifier.fillMaxWidth().padding(vertical = 4.dp).onFocusChanged {
+            if (it.isFocused) typing?.value = me else if (typing?.value === me) typing.value = null
+        },
+        label = { Text(label) }, singleLine = singleLine, minLines = minLines,
         keyboardOptions = if (number) KeyboardOptions(keyboardType = KeyboardType.Decimal) else KeyboardOptions.Default,
         shape = RoundedCornerShape(14.dp),
     )
