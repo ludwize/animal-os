@@ -14,6 +14,7 @@ shot r-health-form-portrait
 tapped Lola
 NOT FOUND: Apoquel — 1/2 tablete
 NOT FOUND: Apoquel — 1/2 tablete
+NOT FOUND: Apoquel — 1/2 tablete
 tapped Apoquel — 1/2 tablete
 tapped @edit:0
 shot r-treatment-form-landscape
@@ -33,6 +34,26 @@ tapped Povreda noge
 tapped @edit:0
 shot r-case-note-landscape
 shot r-case-note-portrait
+tapped Dodaj životinju (FAB position)
+NOT FOUND: @edit:0
+shot l-animal-name-empty
+shot l-animal-name-typed
+shot l-animal-name-closed
+tapped Podsetnici
+tapped Novi podsetnik (FAB position)
+NOT FOUND: @edit:0
+shot l-reminder-title-empty
+shot l-reminder-title-typed
+shot l-reminder-title-closed
+tapped Slučajevi
+tapped Povreda noge
+NOT FOUND: @edit:0
+shot l-case-note-empty
+shot l-case-note-typed
+shot l-case-note-closed
+tapped Dodaj životinju (FAB position)
+NOT FOUND: @edit:0
+shot l-portrait
 tapped Lola
 shot 10-lola
 tapped Podeli karton

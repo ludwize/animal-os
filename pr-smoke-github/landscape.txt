@@ -1,0 +1,83 @@
+== animal-name
+      hintText=null label=null
+      inputType=0x0 imeOptions=0x0 privateImeOptions=null
+    Configuration: {1.0 310mcc260mnc [en_US] ldltr sw393dp w698dp h369dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.1254 fontWeightAdjustment=0}
+    editorInfo:  inputType=0 privateImeOptions=null fieldId (viewId)=0
+    hintText=null label=null
+    inputType=0x0 imeOptions=0x0 fieldId=0x0 fieldName=null actionId=0 actionLabel=null
+    inputType=0x0 imeOptions=0x0 privateImeOptions=null
+    inputType=0x28001 imeOptions=0x42000000 fieldId=0xffffffff fieldName=null actionId=0 actionLabel=null
+    inputType=0x8001 imeOptions=0x2000006 fieldId=0xffffffff fieldName=null actionId=0 actionLabel=null
+    reason=HIDE_UNSPECIFIED_WINDOW inFullscreenMode=false
+    reason=SHOW_SOFT_INPUT inFullscreenMode=false
+    reason=SHOW_SOFT_INPUT_BY_INSETS_API inFullscreenMode=false
+  Configuration={1.0 310mcc260mnc [en_US] ldltr sw393dp w698dp h369dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.1254 fontWeightAdjustment=0}
+  avoid_fullscreen_mode_in_apps{type=String, finalValue=-, DEFAULT=-com.google.android.talk, PHENOTYPE=-}
+  mCandidatesVisibility=4 mFullscreenApplied=false mIsFullscreen=false mExtractViewHidden=false
+  mFullscreenMode=false
+  mInFullscreenMode=false
+  mInputShown=false
+FAIL animal-name: keyboard is not in its full-screen editor
+FAIL animal-name: typed text did not reach the form
+== reminder-title
+      hintText=null label=null
+      inputType=0x0 imeOptions=0x0 privateImeOptions=null
+    Configuration: {1.0 310mcc260mnc [en_US] ldltr sw393dp w698dp h369dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.1254 fontWeightAdjustment=0}
+    editorInfo:  inputType=0 privateImeOptions=null fieldId (viewId)=0
+    hintText=null label=null
+    inputType=0x0 imeOptions=0x0 fieldId=0x0 fieldName=null actionId=0 actionLabel=null
+    inputType=0x0 imeOptions=0x0 privateImeOptions=null
+    inputType=0x28001 imeOptions=0x42000000 fieldId=0xffffffff fieldName=null actionId=0 actionLabel=null
+    inputType=0x8001 imeOptions=0x2000006 fieldId=0xffffffff fieldName=null actionId=0 actionLabel=null
+    reason=HIDE_UNSPECIFIED_WINDOW inFullscreenMode=false
+    reason=SHOW_SOFT_INPUT inFullscreenMode=false
+    reason=SHOW_SOFT_INPUT_BY_INSETS_API inFullscreenMode=false
+  Configuration={1.0 310mcc260mnc [en_US] ldltr sw393dp w698dp h369dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.1254 fontWeightAdjustment=0}
+  avoid_fullscreen_mode_in_apps{type=String, finalValue=-, DEFAULT=-com.google.android.talk, PHENOTYPE=-}
+  mCandidatesVisibility=4 mFullscreenApplied=true mIsFullscreen=false mExtractViewHidden=false
+  mFullscreenMode=false
+  mInFullscreenMode=false
+  mInputShown=false
+OK reminder-title: full-screen editor
+FAIL reminder-title: typed text did not reach the form
+== case-note
+      hintText=null label=null
+      inputType=0x0 imeOptions=0x0 privateImeOptions=null
+    Configuration: {1.0 310mcc260mnc [en_US] ldltr sw393dp w698dp h369dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.1254 fontWeightAdjustment=0}
+    editorInfo:  inputType=0 privateImeOptions=null fieldId (viewId)=0
+    hintText=null label=null
+    inputType=0x0 imeOptions=0x0 fieldId=0x0 fieldName=null actionId=0 actionLabel=null
+    inputType=0x0 imeOptions=0x0 privateImeOptions=null
+    inputType=0x28001 imeOptions=0x42000000 fieldId=0xffffffff fieldName=null actionId=0 actionLabel=null
+    inputType=0x8001 imeOptions=0x2000006 fieldId=0xffffffff fieldName=null actionId=0 actionLabel=null
+    reason=HIDE_UNSPECIFIED_WINDOW inFullscreenMode=false
+    reason=SHOW_SOFT_INPUT inFullscreenMode=false
+    reason=SHOW_SOFT_INPUT_BY_INSETS_API inFullscreenMode=false
+  Configuration={1.0 310mcc260mnc [en_US] ldltr sw393dp w698dp h369dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.1254 fontWeightAdjustment=0}
+  avoid_fullscreen_mode_in_apps{type=String, finalValue=-, DEFAULT=-com.google.android.talk, PHENOTYPE=-}
+  mCandidatesVisibility=4 mFullscreenApplied=true mIsFullscreen=false mExtractViewHidden=false
+  mFullscreenMode=false
+  mInFullscreenMode=false
+  mInputShown=false
+OK case-note: full-screen editor
+FAIL case-note: typed text did not reach the form
+== portrait
+      hintText=null label=null
+      inputType=0x0 imeOptions=0x0 privateImeOptions=null
+    Configuration: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h674dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1920) mAppBounds=Rect(0, 0 - 1080, 1920) mMaxBounds=Rect(0, 0 - 1080, 1920) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.1474 fontWeightAdjustment=0}
+    editorInfo:  inputType=0 privateImeOptions=null fieldId (viewId)=0
+    hintText=null label=null
+    inputType=0x0 imeOptions=0x0 fieldId=0x0 fieldName=null actionId=0 actionLabel=null
+    inputType=0x0 imeOptions=0x0 privateImeOptions=null
+    inputType=0x28001 imeOptions=0x42000000 fieldId=0xffffffff fieldName=null actionId=0 actionLabel=null
+    inputType=0x8001 imeOptions=0x2000006 fieldId=0xffffffff fieldName=null actionId=0 actionLabel=null
+    reason=HIDE_UNSPECIFIED_WINDOW inFullscreenMode=false
+    reason=SHOW_SOFT_INPUT inFullscreenMode=false
+    reason=SHOW_SOFT_INPUT_BY_INSETS_API inFullscreenMode=false
+  Configuration={1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h674dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1920) mAppBounds=Rect(0, 0 - 1080, 1920) mMaxBounds=Rect(0, 0 - 1080, 1920) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.1474 fontWeightAdjustment=0}
+  avoid_fullscreen_mode_in_apps{type=String, finalValue=-, DEFAULT=-com.google.android.talk, PHENOTYPE=-}
+  mCandidatesVisibility=4 mFullscreenApplied=true mIsFullscreen=false mExtractViewHidden=false
+  mFullscreenMode=false
+  mInFullscreenMode=false
+  mInputShown=false
+FAIL portrait: full-screen editor in portrait
