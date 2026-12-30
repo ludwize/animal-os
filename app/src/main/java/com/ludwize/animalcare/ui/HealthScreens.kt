@@ -37,15 +37,12 @@ import com.ludwize.animalcare.data.MediaFiles
 import com.ludwize.animalcare.data.Repeat
 import com.ludwize.animalcare.data.Store
 import com.ludwize.animalcare.data.Treatment
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import java.io.File
 
 @Composable
 fun HealthEditScreen(animalId: String, id: String?, pad: PaddingValues) {
     val nav = LocalNav.current
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
     val existing = remember(id) { id?.let { i -> Store.db.value.health.firstOrNull { it.id == i } } }
     val animal = remember(animalId) { Store.animal(animalId) }
     var e by rememberKept { existing ?: HealthEntry(animalId = animalId, type = HealthType.CHECKUP, day = Dates.today(), title = "") }
@@ -53,24 +50,28 @@ fun HealthEditScreen(animalId: String, id: String?, pad: PaddingValues) {
     var cost by rememberSaveable { mutableStateOf(existing?.cost?.fmt() ?: "") }
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     var confirmLeave by rememberSaveable { mutableStateOf(false) }
-    var importing by remember { mutableStateOf(false) }
     // attachments imported during this edit; deleted again if the edit is discarded
     val added = rememberSaveable(saver = listSaver({ it.toList() }, { it.toMutableStateList() })) { mutableStateListOf<String>() }
 
-    val pick = rememberMediaPick { uris ->
-        importing = true
-        scope.launch(Dispatchers.IO) {
-            val names = uris.mapNotNull { MediaFiles.importAttachment(ctx, it) }
-            added.addAll(names)
-            e = e.copy(attachments = e.attachments + names)
-            importing = false
-        }
+    // Copying runs outside the screen, so turning the phone while a file is imported does not lose it.
+    val importing = attachmentImports.busy(e.id)
+    val app = ctx.applicationContext
+    val pick = rememberMediaPick { uris -> attachmentImports.add(e.id, uris) { MediaFiles.importAttachment(app, it) } }
+    fun takeImports() {
+        val names = attachmentImports.take(e.id)
+        if (names.isEmpty()) return
+        added.addAll(names)
+        e = e.copy(attachments = e.attachments + names)
     }
-    val dirty = existing == null || e != existing || weight != (existing.weightKg?.fmt() ?: "") || cost != (existing.cost?.fmt() ?: "")
-    fun discard() { added.forEach { MediaFiles.attachment(it).delete() }; nav.back() }
+    LaunchedEffect(e.id) { snapshotFlow { attachmentImports.ready(e.id) }.collect { takeImports() } }
+    val dirty = importing || existing == null || e != existing || weight != (existing.weightKg?.fmt() ?: "") || cost != (existing.cost?.fmt() ?: "")
+    fun discard() { attachmentImports.drop(e.id); added.forEach { MediaFiles.attachment(it).delete() }; nav.back() }
     BackHandler(enabled = dirty) { confirmLeave = true }
 
     fun save() {
+        // the attachment is not in the entry yet, so saving now would leave it out
+        if (attachmentImports.busy(e.id)) return
+        takeImports()
         val w = weight.toDoubleOrNullLoose()
         val title = e.title.trim().ifBlank { if (e.type == HealthType.WEIGHT && w != null) tr("Merenje", "Weighing", "Pesaje", "Pesata", "Pesée") else e.type.label }
         val removed = (existing?.attachments ?: emptyList()) - e.attachments.toSet()
@@ -83,7 +84,7 @@ fun HealthEditScreen(animalId: String, id: String?, pad: PaddingValues) {
         onBack = { if (dirty) confirmLeave = true else nav.back() },
         actions = {
             if (existing != null) IconButton({ confirmDelete = true }) { Icon(Icons.Filled.Delete, tr("Obriši", "Delete", "Eliminar", "Elimina", "Supprimer")) }
-            TextButton(onClick = ::save) { Text(tr("Sačuvaj", "Save", "Guardar", "Salva", "Enregistrer"), fontWeight = FontWeight.Bold) }
+            TextButton(onClick = ::save, enabled = !importing) { Text(tr("Sačuvaj", "Save", "Guardar", "Salva", "Enregistrer"), fontWeight = FontWeight.Bold) }
         }) {
         Label(tr("Vrsta unosa", "Entry type", "Tipo de entrada", "Tipo di voce", "Type d'entrée"))
         ChoiceChips(HealthType.entries, e.type, { it.label }) { e = e.copy(type = it) }
@@ -130,7 +131,7 @@ fun HealthEditScreen(animalId: String, id: String?, pad: PaddingValues) {
         if (importing) Hint(tr("Uvozim…", "Importing…", "Importando…", "Importazione…", "Importation…"))
     }
     if (confirmDelete && existing != null) Confirm(tr("Obrisati unos?", "Delete entry?", "¿Eliminar la anotación?", "Eliminare l'annotazione?", "Supprimer l'entrée ?"), "${existing.type.label}: ${existing.title}",
-        onConfirm = { Store.deleteHealth(existing.id); added.forEach { MediaFiles.attachment(it).delete() }; nav.back() }, onDismiss = { confirmDelete = false })
+        onConfirm = { Store.deleteHealth(existing.id); attachmentImports.drop(e.id); added.forEach { MediaFiles.attachment(it).delete() }; nav.back() }, onDismiss = { confirmDelete = false })
     if (confirmLeave) Confirm(tr("Odbaciti izmene?", "Discard changes?", "¿Descartar los cambios?", "Annullare le modifiche?", "Abandonner les modifications ?"), tr("Promene neće biti sačuvane.", "Your changes won't be saved.", "Los cambios no se guardarán.", "Le modifiche non verranno salvate.", "Vos modifications ne seront pas enregistrées."), confirm = tr("Odbaci", "Discard", "Descartar", "Scarta", "Abandonner"), onConfirm = ::discard, onDismiss = { confirmLeave = false })
 }
 

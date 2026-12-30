@@ -196,8 +196,9 @@ object Store {
 object Dates {
     val zone: ZoneId get() = ZoneId.systemDefault()
     fun today(): Long = LocalDate.now().toEpochDay()
+    /** Wall-clock time on that day: 08:00 stays 08:00 on the days the clocks change. */
     fun millisOf(epochDay: Long, minutes: Int): Long =
-        LocalDate.ofEpochDay(epochDay).atStartOfDay(zone).plusMinutes(minutes.toLong()).toInstant().toEpochMilli()
+        LocalDate.ofEpochDay(epochDay).atStartOfDay().plusMinutes(minutes.toLong()).atZone(zone).toInstant().toEpochMilli()
 
     fun dayOf(millis: Long): Long = java.time.Instant.ofEpochMilli(millis).atZone(zone).toLocalDate().toEpochDay()
     fun minutesOf(millis: Long): Int = java.time.Instant.ofEpochMilli(millis).atZone(zone).let { it.hour * 60 + it.minute }
