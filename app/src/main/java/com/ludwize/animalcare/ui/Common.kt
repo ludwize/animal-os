@@ -33,15 +33,14 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.isImeVisible
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -95,17 +94,10 @@ fun Screen(
     val short = LocalConfiguration.current.screenHeightDp < SHORT_SCREEN_DP
     val keyboard = WindowInsets.isImeVisible
     val field = typing.value.takeIf { short && keyboard }
-    Column(Modifier.fillMaxSize().padding(bottom = pad.calculateBottomPadding())) {
-        // phone turned sideways, keyboard open: what is typed, where it can't be covered (see TypingLine.kt)
-        if (field != null) Row(
-            Modifier.fillMaxWidth().statusBarsPadding().height(32.dp).padding(start = 20.dp, end = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            val v = field.value()
-            Text(field.label.removeSuffix(" *") + ": ", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 200.dp))
-            Text(typingLine(v.text, v.selection.end), fontSize = 16.sp, maxLines = 1, softWrap = false, modifier = Modifier.weight(1f))
-            actions()
-        } else Row(
+    Box(Modifier.fillMaxSize()) {
+    // while the typing bar covers the form, screen readers should not find what is under it
+    Column(Modifier.fillMaxSize().padding(bottom = pad.calculateBottomPadding()).then(if (field != null) Modifier.clearAndSetSemantics {} else Modifier)) {
+        Row(
             Modifier.fillMaxWidth().statusBarsPadding().padding(start = if (onBack != null) 4.dp else 20.dp, end = 8.dp, top = 8.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -120,6 +112,9 @@ fun Screen(
                 if (scroll) Spacer(Modifier.height(96.dp))
             }
         }
+    }
+    // phone turned sideways, keyboard open: what is typed, where it can't be covered (see TypingLine.kt)
+    if (field != null) TypingBar(field, actions)
     }
 }
 

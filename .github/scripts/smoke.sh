@@ -153,7 +153,9 @@ fresh_app; tap_text "Slučajevi"; tap_text "Povreda noge"; type_in_first_field R
 rotate 0
 
 # --- landscape typing: with the keyboard open you must see what you type. A tall keyboard leaves only a
-# strip under the status bar, so the app repeats the typed line there. Phone-sized screen.
+# strip at the top, so the app shows the typed line there. The screen is set up like a phone where only the
+# top 174 of 1080 pixels stay free above the keyboard (the emulator's keyboard is lower than that, so the
+# limit is checked on the positions of the texts).
 LAND_FAIL=0
 : > "$OUT/landscape.txt"
 START_W=$W; START_H=$H
@@ -163,8 +165,17 @@ texts() { adb shell rm -f /sdcard/ui.xml; adb shell uiautomator dump /sdcard/ui.
 on_screen() { texts | grep -oE 'text="[^"]+"' | grep -qF -- "$1"; }
 adb shell settings put secure show_ime_with_hard_keyboard 1
 adb shell wm size 1080x2400
-adb shell wm density 440
+adb shell wm density 450
+adb shell settings put system font_scale 1.3
 sleep 3
+STRIP=174
+# bottom edge of the first text on screen that contains $1
+bottom() { texts | grep -F -- "$1" | head -1 | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | grep -oE '[0-9]+\]"' | grep -oE '[0-9]+'; }
+in_strip() {
+  local y=$(bottom "$2")
+  if [ -n "$y" ] && [ "$y" -le $STRIP ]; then say "OK $1: '$2' ends at y=$y, inside the top $STRIP"
+  else fail "$1: '$2' ends at y=${y:-not found}, not inside the top $STRIP"; fi
+}
 # W and H drive the taps and swipes of the helpers: follow the current screen
 resize() { local s=$(display_size); s=${s#cur=}; W=${s%x*}; H=${s#*x}; }
 turn() { rotate $1; resize; }
@@ -185,6 +196,8 @@ land_check() {
   shot "l-$1-typed"
   keyboard_open || fail "$1: keyboard did not open"
   line_check "$1" "$2$CURSOR"
+  in_strip "$1" "$2$CURSOR"
+  if [ "$1" != case-note ]; then in_strip "$1" "Sačuvaj"; fi
   if [ "$1" = animal-name ]; then
     # move the cursor a letter back and type: the line follows the cursor
     adb shell input keyevent KEYCODE_DPAD_LEFT; sleep 2; adb shell input text X; sleep 2
@@ -204,7 +217,7 @@ fresh_app; tap_text "Podsetnici"; tap_text "Novi podsetnik"; sleep 2; turn 1; ta
 fresh_app; tap_text "Slučajevi"; tap_text "Povreda noge"; turn 1; tap_find "@edit:0"; land_check case-note LandC
 # a much bigger keyboard compared to the screen (higher density): only a strip is left above it
 fresh_app; tap_text "Dodaj životinju"; sleep 2; turn 1; adb shell wm density 600; sleep 5; tap_text "@edit:0"; land_check tall-animal LandD
-adb shell wm density 440; sleep 3; resize
+adb shell wm density 450; sleep 3; resize
 # portrait keeps the normal top bar
 fresh_app; tap_text "Dodaj životinju"; sleep 2; tap_text "@edit:0"; sleep 4
 adb shell input text LandP; sleep 2
@@ -215,6 +228,7 @@ if on_screen "$CURSOR"; then fail "portrait: typing line shown"; else say "OK po
 adb shell settings put secure show_ime_with_hard_keyboard 0
 adb shell wm size reset
 adb shell wm density reset
+adb shell settings put system font_scale 1.0
 W=$START_W; H=$START_H
 sleep 3
 fresh_app
