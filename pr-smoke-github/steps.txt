@@ -38,6 +38,7 @@ tapped Dodaj životinju (FAB position)
 tapped @edit:0
 shot l-animal-name-empty
 shot l-animal-name-typed
+shot l-animal-name-middle
 shot l-animal-name-closed
 tapped Podsetnici
 tapped Novi podsetnik (FAB position)
@@ -52,6 +53,11 @@ tapped @edit:0
 shot l-case-note-empty
 shot l-case-note-typed
 shot l-case-note-closed
+tapped Dodaj životinju (FAB position)
+tapped @edit:0
+shot l-tall-animal-empty
+shot l-tall-animal-typed
+shot l-tall-animal-closed
 tapped Dodaj životinju (FAB position)
 tapped @edit:0
 shot l-portrait
