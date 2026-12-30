@@ -157,7 +157,10 @@ rotate 0
 LAND_FAIL=0
 : > "$OUT/landscape.txt"
 START_W=$W; START_H=$H
-CURSOR=$'\u258f'
+CURSOR='|'
+# the texts on screen, one per line (ui_has takes a regular expression, where the cursor means "or")
+texts() { adb shell rm -f /sdcard/ui.xml; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -E 'text="[^"]+"'; }
+on_screen() { texts | grep -oE 'text="[^"]+"' | grep -qF -- "$1"; }
 adb shell settings put secure show_ime_with_hard_keyboard 1
 adb shell wm size 1080x2400
 adb shell wm density 440
@@ -170,7 +173,7 @@ say() { echo "$*" >> "$OUT/landscape.txt"; }
 fail() { say "FAIL $*"; LAND_FAIL=1; }
 # line_check <name> <expected text before and after the cursor>: the typing line is on screen
 line_check() {
-  if ui_has "$2"; then say "OK $1: typing line shows $2 at $(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -F "$2" | grep -oE 'bounds="[^"]*"' | head -1)"
+  if on_screen "$2"; then say "OK $1: typing line shows $2 at $(texts | grep -F -- "$2" | grep -oE 'bounds="[^"]*"' | head -1)"
   else fail "$1: no typing line with $2"; fi
 }
 # land_check <name> <typed text>: a field was just tapped in landscape
@@ -183,14 +186,14 @@ land_check() {
   keyboard_open || fail "$1: keyboard did not open"
   line_check "$1" "$2$CURSOR"
   if [ "$1" = animal-name ]; then
-    # move the cursor two letters back and type: the line follows the cursor
-    adb shell input keyevent KEYCODE_DPAD_LEFT KEYCODE_DPAD_LEFT; adb shell input text X; sleep 2
+    # move the cursor a letter back and type: the line follows the cursor
+    adb shell input keyevent KEYCODE_DPAD_LEFT; sleep 2; adb shell input text X; sleep 2
     shot "l-$1-middle"
-    line_check "$1-middle" "${2:0:-2}X$CURSOR${2: -2}"
+    line_check "$1-middle" "${2:0:-1}X$CURSOR${2: -1}"
   fi
   back   # closes the keyboard
   shot "l-$1-closed"
-  if ui_has "$CURSOR"; then fail "$1: typing line still there with the keyboard closed"; fi
+  if on_screen "$CURSOR"; then fail "$1: typing line still there with the keyboard closed"; fi
   if ui_has "${2:0:3}"; then say "OK $1: text is in the form"; else fail "$1: typed text did not reach the form"; fi
   turn 0
 }
@@ -208,7 +211,7 @@ adb shell input text LandP; sleep 2
 shot l-portrait
 say "== portrait (screen ${W}x${H})"
 keyboard_open || fail "portrait: keyboard did not open"
-if ui_has "$CURSOR"; then fail "portrait: typing line shown"; else say "OK portrait: normal top bar"; fi
+if on_screen "$CURSOR"; then fail "portrait: typing line shown"; else say "OK portrait: normal top bar"; fi
 adb shell settings put secure show_ime_with_hard_keyboard 0
 adb shell wm size reset
 adb shell wm density reset

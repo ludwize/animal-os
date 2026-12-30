@@ -5,7 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class TypingLineTest {
-    private val c = "\u258f"
+    private val c = "|"
 
     @Test fun cursorAtTheEndAndInTheMiddle() {
         assertEquals("Lola$c", typingLine("Lola", 4))

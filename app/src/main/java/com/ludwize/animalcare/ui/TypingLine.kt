@@ -24,5 +24,5 @@ fun typingLine(text: String, cursor: Int): String {
     val at = cursor.coerceIn(0, text.length)
     val start = text.lastIndexOf('\n', at - 1) + 1
     val end = text.indexOf('\n', at).let { if (it < 0) text.length else it }
-    return text.substring(maxOf(start, at - 40), at) + "\u258f" + text.substring(at, minOf(end, at + 20))
+    return text.substring(maxOf(start, at - 40), at) + "|" + text.substring(at, minOf(end, at + 20))
 }
