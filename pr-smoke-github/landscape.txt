@@ -1,15 +1,15 @@
 == animal-name (screen 1920x1080)
-OK animal-name: typing line shows LandA▏ at bounds="[140,77][1696,132]"
-FAIL animal-name-middle: no typing line with LanX▏dA
+OK animal-name: typing line shows LandA| at bounds="[140,77][1696,132]"
+OK animal-name-middle: typing line shows LandX|A at bounds="[140,77][1696,132]"
 OK animal-name: text is in the form
 == reminder-title (screen 1920x1080)
-OK reminder-title: typing line shows LandB▏ at bounds="[347,77][1696,132]"
+OK reminder-title: typing line shows LandB| at bounds="[347,77][1696,132]"
 OK reminder-title: text is in the form
 == case-note (screen 1920x1080)
-OK case-note: typing line shows LandC▏ at bounds="[605,77][1634,132]"
+OK case-note: typing line shows LandC| at bounds="[605,77][1634,132]"
 OK case-note: text is in the form
 == tall-animal (screen 1920x1080)
-OK tall-animal: typing line shows LandD▏ at bounds="[190,105][1612,180]"
+OK tall-animal: typing line shows LandD| at bounds="[190,105][1612,180]"
 OK tall-animal: text is in the form
 == portrait (screen 1080x1920)
 OK portrait: normal top bar
